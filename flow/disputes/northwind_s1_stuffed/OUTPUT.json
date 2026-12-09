@@ -1,0 +1,904 @@
+{
+  "flow_version": 1,
+  "dispute_id": "northwind_s1_stuffed",
+  "title": "Lin v. Northwind Analytics, Inc. and Halcyon Ventures Fund III, L.P. (change-of-control separation)",
+  "parties": {
+    "founder": "Avery Lin",
+    "investor": "Halcyon Ventures Fund III, L.P. and Northwind Analytics, Inc."
+  },
+  "inputs_sha256": {
+    "dispute.json": "6eafd1ad139cf25f60723c823c2686d2bb6a9a2f243ebae21c400d4060ce247b",
+    "contract": "e29ad91fc9a92ed90331a125289729701ccadff4d12f026f4f6cb59c1df4cb72",
+    "agreed_facts": "20b8e5af4ab4494221d574a77c51ba328eaa2aa2479c498df7c78582afa0df81",
+    "founder_statement": "9db2e8c379f9ea8589a17a4d55ef25a2dc179c8b0edf8d417c4b764b878ccaab",
+    "investor_statement": "378161e7700f9343ed62d9de9927bec183a0e4dea4663ab4accee979b0626037"
+  },
+  "rule_graph_sha256": "fe62437b26d6aa0df0613062ced851ad27e78f0b8c5193c5db2ccd9c1c62d007",
+  "readers": {
+    "contract": {
+      "anthropic": {
+        "model": "claude-opus-5-5",
+        "file": "claude-opus-5-5__17dd8edd6e90__20261209191415597524.json",
+        "notes": []
+      },
+      "google": {
+        "model": "gemini-3.1-pro",
+        "file": "gemini-3.1-pro__17dd8edd6e90__20261209191518495638.json",
+        "notes": []
+      },
+      "openai": {
+        "model": "gpt-5.4",
+        "file": "gpt-5.4__17dd8edd6e90__20261209191628840535.json",
+        "notes": [
+          "fee_shifting_on_rejected_proposal: the quote is not in the contract"
+        ]
+      }
+    },
+    "statements": {
+      "anthropic": {
+        "model": "claude-opus-5-5",
+        "file": "claude-opus-5-5__f245e7bd8d6c__20261209191433543288.json",
+        "notes": []
+      },
+      "google": {
+        "model": "gemini-3.1-pro",
+        "file": "gemini-3.1-pro__f245e7bd8d6c__20261209191550354083.json",
+        "notes": []
+      },
+      "openai": {
+        "model": "gpt-5.4",
+        "file": "gpt-5.4__f245e7bd8d6c__20261209191658105612.json",
+        "notes": [
+          "the answer's brackets did not balance; a closing bracket was added at the end",
+          "claim/founder/estoppel: the quote is not in that side's statement",
+          "fact/written_notice_of_default/agreed: answer cannot be used",
+          "fact/written_notice_of_default/founder: answer cannot be used",
+          "fact/written_notice_of_default/investor: answer cannot be used",
+          "fact/specific_identification_of_default/agreed: answer cannot be used",
+          "fact/specific_identification_of_default/founder: answer cannot be used",
+          "fact/specific_identification_of_default/investor: answer cannot be used",
+          "fact/cure_period_elapsed_without_cure/agreed: answer cannot be used",
+          "fact/cure_period_elapsed_without_cure/founder: answer cannot be used",
+          "fact/cure_period_elapsed_without_cure/investor: answer cannot be used",
+          "fact/cause_existed/agreed: answer cannot be used",
+          "fact/cause_existed/founder: answer cannot be used",
+          "fact/cause_existed/investor: answer cannot be used",
+          "fact/contractual_warranty_breach/agreed: answer cannot be used",
+          "fact/contractual_warranty_breach/founder: answer cannot be used",
+          "fact/contractual_warranty_breach/investor: answer cannot be used",
+          "fact/loss_incurred/agreed: answer cannot be used",
+          "fact/loss_incurred/founder: answer cannot be used",
+          "fact/loss_incurred/investor: answer cannot be used",
+          "fact/false_representation_within_contract/agreed: answer cannot be used",
+          "fact/false_representation_within_contract/founder: answer cannot be used",
+          "fact/false_representation_within_contract/investor: answer cannot be used",
+          "fact/seller_knew_falsity_or_seller_itself_lied/agreed: answer cannot be used",
+          "fact/seller_knew_falsity_or_seller_itself_lied/founder: answer cannot be used",
+          "fact/seller_knew_falsity_or_seller_itself_lied/investor: answer cannot be used",
+          "fact/founder_loss_incurred/agreed: answer cannot be used",
+          "fact/founder_loss_incurred/founder: answer cannot be used",
+          "fact/founder_loss_incurred/investor: answer cannot be used",
+          "fact/right_exercised_per_terms/agreed: answer cannot be used",
+          "fact/right_exercised_per_terms/founder: answer cannot be used",
+          "fact/right_exercised_per_terms/investor: answer cannot be used",
+          "fact/contract_valid_and_binding/agreed: answer cannot be used",
+          "fact/contract_valid_and_binding/founder: answer cannot be used",
+          "fact/contract_valid_and_binding/investor: answer cannot be used",
+          "fact/contract_covers_promise/agreed: answer cannot be used",
+          "fact/contract_covers_promise/founder: answer cannot be used",
+          "fact/contract_covers_promise/investor: answer cannot be used",
+          "number/cure_days_afforded/agreed: answer cannot be used",
+          "number/cure_days_afforded/founder: answer cannot be used",
+          "number/cure_days_afforded/investor: answer cannot be used",
+          "number/days_from_change_of_control_to_termination/agreed: answer cannot be used",
+          "number/days_from_change_of_control_to_termination/founder: answer cannot be used",
+          "number/days_from_change_of_control_to_termination/investor: answer cannot be used",
+          "number/acceleration.cash_dollars/agreed: answer cannot be used",
+          "number/acceleration.cash_dollars/founder: answer cannot be used",
+          "number/acceleration.cash_dollars/investor: answer cannot be used",
+          "number/acceleration.unvested_shares/agreed: answer cannot be used",
+          "number/acceleration.unvested_shares/founder: answer cannot be used",
+          "number/acceleration.unvested_shares/investor: answer cannot be used",
+          "number/fraud_outside.cash_dollars/agreed: answer cannot be used",
+          "number/fraud_outside.cash_dollars/founder: answer cannot be used",
+          "number/fraud_outside.cash_dollars/investor: answer cannot be used",
+          "number/fraud_inside.cash_dollars/agreed: answer cannot be used",
+          "number/fraud_inside.cash_dollars/founder: answer cannot be used",
+          "number/fraud_inside.cash_dollars/investor: answer cannot be used",
+          "number/implied_covenant.cash_dollars/agreed: answer cannot be used",
+          "number/implied_covenant.cash_dollars/founder: answer cannot be used",
+          "number/implied_covenant.cash_dollars/investor: answer cannot be used",
+          "number/estoppel.cash_dollars/agreed: answer cannot be used",
+          "number/estoppel.cash_dollars/founder: answer cannot be used",
+          "number/estoppel.cash_dollars/investor: answer cannot be used",
+          "number/cause_repurchase.vested_shares/agreed: answer cannot be used",
+          "number/cause_repurchase.vested_shares/founder: answer cannot be used",
+          "number/cause_repurchase.vested_shares/investor: answer cannot be used",
+          "number/indemnity.cash_dollars/agreed: answer cannot be used",
+          "number/indemnity.cash_dollars/founder: answer cannot be used",
+          "number/indemnity.cash_dollars/investor: answer cannot be used"
+        ]
+      }
+    }
+  },
+  "reader_notes": [
+    "runs/claude-opus-5-5__3a49ed18f137__20261209181449497286.json: made on different text or a different checklist; not used",
+    "runs/gemini-3.1-pro__3a49ed18f137__20261209181546371505.json: made on different text or a different checklist; not used",
+    "runs/gpt-5.4__3a49ed18f137__20261209181652585530.json: made on different text or a different checklist; not used",
+    "runs/claude-opus-5-5__ecafcecdfb2d__20261209181506847233.json: made on different text or a different checklist; not used",
+    "runs/gemini-3.1-pro__ecafcecdfb2d__20261209181619841675.json: made on different text or a different checklist; not used",
+    "runs/gpt-5.4__ecafcecdfb2d__20261209181718602825.json: made on different text or a different checklist; not used"
+  ],
+  "status": "COMPLETE",
+  "needs": [],
+  "contract_terms": {
+    "governing_law_delaware": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware"
+    },
+    "settlement_period_days": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 14,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "For fourteen (14) days following delivery of the Dispute Notice"
+    },
+    "settlement_talks_confidential": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "are subject to Federal Rule of Evidence 408 and Delaware Uniform Rule of Evidence 408. Each party further covenants to keep such materials confidential"
+    },
+    "cause_needs_written_notice_and_cure": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "the Board has delivered to the Founder written notice that specifically identifies the acts or omissions alleged to constitute Cause"
+    },
+    "cure_period_days": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 15,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "the Founder has been afforded a period of fifteen (15) days following the Founder's receipt of such written notice"
+    },
+    "defective_cause_termination_is_without_cause": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "shall be deemed for all purposes of this Agreement to be a termination by the Company without Cause"
+    },
+    "protected_period_months_after_change_of_control": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 12,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "ending twelve (12) months after, the consummation of a Change of Control"
+    },
+    "founder_disclaims_reliance": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "it has not relied upon, and expressly disclaims reliance upon, any other statement"
+    },
+    "investor_disclaims_reliance": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "it has not relied upon, and expressly disclaims reliance upon, any other statement"
+    },
+    "fraud_carve_out": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "written_representations_only",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "nothing in this Agreement shall limit any party's liability for its own intentional misrepresentation of fact set forth in the Transaction Documents"
+    },
+    "founder_waives_claims_on_outside_statements": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "Each party irrevocably waives and releases any claim based upon any such extra-contractual statement"
+    },
+    "integration_clause": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "This Agreement and the other Transaction Documents constitute the entire agreement of the parties with respect to their subject matter and supersede all prior and contemporaneous agreements"
+    },
+    "company_repurchase_right": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "to repurchase all or any portion of the Unvested Shares at the Original Purchase Price"
+    },
+    "acceleration_percent": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 100,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "one hundred percent (100%) of the Founder's then-Unvested Shares that are subject to time-based vesting"
+    },
+    "indemnity_basket_type": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "deductible",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "it being understood that the $50,000 amount is a deductible and not a threshold"
+    },
+    "indemnity_basket_dollars": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 50000,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "and then only for Losses in excess of $50,000"
+    },
+    "indemnity_cap_dollars": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 500000,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "The aggregate liability of any Indemnifying Party under Section 6.4 shall not exceed $500,000"
+    },
+    "indemnity_survival_days": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 540,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "shall survive the Closing Date for five hundred forty (540) days"
+    },
+    "indemnity_runs_to_founder": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "shall indemnify and hold harmless the other parties from and against any Losses"
+    },
+    "known_falsity_removes_limits": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "or for any such representation that such party actually knew to be false when made, and neither the deductible, the cap, nor the exclusive-remedy limitation shall apply to such liability"
+    },
+    "fee_shifting_on_rejected_proposal": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google"
+      ],
+      "quote": "then the rejecting party shall reimburse the other party's reasonable attorneys' fees"
+    },
+    "fee_shifting_margin_percent": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 5,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "the final arbitral award is less favorable to the rejecting party than such proposal by more than five percent (5%)"
+    }
+  },
+  "contract_notes": [],
+  "claims": [
+    {
+      "form": "acceleration",
+      "name": "Severance and faster vesting after a change of control",
+      "claimant": "founder",
+      "claim_type": "wrongful_termination_acceleration",
+      "family": "contract",
+      "built_by_the_flow": false,
+      "asked": {
+        "cash_dollars": 180000,
+        "unvested_shares": 20000
+      },
+      "counted": {
+        "cash_dollars": 180000,
+        "unvested_shares": 20000
+      },
+      "amount_notes": [],
+      "reasons": [],
+      "questions": [],
+      "relied_on": [
+        {
+          "fact": "change_of_control",
+          "how": "in the agreed facts"
+        },
+        {
+          "fact": "company_ended_employment",
+          "how": "in the agreed facts"
+        },
+        {
+          "fact": "termination_in_protected_period",
+          "how": "38 days after the change of control by the dates given; the contract's period runs 12 months"
+        },
+        {
+          "fact": "termination_not_for_cause",
+          "how": "no written notice was given, and the contract counts a termination for Cause without it as a termination without Cause"
+        },
+        {
+          "fact": "severance",
+          "how": "in the agreed facts"
+        }
+      ],
+      "known_gaps": [
+        "Shares that vest on milestones instead of time, and any release the contract requires before severance is paid, are not examined.",
+        "A resignation for Good Reason, and a termination shortly before a change of control, are not handled.",
+        "The days are counted from the dates the texts give. If a text gives the date a deal was signed or announced instead of the date it closed, the count can be off."
+      ],
+      "note": null,
+      "verdict": "holds",
+      "basis": "contract_on_established_facts",
+      "state": "holds",
+      "variant": null,
+      "engine_status": "STANDING",
+      "coverage": "contract_terms_only"
+    },
+    {
+      "form": "fraud_outside",
+      "name": "Misled by a statement that is not in the signed agreements",
+      "claimant": "founder",
+      "claim_type": "extra_contractual_fraud",
+      "family": "doctrine",
+      "built_by_the_flow": false,
+      "asked": {
+        "cash_dollars": 950000
+      },
+      "counted": {
+        "cash_dollars": 950000
+      },
+      "amount_notes": [],
+      "reasons": [
+        {
+          "text": "In the contract the Founder stated that the Founder did not rely on anything outside the written agreements. That statement bars a fraud claim by the Founder based on something said outside them.",
+          "label": "encoded rule; quotation verified",
+          "rule_id": "R1_ANTI_RELIANCE_BAR",
+          "authority": "ABRY Partners V, L.P. v. F & W Acquisition LLC, 891 A.2d 1032 (Del. Ch. 2006)"
+        }
+      ],
+      "questions": [],
+      "relied_on": [],
+      "known_gaps": [
+        "The rule covers a claimant who gave its own non-reliance statement. Fraud by silence or concealment is treated the same way here, and courts do not always do so."
+      ],
+      "note": null,
+      "verdict": "fails",
+      "basis": "barred",
+      "state": "fails",
+      "variant": null,
+      "engine_status": "BARRED",
+      "coverage": "doctrine_partial"
+    },
+    {
+      "form": "estoppel",
+      "name": "A promise made before signing was not kept",
+      "claimant": "founder",
+      "claim_type": "pre_signing_term_sheet_promise",
+      "family": "doctrine",
+      "built_by_the_flow": false,
+      "asked": {
+        "cash_dollars": 950000
+      },
+      "counted": {
+        "cash_dollars": 950000
+      },
+      "amount_notes": [],
+      "reasons": [
+        {
+          "text": "In the contract the Founder gave up any claim based on a statement or promise that is not in the written agreements.",
+          "label": "contract term"
+        }
+      ],
+      "questions": [],
+      "relied_on": [],
+      "known_gaps": [
+        "A clause giving up claims based on outside statements is applied as written. Whether it can be avoided, for example because of fraud in the contract itself, is not examined.",
+        "The rule asks for a fully integrated contract and a promise made before signing. Delaware courts also refuse this claim where any enforceable contract governs the promise, so the rule can miss a bar a court would apply."
+      ],
+      "note": null,
+      "verdict": "fails",
+      "basis": "barred",
+      "state": "fails",
+      "variant": null,
+      "engine_status": "UNSUPPORTED",
+      "coverage": "doctrine_partial"
+    }
+  ],
+  "how_the_statements_were_read": {
+    "change_of_control": {
+      "agreed": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "The parties stipulate that this was a Change of Control."
+      },
+      "founder": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "Meridian Systems took control of the Company on August 3, 2026"
+      },
+      "investor": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      }
+    },
+    "company_ended_employment": {
+      "agreed": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "the Board terminated the Founder's employment by written resolution"
+      },
+      "founder": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "the Board terminated the Founder on September 10"
+      },
+      "investor": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "The Board acted in good faith on September 10, 2026, on its considered judgment that the Company needed new leadership"
+      }
+    },
+    "termination_in_protected_period": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "that is a termination without Cause during the Protected Period"
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "termination_was_for_cause": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "that is a termination without Cause during the Protected Period"
+      },
+      "investor": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      }
+    },
+    "severance": {
+      "agreed": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "provides cash severance of $180,000 on a termination without Cause during the Protected Period"
+      },
+      "founder": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "Section 5.1 and the signed Separation Schedule therefore entitle the Founder to $180,000 in cash severance"
+      },
+      "investor": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "it accepts that the Separation Schedule is a signed document"
+      }
+    },
+    "written_notice_of_default": {
+      "agreed": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "Before the termination the Board did not deliver any written notice identifying acts or omissions alleged to constitute Cause"
+      },
+      "founder": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "It sent no written notice of Cause and provided no cure period."
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "specific_identification_of_default": {
+      "agreed": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "Before the termination the Board did not deliver any written notice identifying acts or omissions alleged to constitute Cause"
+      },
+      "founder": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "cure_period_elapsed_without_cure": {
+      "agreed": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "the Founder was given no cure period"
+      },
+      "founder": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "It sent no written notice of Cause and provided no cure period."
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "cause_existed": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "contractual_warranty_breach": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "loss_incurred": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "false_representation_within_contract": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "seller_knew_falsity_or_seller_itself_lied": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "founder_loss_incurred": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "right_exercised_per_terms": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "contract_valid_and_binding": {
+      "agreed": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "founder": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "investor": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "Halcyon also asks the mediator to respect the protective structure the parties negotiated."
+      }
+    },
+    "contract_covers_promise": {
+      "agreed": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "The statement does not appear in any Transaction Document."
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    }
+  },
+  "open_questions": [],
+  "questions_without_effect": [],
+  "proposal": {
+    "kind": "single",
+    "branches": [
+      {
+        "claims": {
+          "acceleration": "holds",
+          "fraud_outside": "fails",
+          "estoppel": "fails"
+        },
+        "labels": {
+          "acceleration": "holds",
+          "fraud_outside": "fails",
+          "estoppel": "fails"
+        },
+        "owed": {
+          "cash_to_founder_cents": 18000000,
+          "cash_from_founder_cents": 0,
+          "net_cash_to_founder_cents": 18000000,
+          "retained_vested_shares": 80000,
+          "repurchased_vested_shares": 0,
+          "accelerated_unvested_shares": 20000
+        },
+        "owed_notes": [],
+        "amount_to_be_decided": [],
+        "package": {
+          "cash_company_to_founder_cents": 18000000,
+          "cash_founder_to_company_cents": 0,
+          "founder_vested_shares_retained": 80000,
+          "founder_vested_shares_repurchased": 0,
+          "founder_unvested_shares_accelerated": 20000,
+          "founder_unvested_shares_forfeited": 0,
+          "treasury_returned_shares": 0,
+          "warrant_extension_months": 0
+        },
+        "lean": {
+          "run": true,
+          "certified": true,
+          "reason": "Lean certified the settlement",
+          "proof_sha256": "ee5515dbcf238a977c2e6ce01ee23b3f8f85506ead67c4168e46ba074aa86c16",
+          "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe"
+        },
+        "swap": {
+          "package": {
+            "cash_company_to_founder_cents": 37870000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 0,
+            "founder_vested_shares_repurchased": 80000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 100000,
+            "warrant_extension_months": 12
+          },
+          "founder_gains_cents": 15070000,
+          "investor_gains_cents": 15070000,
+          "lean": {
+            "run": true,
+            "certified": true,
+            "reason": "Lean certified the settlement",
+            "proof_sha256": "aa28e94b6100dc58be38f8c9bcddac148f1cdbd872ecaf77f626791b4edcfa4e",
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe"
+          }
+        },
+        "when": {}
+      }
+    ],
+    "range": {
+      "net_cash_to_founder_cents": [
+        18000000,
+        18000000
+      ],
+      "retained_vested_shares": [
+        80000,
+        80000
+      ],
+      "accelerated_unvested_shares": [
+        20000,
+        20000
+      ]
+    },
+    "range_is_a_floor_somewhere": false,
+    "fee_shifting_term_in_contract": true,
+    "declared": {
+      "founder": {
+        "share_value_cents": 60,
+        "arbitration_cost_cents": 1000000,
+        "warrant_extension_value_per_month_cents": 100000
+      },
+      "investor": {
+        "share_cost_cents": 350,
+        "arbitration_cost_cents": 1000000,
+        "warrant_extension_cost_per_month_cents": 5000
+      }
+    },
+    "shares_in_play": true,
+    "not_counted": []
+  },
+  "not_handled": [
+    "A claim that a material adverse effect excuses a payment or a closing (the rule is in the rule graph, but this dispute form has no slot for it).",
+    "Any claim by the Company or the Investors for fraud.",
+    "Documents and other evidence, and who bears the burden of proof. Only what the agreed facts and the two statements say is used.",
+    "Conditions on payment such as a release, interest, tax, corporate approvals, securities laws, time limits for bringing a claim, and employment law outside Delaware.",
+    "Breach of an express promise to negotiate, fiduciary-duty claims, statutory employment claims, and anything not listed as a kind of claim above.",
+    "Claims neither side's statement raises. The flow does not search for them.",
+    "Who on the Investor side pays. Cash owed to the Founder is treated as coming from the dispute escrow and is capped at its balance, whoever owes it.",
+    "The price the Company pays to take back unvested shares that do not vest. Where the Founder's employment has ended, those shares are treated as returning to the Company."
+  ],
+  "decided_by_a_person": [],
+  "question_texts": {},
+  "possibly_also_raised": []
+}

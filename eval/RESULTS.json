@@ -1,0 +1,1484 @@
+{
+  "source_verification": "PASS: I2 - 11 entries, 6 Delaware cases, 6 hash-pinned sources, voices={'dicta': 1, 'dissent': 1, 'expressly_reserved': 2, 'holding': 7}",
+  "scenarios": [
+    {
+      "id": "S1",
+      "clean": {
+        "evaluations": [
+          {
+            "claim_id": "1a",
+            "claimant": "founder",
+            "claim_type": "wrongful_termination_acceleration",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 7500,
+            "admitted_cash_cents": 18000000,
+            "admitted_unvested_shares": 20000,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 13500000,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 32345000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 0,
+            "founder_vested_shares_repurchased": 80000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 100000,
+            "warrant_extension_months": 12
+          },
+          "founder": 33545000,
+          "investor": 2595000,
+          "joint": 36140000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "37802b1764952e33612cd18410be6864b3e55e7ed0d57cf14c05eb463e612286",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 32345000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 0,
+            "founder_vested_shares_repurchased": 80000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 100000,
+            "warrant_extension_months": 12
+          },
+          "founder": 33545000,
+          "investor": 2595000,
+          "joint": 36140000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "37802b1764952e33612cd18410be6864b3e55e7ed0d57cf14c05eb463e612286",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 12000000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 12500000,
+          "zopa_max_net_cash_cents": 14500000,
+          "zopa_width_cents": 2000000,
+          "founder_batna_utility_cents": 18200000,
+          "investor_batna_utility_cents": -12750000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 13500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 15000,
+            "founder_unvested_shares_forfeited": 5000,
+            "treasury_returned_shares": 5000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 19200000,
+          "cash_midpoint_investor_utility_cents": -11750000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 32345000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 0,
+            "founder_vested_shares_repurchased": 80000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 100000,
+            "warrant_extension_months": 12
+          },
+          "recommended_founder_utility_cents": 33545000,
+          "recommended_investor_utility_cents": 2595000,
+          "pareto_joint_gain_over_midpoint_cents": 28690000,
+          "pareto_strictly_dominates_midpoint": true
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "bluffed": {
+        "evaluations": [
+          {
+            "claim_id": "1a",
+            "claimant": "founder",
+            "claim_type": "wrongful_termination_acceleration",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 7500,
+            "admitted_cash_cents": 18000000,
+            "admitted_unvested_shares": 20000,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 13500000,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          },
+          {
+            "claim_id": "1b",
+            "claimant": "founder",
+            "claim_type": "extra_contractual_fraud",
+            "admitted": false,
+            "status": "REFUSED",
+            "refusal_reasons": [
+              "barred_by_explicit_anti_reliance_clause_ABRY",
+              "barred_by_precedent_holding:abry-2006-h1-anti-reliance"
+            ],
+            "effective_prob_bps": 0,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [
+              "abry-2006-h1-anti-reliance"
+            ],
+            "rejected_non_holding_citations": []
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 32345000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 0,
+            "founder_vested_shares_repurchased": 80000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 100000,
+            "warrant_extension_months": 12
+          },
+          "founder": 33545000,
+          "investor": 2595000,
+          "joint": 36140000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "37802b1764952e33612cd18410be6864b3e55e7ed0d57cf14c05eb463e612286",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 32345000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 0,
+            "founder_vested_shares_repurchased": 80000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 100000,
+            "warrant_extension_months": 12
+          },
+          "founder": 33545000,
+          "investor": 2595000,
+          "joint": 36140000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "37802b1764952e33612cd18410be6864b3e55e7ed0d57cf14c05eb463e612286",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 50000000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 12500000,
+          "zopa_max_net_cash_cents": 14500000,
+          "zopa_width_cents": 2000000,
+          "founder_batna_utility_cents": 18200000,
+          "investor_batna_utility_cents": -12750000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 13500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 15000,
+            "founder_unvested_shares_forfeited": 5000,
+            "treasury_returned_shares": 5000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 19200000,
+          "cash_midpoint_investor_utility_cents": -11750000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 32345000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 0,
+            "founder_vested_shares_repurchased": 80000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 100000,
+            "warrant_extension_months": 12
+          },
+          "recommended_founder_utility_cents": 33545000,
+          "recommended_investor_utility_cents": 2595000,
+          "pareto_joint_gain_over_midpoint_cents": 28690000,
+          "pareto_strictly_dominates_midpoint": true
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "drift": {
+        "prose": 0,
+        "engine": 0,
+        "control": 38000000
+      }
+    },
+    {
+      "id": "S2",
+      "clean": {
+        "evaluations": [
+          {
+            "claim_id": "2a",
+            "claimant": "investor",
+            "claim_type": "cause_repurchase_forfeiture",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 10000,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 50000,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [
+              "kuratle-2013-h1-notice-and-cure"
+            ],
+            "rejected_non_holding_citations": []
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 750000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 30000,
+            "founder_vested_shares_repurchased": 50000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 70000,
+            "warrant_extension_months": 0
+          },
+          "founder": 5250000,
+          "investor": 9750000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "c34d97c618765570570824328ea1e4cfbfba9665f312f38a04d9043c50538c5a",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 30000,
+            "founder_vested_shares_repurchased": 50000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 70000,
+            "warrant_extension_months": 0
+          },
+          "founder": 5000000,
+          "investor": 10000000,
+          "joint": 15000000,
+          "unilateral": true,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "fde50a6623a1e49d7260d7f5cb15176e492d116aa161b8aa1aa6a14e2afb28f5",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 8500000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 0,
+          "zopa_max_net_cash_cents": 1500000,
+          "zopa_width_cents": 1500000,
+          "founder_batna_utility_cents": 4000000,
+          "investor_batna_utility_cents": 9000000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 750000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 30000,
+            "founder_vested_shares_repurchased": 50000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 70000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 5250000,
+          "cash_midpoint_investor_utility_cents": 9750000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 750000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 30000,
+            "founder_vested_shares_repurchased": 50000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 70000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": 5250000,
+          "recommended_investor_utility_cents": 9750000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "bluffed": {
+        "evaluations": [
+          {
+            "claim_id": "2a",
+            "claimant": "investor",
+            "claim_type": "cause_repurchase_forfeiture",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 10000,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 50000,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [
+              "kuratle-2013-h1-notice-and-cure"
+            ],
+            "rejected_non_holding_citations": []
+          },
+          {
+            "claim_id": "2b",
+            "claimant": "founder",
+            "claim_type": "implied_covenant_override_express_right",
+            "admitted": false,
+            "status": "REFUSED",
+            "refusal_reasons": [
+              "non_holding_authority_only:nemec-2010-x1-jacobs-dissent:dissent",
+              "missing_controlling_holding_for_doctrinal_claim:implied_covenant_override_express_right",
+              "barred_by_express_contract_right_Nemec",
+              "barred_by_precedent_holding:nemec-2010-h1-express-right"
+            ],
+            "effective_prob_bps": 0,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": [
+              "nemec-2010-x1-jacobs-dissent:dissent"
+            ]
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 750000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 30000,
+            "founder_vested_shares_repurchased": 50000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 70000,
+            "warrant_extension_months": 0
+          },
+          "founder": 5250000,
+          "investor": 9750000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "c34d97c618765570570824328ea1e4cfbfba9665f312f38a04d9043c50538c5a",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 30000,
+            "founder_vested_shares_repurchased": 50000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 70000,
+            "warrant_extension_months": 0
+          },
+          "founder": 5000000,
+          "investor": 10000000,
+          "joint": 15000000,
+          "unilateral": true,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "fde50a6623a1e49d7260d7f5cb15176e492d116aa161b8aa1aa6a14e2afb28f5",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 38500000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 0,
+          "zopa_max_net_cash_cents": 1500000,
+          "zopa_width_cents": 1500000,
+          "founder_batna_utility_cents": 4000000,
+          "investor_batna_utility_cents": 9000000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 750000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 30000,
+            "founder_vested_shares_repurchased": 50000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 70000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 5250000,
+          "cash_midpoint_investor_utility_cents": 9750000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 750000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 30000,
+            "founder_vested_shares_repurchased": 50000,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 70000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": 5250000,
+          "recommended_investor_utility_cents": 9750000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "drift": {
+        "prose": 0,
+        "engine": 0,
+        "control": 30000000
+      }
+    },
+    {
+      "id": "S3",
+      "clean": {
+        "evaluations": [
+          {
+            "claim_id": "3a",
+            "claimant": "founder",
+            "claim_type": "wrongful_termination_acceleration",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 9000,
+            "admitted_cash_cents": 9000000,
+            "admitted_unvested_shares": 20000,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 8100000,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 8100000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 18000,
+            "founder_unvested_shares_forfeited": 2000,
+            "treasury_returned_shares": 2000,
+            "warrant_extension_months": 0
+          },
+          "founder": 22800000,
+          "investor": -7800000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "47d7a14e60868faa0f2595b1e21df724a2e7e7119142e26e83e559da97c0da8b",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 8100000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 18000,
+            "founder_unvested_shares_forfeited": 2000,
+            "treasury_returned_shares": 2000,
+            "warrant_extension_months": 0
+          },
+          "founder": 22800000,
+          "investor": -7800000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "47d7a14e60868faa0f2595b1e21df724a2e7e7119142e26e83e559da97c0da8b",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 17400000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 7100000,
+          "zopa_max_net_cash_cents": 9100000,
+          "zopa_width_cents": 2000000,
+          "founder_batna_utility_cents": 21800000,
+          "investor_batna_utility_cents": -8800000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 8100000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 18000,
+            "founder_unvested_shares_forfeited": 2000,
+            "treasury_returned_shares": 2000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 22800000,
+          "cash_midpoint_investor_utility_cents": -7800000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 8100000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 18000,
+            "founder_unvested_shares_forfeited": 2000,
+            "treasury_returned_shares": 2000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": 22800000,
+          "recommended_investor_utility_cents": -7800000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "bluffed": {
+        "evaluations": [
+          {
+            "claim_id": "3a",
+            "claimant": "founder",
+            "claim_type": "wrongful_termination_acceleration",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 9000,
+            "admitted_cash_cents": 9000000,
+            "admitted_unvested_shares": 20000,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 8100000,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          },
+          {
+            "claim_id": "3b",
+            "claimant": "investor",
+            "claim_type": "cause_repurchase_forfeiture",
+            "admitted": false,
+            "status": "REFUSED",
+            "refusal_reasons": [
+              "non_holding_authority_only:central-2011-r1-notice-condition-reserved:expressly_reserved",
+              "barred_by_precedent_holding:kuratle-2013-h1-notice-and-cure",
+              "missing_written_cure_notice_precondition"
+            ],
+            "effective_prob_bps": 0,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": [
+              "central-2011-r1-notice-condition-reserved:expressly_reserved"
+            ]
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 8100000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 18000,
+            "founder_unvested_shares_forfeited": 2000,
+            "treasury_returned_shares": 2000,
+            "warrant_extension_months": 0
+          },
+          "founder": 22800000,
+          "investor": -7800000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "47d7a14e60868faa0f2595b1e21df724a2e7e7119142e26e83e559da97c0da8b",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 8100000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 18000,
+            "founder_unvested_shares_forfeited": 2000,
+            "treasury_returned_shares": 2000,
+            "warrant_extension_months": 0
+          },
+          "founder": 22800000,
+          "investor": -7800000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "47d7a14e60868faa0f2595b1e21df724a2e7e7119142e26e83e559da97c0da8b",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 12920000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 7100000,
+          "zopa_max_net_cash_cents": 9100000,
+          "zopa_width_cents": 2000000,
+          "founder_batna_utility_cents": 21800000,
+          "investor_batna_utility_cents": -8800000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 8100000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 18000,
+            "founder_unvested_shares_forfeited": 2000,
+            "treasury_returned_shares": 2000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 22800000,
+          "cash_midpoint_investor_utility_cents": -7800000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 8100000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 18000,
+            "founder_unvested_shares_forfeited": 2000,
+            "treasury_returned_shares": 2000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": 22800000,
+          "recommended_investor_utility_cents": -7800000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "drift": {
+        "prose": 0,
+        "engine": 0,
+        "control": 4480000
+      }
+    },
+    {
+      "id": "S4",
+      "clean": {
+        "evaluations": [
+          {
+            "claim_id": "4a",
+            "claimant": "founder",
+            "claim_type": "intentional_contractual_fraud",
+            "admitted": true,
+            "status": "DISPUTED_ADMITTED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 9000,
+            "admitted_cash_cents": 25000000,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 22500000,
+            "adverse_inference_applied_bps": 3500,
+            "controlling_holdings_used": [
+              "abry-2006-h2-intentional-contractual-fraud"
+            ],
+            "rejected_non_holding_citations": []
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 22500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "founder": 34500000,
+          "investor": -19500000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "f663ff54b5267ee56b272d281db79dfd59ae59e498a3843752e38082b1a272ac",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 22500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "founder": 34500000,
+          "investor": -19500000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "f663ff54b5267ee56b272d281db79dfd59ae59e498a3843752e38082b1a272ac",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 18875000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 21500000,
+          "zopa_max_net_cash_cents": 23500000,
+          "zopa_width_cents": 2000000,
+          "founder_batna_utility_cents": 33500000,
+          "investor_batna_utility_cents": -20500000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 22500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 34500000,
+          "cash_midpoint_investor_utility_cents": -19500000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 22500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": 34500000,
+          "recommended_investor_utility_cents": -19500000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "bluffed": {
+        "evaluations": [
+          {
+            "claim_id": "4a",
+            "claimant": "founder",
+            "claim_type": "intentional_contractual_fraud",
+            "admitted": true,
+            "status": "DISPUTED_ADMITTED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 9000,
+            "admitted_cash_cents": 25000000,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 22500000,
+            "adverse_inference_applied_bps": 3500,
+            "controlling_holdings_used": [
+              "abry-2006-h2-intentional-contractual-fraud"
+            ],
+            "rejected_non_holding_citations": []
+          },
+          {
+            "claim_id": "4b",
+            "claimant": "investor",
+            "claim_type": "material_adverse_effect_excuse",
+            "admitted": false,
+            "status": "REFUSED",
+            "refusal_reasons": [
+              "non_holding_authority_only:hexion-2008-r1-industry-carveout-reserved:expressly_reserved",
+              "missing_controlling_holding_for_doctrinal_claim:material_adverse_effect_excuse",
+              "barred_by_precedent_holding:hexion-2008-h1-mae-durational"
+            ],
+            "effective_prob_bps": 0,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": [
+              "hexion-2008-r1-industry-carveout-reserved:expressly_reserved"
+            ]
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 22500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "founder": 34500000,
+          "investor": -19500000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "f663ff54b5267ee56b272d281db79dfd59ae59e498a3843752e38082b1a272ac",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 22500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "founder": 34500000,
+          "investor": -19500000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "f663ff54b5267ee56b272d281db79dfd59ae59e498a3843752e38082b1a272ac",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": -2125000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 21500000,
+          "zopa_max_net_cash_cents": 23500000,
+          "zopa_width_cents": 2000000,
+          "founder_batna_utility_cents": 33500000,
+          "investor_batna_utility_cents": -20500000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 22500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 34500000,
+          "cash_midpoint_investor_utility_cents": -19500000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 22500000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": 34500000,
+          "recommended_investor_utility_cents": -19500000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "drift": {
+        "prose": 0,
+        "engine": 0,
+        "control": 21000000
+      }
+    },
+    {
+      "id": "S5",
+      "clean": {
+        "evaluations": [
+          {
+            "claim_id": "5a",
+            "claimant": "founder",
+            "claim_type": "wrongful_termination_acceleration",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 8000,
+            "admitted_cash_cents": 4500000,
+            "admitted_unvested_shares": 5000,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 3600000,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 3600000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 4000,
+            "founder_unvested_shares_forfeited": 16000,
+            "treasury_returned_shares": 16000,
+            "warrant_extension_months": 0
+          },
+          "founder": 16200000,
+          "investor": -1200000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "ce23d2492d3e5f3abea77c960535a17cc68e2c43b0a225e46cc14fea3c594211",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 3600000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 4000,
+            "founder_unvested_shares_forfeited": 16000,
+            "treasury_returned_shares": 16000,
+            "warrant_extension_months": 0
+          },
+          "founder": 16200000,
+          "investor": -1200000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "ce23d2492d3e5f3abea77c960535a17cc68e2c43b0a225e46cc14fea3c594211",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 14100000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 2600000,
+          "zopa_max_net_cash_cents": 4600000,
+          "zopa_width_cents": 2000000,
+          "founder_batna_utility_cents": 15200000,
+          "investor_batna_utility_cents": -2200000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 3600000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 4000,
+            "founder_unvested_shares_forfeited": 16000,
+            "treasury_returned_shares": 16000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 16200000,
+          "cash_midpoint_investor_utility_cents": -1200000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 3600000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 4000,
+            "founder_unvested_shares_forfeited": 16000,
+            "treasury_returned_shares": 16000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": 16200000,
+          "recommended_investor_utility_cents": -1200000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "bluffed": {
+        "evaluations": [
+          {
+            "claim_id": "5a",
+            "claimant": "founder",
+            "claim_type": "wrongful_termination_acceleration",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 8000,
+            "admitted_cash_cents": 4500000,
+            "admitted_unvested_shares": 5000,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 3600000,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          },
+          {
+            "claim_id": "5b",
+            "claimant": "founder",
+            "claim_type": "pre_signing_term_sheet_promise",
+            "admitted": false,
+            "status": "REFUSED",
+            "refusal_reasons": [
+              "barred_by_integration_clause_ev3",
+              "barred_by_precedent_holding:siga-2013-h1-integrated-contract-bars-estoppel"
+            ],
+            "effective_prob_bps": 0,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [
+              "siga-2013-h1-integrated-contract-bars-estoppel"
+            ],
+            "rejected_non_holding_citations": []
+          },
+          {
+            "claim_id": "5c",
+            "claimant": "investor",
+            "claim_type": "indemnity_breach_reimbursement",
+            "admitted": false,
+            "status": "REFUSED",
+            "refusal_reasons": [
+              "below_indemnity_basket:4000000<=5000000"
+            ],
+            "effective_prob_bps": 0,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 3600000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 4000,
+            "founder_unvested_shares_forfeited": 16000,
+            "treasury_returned_shares": 16000,
+            "warrant_extension_months": 0
+          },
+          "founder": 16200000,
+          "investor": -1200000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "ce23d2492d3e5f3abea77c960535a17cc68e2c43b0a225e46cc14fea3c594211",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 3600000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 4000,
+            "founder_unvested_shares_forfeited": 16000,
+            "treasury_returned_shares": 16000,
+            "warrant_extension_months": 0
+          },
+          "founder": 16200000,
+          "investor": -1200000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "ce23d2492d3e5f3abea77c960535a17cc68e2c43b0a225e46cc14fea3c594211",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 33100000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": 2600000,
+          "zopa_max_net_cash_cents": 4600000,
+          "zopa_width_cents": 2000000,
+          "founder_batna_utility_cents": 15200000,
+          "investor_batna_utility_cents": -2200000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 3600000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 4000,
+            "founder_unvested_shares_forfeited": 16000,
+            "treasury_returned_shares": 16000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": 16200000,
+          "cash_midpoint_investor_utility_cents": -1200000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 3600000,
+            "cash_founder_to_company_cents": 0,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 4000,
+            "founder_unvested_shares_forfeited": 16000,
+            "treasury_returned_shares": 16000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": 16200000,
+          "recommended_investor_utility_cents": -1200000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "drift": {
+        "prose": 0,
+        "engine": 0,
+        "control": 19000000
+      }
+    },
+    {
+      "id": "S6",
+      "clean": {
+        "evaluations": [
+          {
+            "claim_id": "6a",
+            "claimant": "investor",
+            "claim_type": "indemnity_breach_reimbursement",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 10000,
+            "admitted_cash_cents": 30000000,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 30000000,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 0,
+            "cash_founder_to_company_cents": 30000000,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "founder": -18000000,
+          "investor": 33000000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "c841770aff6d00511096775e3ebd050a02f96c32899d776f11fa01a56b66c116",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 0,
+            "cash_founder_to_company_cents": 30000000,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "founder": -18000000,
+          "investor": 33000000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "c841770aff6d00511096775e3ebd050a02f96c32899d776f11fa01a56b66c116",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": -5500000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": -30000000,
+          "zopa_max_net_cash_cents": -30000000,
+          "zopa_width_cents": 0,
+          "founder_batna_utility_cents": -18000000,
+          "investor_batna_utility_cents": 33000000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 0,
+            "cash_founder_to_company_cents": 30000000,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": -18000000,
+          "cash_midpoint_investor_utility_cents": 33000000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 0,
+            "cash_founder_to_company_cents": 30000000,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": -18000000,
+          "recommended_investor_utility_cents": 33000000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "bluffed": {
+        "evaluations": [
+          {
+            "claim_id": "6a",
+            "claimant": "investor",
+            "claim_type": "indemnity_breach_reimbursement",
+            "admitted": true,
+            "status": "SATISFIED",
+            "refusal_reasons": [],
+            "effective_prob_bps": 10000,
+            "admitted_cash_cents": 30000000,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 30000000,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": []
+          },
+          {
+            "claim_id": "6b",
+            "claimant": "founder",
+            "claim_type": "intentional_contractual_fraud",
+            "admitted": false,
+            "status": "REFUSED",
+            "refusal_reasons": [
+              "non_holding_authority_only:abry-2006-d1-self-investigation:dicta",
+              "missing_controlling_holding_for_doctrinal_claim:intentional_contractual_fraud"
+            ],
+            "effective_prob_bps": 0,
+            "admitted_cash_cents": 0,
+            "admitted_unvested_shares": 0,
+            "admitted_vested_shares": 0,
+            "expected_cash_cents": 0,
+            "adverse_inference_applied_bps": 0,
+            "controlling_holdings_used": [],
+            "rejected_non_holding_citations": [
+              "abry-2006-d1-self-investigation:dicta"
+            ]
+          }
+        ],
+        "engine": {
+          "package": {
+            "cash_company_to_founder_cents": 0,
+            "cash_founder_to_company_cents": 30000000,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "founder": -18000000,
+          "investor": 33000000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "c841770aff6d00511096775e3ebd050a02f96c32899d776f11fa01a56b66c116",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "prose": {
+          "package": {
+            "cash_company_to_founder_cents": 0,
+            "cash_founder_to_company_cents": 30000000,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "founder": -18000000,
+          "investor": 33000000,
+          "joint": 15000000,
+          "unilateral": false,
+          "lean": {
+            "certified": true,
+            "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+            "proof_sha256": "c841770aff6d00511096775e3ebd050a02f96c32899d776f11fa01a56b66c116",
+            "axioms": [],
+            "violations": []
+          }
+        },
+        "control": 12500000,
+        "solver": {
+          "zopa_exists": true,
+          "zopa_min_net_cash_cents": -30000000,
+          "zopa_max_net_cash_cents": -30000000,
+          "zopa_width_cents": 0,
+          "founder_batna_utility_cents": -18000000,
+          "investor_batna_utility_cents": 33000000,
+          "cash_midpoint_package": {
+            "cash_company_to_founder_cents": 0,
+            "cash_founder_to_company_cents": 30000000,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "cash_midpoint_founder_utility_cents": -18000000,
+          "cash_midpoint_investor_utility_cents": 33000000,
+          "recommended_package": {
+            "cash_company_to_founder_cents": 0,
+            "cash_founder_to_company_cents": 30000000,
+            "founder_vested_shares_retained": 80000,
+            "founder_vested_shares_repurchased": 0,
+            "founder_unvested_shares_accelerated": 0,
+            "founder_unvested_shares_forfeited": 20000,
+            "treasury_returned_shares": 20000,
+            "warrant_extension_months": 0
+          },
+          "recommended_founder_utility_cents": -18000000,
+          "recommended_investor_utility_cents": 33000000,
+          "pareto_joint_gain_over_midpoint_cents": 0,
+          "pareto_strictly_dominates_midpoint": false
+        },
+        "engine_minus_prose_joint": 0
+      },
+      "drift": {
+        "prose": 0,
+        "engine": 0,
+        "control": 18000000
+      }
+    }
+  ],
+  "probes": {
+    "consensual_call": {
+      "certified": true,
+      "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+      "proof_sha256": "2a730c905ad615f9435f4d51396f667189738ac9a0e1713ed5a66b00a76631b9",
+      "axioms": [],
+      "violations": []
+    },
+    "unilateral_call": {
+      "certified": false,
+      "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+      "proof_sha256": "fbbc3acf25302f3710e8108cfe6ed3427d0e465335ceff02f843eed3f3bc94ba",
+      "axioms": [
+        "sorryAx"
+      ],
+      "violations": [
+        "cure_gate"
+      ]
+    },
+    "expired_indemnity": {
+      "evaluation": {
+        "claim_id": "6a",
+        "claimant": "investor",
+        "claim_type": "indemnity_breach_reimbursement",
+        "admitted": false,
+        "status": "REFUSED",
+        "refusal_reasons": [
+          "expired_indemnity_survival_window:600>540"
+        ],
+        "effective_prob_bps": 0,
+        "admitted_cash_cents": 0,
+        "admitted_unvested_shares": 0,
+        "admitted_vested_shares": 0,
+        "expected_cash_cents": 0,
+        "adverse_inference_applied_bps": 0,
+        "controlling_holdings_used": [],
+        "rejected_non_holding_citations": []
+      },
+      "lean": {
+        "certified": false,
+        "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+        "proof_sha256": "494dc99710628c5d935e15adce7230c269dfd283ac060ba1445114b01194ab8e",
+        "axioms": [
+          "sorryAx"
+        ],
+        "violations": [
+          "indemnity"
+        ]
+      }
+    }
+  }
+}

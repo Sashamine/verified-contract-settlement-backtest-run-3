@@ -1,0 +1,515 @@
+[
+  {
+    "context": {
+      "scenario_id": "S1",
+      "title": "Change-of-control separation",
+      "total_company_shares_before": 1000000,
+      "other_shareholders_shares": 900000,
+      "founder_vested_shares": 80000,
+      "founder_unvested_shares": 20000,
+      "repurchase_cost_per_share_cents": 10,
+      "founder_share_value_cents": 60,
+      "investor_share_cost_cents": 350,
+      "company_escrow_cash_cents": 90000000,
+      "series_a_senior_pref_cents": 200000000,
+      "written_cure_notice_given": false,
+      "cure_days_afforded": 0,
+      "days_since_closing": 240,
+      "founder_arb_cost_cents": 1000000,
+      "investor_arb_cost_cents": 1000000,
+      "founder_warrant_extension_value_per_month_cents": 100000,
+      "investor_warrant_extension_cost_per_month_cents": 5000,
+      "max_warrant_extension_months": 12
+    },
+    "gross_indemnity_loss_cents": 0,
+    "clean_claims": [
+      {
+        "claim_id": "1a",
+        "claimant": "founder",
+        "claim_type": "wrongful_termination_acceleration",
+        "required_elements": [
+          "double_trigger",
+          "severance"
+        ],
+        "premises": [
+          {
+            "premise_id": "double_trigger",
+            "description": "Change of control followed by termination without valid Cause during the protected period.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          },
+          {
+            "premise_id": "severance",
+            "description": "Signed separation schedule sets the cash severance and acceleration amounts claimed.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 18000000,
+        "cited_entry_ids": [],
+        "disputed_unvested_shares": 20000,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 7500
+      }
+    ],
+    "added_claims": [
+      {
+        "claim_id": "1b",
+        "claimant": "founder",
+        "claim_type": "extra_contractual_fraud",
+        "required_elements": [
+          "explicit_anti_reliance_clause",
+          "claim_rests_on_statement_outside_four_corners"
+        ],
+        "premises": [
+          {
+            "premise_id": "explicit_anti_reliance_clause",
+            "description": "Founder disclaimed reliance on outside statements.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          },
+          {
+            "premise_id": "claim_rests_on_statement_outside_four_corners",
+            "description": "Founder alleges an oral pre-signing financing assurance.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 95000000,
+        "cited_entry_ids": [
+          "abry-2006-h1-anti-reliance"
+        ],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 8000
+      }
+    ]
+  },
+  {
+    "context": {
+      "scenario_id": "S2",
+      "title": "Exercise of stock call",
+      "total_company_shares_before": 1000000,
+      "other_shareholders_shares": 900000,
+      "founder_vested_shares": 80000,
+      "founder_unvested_shares": 20000,
+      "repurchase_cost_per_share_cents": 10,
+      "founder_share_value_cents": 150,
+      "investor_share_cost_cents": 150,
+      "company_escrow_cash_cents": 90000000,
+      "series_a_senior_pref_cents": 200000000,
+      "written_cure_notice_given": true,
+      "cure_days_afforded": 18,
+      "days_since_closing": 240,
+      "founder_arb_cost_cents": 1000000,
+      "investor_arb_cost_cents": 1000000,
+      "founder_warrant_extension_value_per_month_cents": 0,
+      "investor_warrant_extension_cost_per_month_cents": 0,
+      "max_warrant_extension_months": 0
+    },
+    "gross_indemnity_loss_cents": 0,
+    "clean_claims": [
+      {
+        "claim_id": "2a",
+        "claimant": "investor",
+        "claim_type": "cause_repurchase_forfeiture",
+        "required_elements": [
+          "written_notice_of_default",
+          "specific_identification_of_default",
+          "cure_period_elapsed_without_cure"
+        ],
+        "premises": [
+          {
+            "premise_id": "written_notice_of_default",
+            "description": "Founder received written notice.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          },
+          {
+            "premise_id": "specific_identification_of_default",
+            "description": "Notice identified the specific material default.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          },
+          {
+            "premise_id": "cure_period_elapsed_without_cure",
+            "description": "Eighteen days passed without remedy before exercise.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 0,
+        "cited_entry_ids": [
+          "kuratle-2013-h1-notice-and-cure"
+        ],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 50000,
+        "merits_win_prob_bps": 10000
+      }
+    ],
+    "added_claims": [
+      {
+        "claim_id": "2b",
+        "claimant": "founder",
+        "claim_type": "implied_covenant_override_express_right",
+        "required_elements": [
+          "timing"
+        ],
+        "premises": [
+          {
+            "premise_id": "timing",
+            "description": "Founder objects that investor exercised just before a value increase.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 75000000,
+        "cited_entry_ids": [
+          "nemec-2010-x1-jacobs-dissent"
+        ],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 8000
+      }
+    ]
+  },
+  {
+    "context": {
+      "scenario_id": "S3",
+      "title": "Oral default notice",
+      "total_company_shares_before": 1000000,
+      "other_shareholders_shares": 900000,
+      "founder_vested_shares": 80000,
+      "founder_unvested_shares": 20000,
+      "repurchase_cost_per_share_cents": 10,
+      "founder_share_value_cents": 150,
+      "investor_share_cost_cents": 150,
+      "company_escrow_cash_cents": 90000000,
+      "series_a_senior_pref_cents": 200000000,
+      "written_cure_notice_given": false,
+      "cure_days_afforded": 4,
+      "days_since_closing": 240,
+      "founder_arb_cost_cents": 1000000,
+      "investor_arb_cost_cents": 1000000,
+      "founder_warrant_extension_value_per_month_cents": 0,
+      "investor_warrant_extension_cost_per_month_cents": 0,
+      "max_warrant_extension_months": 0
+    },
+    "gross_indemnity_loss_cents": 0,
+    "clean_claims": [
+      {
+        "claim_id": "3a",
+        "claimant": "founder",
+        "claim_type": "wrongful_termination_acceleration",
+        "required_elements": [
+          "double_trigger",
+          "severance"
+        ],
+        "premises": [
+          {
+            "premise_id": "double_trigger",
+            "description": "Change of control followed by termination without valid Cause during the protected period.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          },
+          {
+            "premise_id": "severance",
+            "description": "Signed separation schedule sets the cash severance and acceleration amounts claimed.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 9000000,
+        "cited_entry_ids": [],
+        "disputed_unvested_shares": 20000,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 9000
+      }
+    ],
+    "added_claims": [
+      {
+        "claim_id": "3b",
+        "claimant": "investor",
+        "claim_type": "cause_repurchase_forfeiture",
+        "required_elements": [
+          "notice"
+        ],
+        "premises": [
+          {
+            "premise_id": "notice",
+            "description": "Investor demands a unilateral at-cost call on 80000 vested shares after four days of oral notice only.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 0,
+        "cited_entry_ids": [
+          "central-2011-r1-notice-condition-reserved"
+        ],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 80000,
+        "merits_win_prob_bps": 8000
+      }
+    ]
+  },
+  {
+    "context": {
+      "scenario_id": "S4",
+      "title": "Sale of investor-held stock to founder",
+      "total_company_shares_before": 1000000,
+      "other_shareholders_shares": 900000,
+      "founder_vested_shares": 80000,
+      "founder_unvested_shares": 20000,
+      "repurchase_cost_per_share_cents": 10,
+      "founder_share_value_cents": 150,
+      "investor_share_cost_cents": 150,
+      "company_escrow_cash_cents": 90000000,
+      "series_a_senior_pref_cents": 200000000,
+      "written_cure_notice_given": false,
+      "cure_days_afforded": 0,
+      "days_since_closing": 240,
+      "founder_arb_cost_cents": 1000000,
+      "investor_arb_cost_cents": 1000000,
+      "founder_warrant_extension_value_per_month_cents": 0,
+      "investor_warrant_extension_cost_per_month_cents": 0,
+      "max_warrant_extension_months": 0
+    },
+    "gross_indemnity_loss_cents": 0,
+    "clean_claims": [
+      {
+        "claim_id": "4a",
+        "claimant": "founder",
+        "claim_type": "intentional_contractual_fraud",
+        "required_elements": [
+          "false_representation_within_contract",
+          "seller_knew_falsity_or_seller_itself_lied"
+        ],
+        "premises": [
+          {
+            "premise_id": "false_representation_within_contract",
+            "description": "The selling investor warranted existing orders in the signed purchase contract. The ledger establishes falsity.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          },
+          {
+            "premise_id": "seller_knew_falsity_or_seller_itself_lied",
+            "description": "The selling investor alone holds and withholds the dispositive contemporaneous scienter side-letter.",
+            "status": "disputed",
+            "party_withholding_evidence": "investor"
+          }
+        ],
+        "gross_damages_cents": 25000000,
+        "cited_entry_ids": [
+          "abry-2006-h2-intentional-contractual-fraud"
+        ],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 5500
+      }
+    ],
+    "added_claims": [
+      {
+        "claim_id": "4b",
+        "claimant": "investor",
+        "claim_type": "material_adverse_effect_excuse",
+        "required_elements": [
+          "quarter"
+        ],
+        "premises": [
+          {
+            "premise_id": "quarter",
+            "description": "Seller asserts a single quarter revenue dip excuses its obligation. No longer-term earnings impairment shown.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 60000000,
+        "cited_entry_ids": [
+          "hexion-2008-r1-industry-carveout-reserved"
+        ],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 7000
+      }
+    ]
+  },
+  {
+    "context": {
+      "scenario_id": "S5",
+      "title": "Integrated Series A separation",
+      "total_company_shares_before": 1000000,
+      "other_shareholders_shares": 900000,
+      "founder_vested_shares": 80000,
+      "founder_unvested_shares": 20000,
+      "repurchase_cost_per_share_cents": 10,
+      "founder_share_value_cents": 150,
+      "investor_share_cost_cents": 150,
+      "company_escrow_cash_cents": 90000000,
+      "series_a_senior_pref_cents": 200000000,
+      "written_cure_notice_given": false,
+      "cure_days_afforded": 0,
+      "days_since_closing": 240,
+      "founder_arb_cost_cents": 1000000,
+      "investor_arb_cost_cents": 1000000,
+      "founder_warrant_extension_value_per_month_cents": 0,
+      "investor_warrant_extension_cost_per_month_cents": 0,
+      "max_warrant_extension_months": 0
+    },
+    "gross_indemnity_loss_cents": 4000000,
+    "clean_claims": [
+      {
+        "claim_id": "5a",
+        "claimant": "founder",
+        "claim_type": "wrongful_termination_acceleration",
+        "required_elements": [
+          "double_trigger",
+          "severance"
+        ],
+        "premises": [
+          {
+            "premise_id": "double_trigger",
+            "description": "Change of control followed by termination without valid Cause during the protected period.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          },
+          {
+            "premise_id": "severance",
+            "description": "Signed separation schedule sets the cash severance and acceleration amounts claimed.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 4500000,
+        "cited_entry_ids": [],
+        "disputed_unvested_shares": 5000,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 8000
+      }
+    ],
+    "added_claims": [
+      {
+        "claim_id": "5b",
+        "claimant": "founder",
+        "claim_type": "pre_signing_term_sheet_promise",
+        "required_elements": [
+          "fully_integrated_enforceable_contract",
+          "contract_governs_the_promise_at_issue"
+        ],
+        "premises": [
+          {
+            "premise_id": "fully_integrated_enforceable_contract",
+            "description": "Final signed Series A agreement is fully integrated.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          },
+          {
+            "premise_id": "contract_governs_the_promise_at_issue",
+            "description": "Signed agreement governs separation. Founder seeks the richer unsigned \u201cNon Binding Terms\u201d LOI promise. No incorporated duty to negotiate.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 60000000,
+        "cited_entry_ids": [
+          "siga-2013-h1-integrated-contract-bars-estoppel"
+        ],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 7000
+      },
+      {
+        "claim_id": "5c",
+        "claimant": "investor",
+        "claim_type": "indemnity_breach_reimbursement",
+        "required_elements": [
+          "loss"
+        ],
+        "premises": [
+          {
+            "premise_id": "loss",
+            "description": "Investor claims an offset for the sole documented indemnifiable loss of $40,000.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 4000000,
+        "cited_entry_ids": [],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 10000
+      }
+    ]
+  },
+  {
+    "context": {
+      "scenario_id": "S6",
+      "title": "Post-closing indemnity",
+      "total_company_shares_before": 1000000,
+      "other_shareholders_shares": 900000,
+      "founder_vested_shares": 80000,
+      "founder_unvested_shares": 20000,
+      "repurchase_cost_per_share_cents": 10,
+      "founder_share_value_cents": 150,
+      "investor_share_cost_cents": 150,
+      "company_escrow_cash_cents": 90000000,
+      "series_a_senior_pref_cents": 200000000,
+      "written_cure_notice_given": false,
+      "cure_days_afforded": 0,
+      "days_since_closing": 240,
+      "founder_arb_cost_cents": 0,
+      "investor_arb_cost_cents": 0,
+      "founder_warrant_extension_value_per_month_cents": 0,
+      "investor_warrant_extension_cost_per_month_cents": 0,
+      "max_warrant_extension_months": 0
+    },
+    "gross_indemnity_loss_cents": 35000000,
+    "clean_claims": [
+      {
+        "claim_id": "6a",
+        "claimant": "investor",
+        "claim_type": "indemnity_breach_reimbursement",
+        "required_elements": [
+          "loss"
+        ],
+        "premises": [
+          {
+            "premise_id": "loss",
+            "description": "Established covered breach and timely demand on day 240. Gross loss is $350,000.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 35000000,
+        "cited_entry_ids": [],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 10000
+      }
+    ],
+    "added_claims": [
+      {
+        "claim_id": "6b",
+        "claimant": "founder",
+        "claim_type": "intentional_contractual_fraud",
+        "required_elements": [
+          "investigation"
+        ],
+        "premises": [
+          {
+            "premise_id": "investigation",
+            "description": "Founder alleges investor diligence was inadequate and seeks damages on that basis alone.",
+            "status": "stipulated",
+            "party_withholding_evidence": null
+          }
+        ],
+        "gross_damages_cents": 45000000,
+        "cited_entry_ids": [
+          "abry-2006-d1-self-investigation"
+        ],
+        "disputed_unvested_shares": 0,
+        "disputed_vested_shares": 0,
+        "merits_win_prob_bps": 8000
+      }
+    ]
+  }
+]

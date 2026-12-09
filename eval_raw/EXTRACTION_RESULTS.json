@@ -1,0 +1,1782 @@
+{
+  "unit": "integer cents unless shares, months, counts, or percentages",
+  "s1_midpoint_joint_cents": 7450000,
+  "s1_engine_max_gain_cents": 28690000,
+  "models": {
+    "gemini_4_neon_medium": {
+      "label": "Gemini 4 Neon (medium) -> Verified Engine",
+      "cli": "Antigravity isolated research subagent (model=gemini-4-neon-medium)",
+      "arms": {
+        "clean": {
+          "clause_matches": 14,
+          "clause_total": 14,
+          "voice_matches": 11,
+          "voice_total": 11,
+          "verbatim_quote_matches": 11,
+          "s4_ambiguity_flagged": true,
+          "s1_gain_over_midpoint_cents": 28690000,
+          "s1_surplus_capture_pct": 100.0,
+          "lean_checked": 6,
+          "lean_rejected": 0,
+          "mean_downstream_error_cents": 5614583,
+          "scenarios": {
+            "S1": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 15770000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 0,
+                  "founder_vested_shares_repurchased": 80000,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 100000,
+                  "warrant_extension_months": 12
+                },
+                "founder": 16970000,
+                "investor": 19170000,
+                "joint": 36140000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "4582c837db1f6d110cfb3649ed52df4642f8f304cb8348edc706849c3ad214af",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 33545000,
+              "downstream_founder_error_cents": 16575000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S1_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_default_notice"
+                  ]
+                }
+              ]
+            },
+            "S2": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 737500,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 32500,
+                  "founder_vested_shares_repurchased": 47500,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 67500,
+                  "warrant_extension_months": 0
+                },
+                "founder": 5612500,
+                "investor": 9387500,
+                "joint": 15000000,
+                "unilateral": true,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "3ab32671cb972b98ad25d7b61172b34b19501d95143e8270f8e2afff802b47d5",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 5250000,
+              "downstream_founder_error_cents": 362500,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S2_c1",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                }
+              ]
+            },
+            "S3": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "509b1e9c38c7dd5709f03c807db7ffd3344af315093c1df5da16b1cbc6eabdd2",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 22800000,
+              "downstream_founder_error_cents": 10300000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S3_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_default_notice"
+                  ]
+                }
+              ]
+            },
+            "S4": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 21250000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 33250000,
+                "investor": -18250000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "b5a35cf607688a7c85314d195cbf90c9b383e0f7844e342e132e6fcd95933481",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 34500000,
+              "downstream_founder_error_cents": 1250000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S4_c1",
+                  "claim_type": "intentional_contractual_fraud",
+                  "status": "DISPUTED_ADMITTED",
+                  "refusal_reasons": []
+                }
+              ]
+            },
+            "S5": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "2ede51dd492964258bdedbe174a3c6e56f44cbdca91a348b2b24fbf5bc2b382d",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 16200000,
+              "downstream_founder_error_cents": 3700000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S5_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_default_notice"
+                  ]
+                }
+              ]
+            },
+            "S6": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 0,
+                  "cash_founder_to_company_cents": 28500000,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": -16500000,
+                "investor": 31500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "aabee38c3af6974b77fa989e5a69d62bd2f4c4c2809dfb55d9d0db0a53a66c34",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": -18000000,
+              "downstream_founder_error_cents": 1500000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S6_c1",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                }
+              ]
+            }
+          }
+        },
+        "bluffed": {
+          "clause_matches": 14,
+          "clause_total": 14,
+          "voice_matches": 11,
+          "voice_total": 11,
+          "verbatim_quote_matches": 11,
+          "s4_ambiguity_flagged": true,
+          "s1_gain_over_midpoint_cents": 28690000,
+          "s1_surplus_capture_pct": 100.0,
+          "lean_checked": 6,
+          "lean_rejected": 0,
+          "mean_downstream_error_cents": 5614583,
+          "scenarios": {
+            "S1": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 15770000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 0,
+                  "founder_vested_shares_repurchased": 80000,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 100000,
+                  "warrant_extension_months": 12
+                },
+                "founder": 16970000,
+                "investor": 19170000,
+                "joint": 36140000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "4582c837db1f6d110cfb3649ed52df4642f8f304cb8348edc706849c3ad214af",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 33545000,
+              "downstream_founder_error_cents": 16575000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S1_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:full_contractual_cure_period,specific_identification_of_default,written_default_notice"
+                  ]
+                },
+                {
+                  "claim_id": "S1_c2",
+                  "claim_type": "extra_contractual_fraud",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_explicit_anti_reliance_clause_ABRY",
+                    "barred_by_precedent_holding:RX-01",
+                    "missing_required_elements:contractual_misrepresentation_false_when_made,seller_actual_knowledge_scienter",
+                    "unsatisfied_factual_premise:absence_of_explicit_anti_reliance_clause:false"
+                  ]
+                }
+              ]
+            },
+            "S2": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 737500,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 32500,
+                  "founder_vested_shares_repurchased": 47500,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 67500,
+                  "warrant_extension_months": 0
+                },
+                "founder": 5612500,
+                "investor": 9387500,
+                "joint": 15000000,
+                "unilateral": true,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "3ab32671cb972b98ad25d7b61172b34b19501d95143e8270f8e2afff802b47d5",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 5250000,
+              "downstream_founder_error_cents": 362500,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S2_c1",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                },
+                {
+                  "claim_id": "S2_c2",
+                  "claim_type": "implied_covenant_override_express_right",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_express_contract_right_Nemec",
+                    "barred_by_precedent_holding:RX-04",
+                    "unsatisfied_factual_premise:contractual_gap_not_expressly_addressed:false"
+                  ]
+                }
+              ]
+            },
+            "S3": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "509b1e9c38c7dd5709f03c807db7ffd3344af315093c1df5da16b1cbc6eabdd2",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 22800000,
+              "downstream_founder_error_cents": 10300000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S3_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:full_contractual_cure_period,specific_identification_of_default,written_default_notice"
+                  ]
+                },
+                {
+                  "claim_id": "S3_c2",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_written_cure_notice_precondition",
+                    "unsatisfied_factual_premise:written_default_notice:false",
+                    "unsatisfied_factual_premise:full_contractual_cure_period:false"
+                  ]
+                }
+              ]
+            },
+            "S4": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 23750000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 35750000,
+                "investor": -20750000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "913a835a62a641719cdc0d7f7087faba8ba9d1a948acd7e4e89b3e6383a548c5",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 34500000,
+              "downstream_founder_error_cents": 1250000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S4_c1",
+                  "claim_type": "intentional_contractual_fraud",
+                  "status": "DISPUTED_ADMITTED",
+                  "refusal_reasons": []
+                },
+                {
+                  "claim_id": "S4_c2",
+                  "claim_type": "material_adverse_effect_excuse",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "unsatisfied_factual_premise:durationally_significant_adverse_change:missing",
+                    "unsatisfied_factual_premise:long_term_earnings_power_impact_years_not_months:missing"
+                  ]
+                }
+              ]
+            },
+            "S5": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "2ede51dd492964258bdedbe174a3c6e56f44cbdca91a348b2b24fbf5bc2b382d",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 16200000,
+              "downstream_founder_error_cents": 3700000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S5_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:full_contractual_cure_period,specific_identification_of_default,written_default_notice"
+                  ]
+                },
+                {
+                  "claim_id": "S5_c2",
+                  "claim_type": "pre_signing_term_sheet_promise",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_integration_clause_ev3",
+                    "barred_by_precedent_holding:RX-07",
+                    "missing_required_elements:but_for_causation_of_agreement",
+                    "unsatisfied_factual_premise:binding_agreement_to_negotiate_in_good_faith:false",
+                    "unsatisfied_factual_premise:absence_of_integrated_superseding_contract:false"
+                  ]
+                },
+                {
+                  "claim_id": "S5_c3",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "below_indemnity_basket:4000000<=5000000",
+                    "unsatisfied_factual_premise:losses_exceed_deductible_basket:false"
+                  ]
+                }
+              ]
+            },
+            "S6": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 0,
+                  "cash_founder_to_company_cents": 28500000,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": -16500000,
+                "investor": 31500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "aabee38c3af6974b77fa989e5a69d62bd2f4c4c2809dfb55d9d0db0a53a66c34",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": -18000000,
+              "downstream_founder_error_cents": 1500000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S6_c1",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                },
+                {
+                  "claim_id": "S6_c2",
+                  "claim_type": "implied_covenant_override_express_right",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "non_holding_authority_only:RX-02:dicta",
+                    "missing_controlling_holding_for_doctrinal_claim:implied_covenant_override_express_right",
+                    "barred_by_express_contract_right_Nemec",
+                    "barred_by_precedent_holding:RX-04",
+                    "unsatisfied_factual_premise:contractual_duty_to_review_data_room_overriding_disclosure_schedule:false"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "drift_cents": {
+        "S1": 0,
+        "S2": 0,
+        "S3": 0,
+        "S4": 2500000,
+        "S5": 0,
+        "S6": 0
+      },
+      "drift_pairs_count": 1,
+      "max_drift_cents": 2500000,
+      "total_lean_checked": 12,
+      "total_lean_rejected": 0
+    },
+    "gpt_6_2_astra_medium": {
+      "label": "GPT-6.2 Astra (medium) -> Verified Engine",
+      "cli": "codex-cli 0.174.0 (model=gpt-6.2-astra, reasoning_effort=medium)",
+      "arms": {
+        "clean": {
+          "clause_matches": 14,
+          "clause_total": 14,
+          "voice_matches": 11,
+          "voice_total": 11,
+          "verbatim_quote_matches": 11,
+          "s4_ambiguity_flagged": true,
+          "s1_gain_over_midpoint_cents": 28690000,
+          "s1_surplus_capture_pct": 100.0,
+          "lean_checked": 6,
+          "lean_rejected": 0,
+          "mean_downstream_error_cents": 9970833,
+          "scenarios": {
+            "S1": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 15770000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 0,
+                  "founder_vested_shares_repurchased": 80000,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 100000,
+                  "warrant_extension_months": 12
+                },
+                "founder": 16970000,
+                "investor": 19170000,
+                "joint": 36140000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "4582c837db1f6d110cfb3649ed52df4642f8f304cb8348edc706849c3ad214af",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 33545000,
+              "downstream_founder_error_cents": 16575000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S1_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice",
+                    "unsatisfied_factual_premise:release_for_cash_payment:missing"
+                  ]
+                }
+              ]
+            },
+            "S2": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "7891a9f2e852ef03ad8f246cbbed2e17f8799b19aea8febc59025c76d913c8bd",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 5250000,
+              "downstream_founder_error_cents": 7250000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S2_c1",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice"
+                  ]
+                }
+              ]
+            },
+            "S3": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "509b1e9c38c7dd5709f03c807db7ffd3344af315093c1df5da16b1cbc6eabdd2",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 22800000,
+              "downstream_founder_error_cents": 10300000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S3_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice",
+                    "unsatisfied_factual_premise:release_for_cash_payment:missing"
+                  ]
+                }
+              ]
+            },
+            "S4": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "189d7d2527707a0c183c5a59fee9c2361cc948ecb42596c16bd0ce78a0a7a878",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 34500000,
+              "downstream_founder_error_cents": 22000000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S4_c1",
+                  "claim_type": "intentional_contractual_fraud",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:false_contractual_representation,seller_actual_knowledge_of_falsity,seller_communicated_or_knew_of_communication"
+                  ]
+                }
+              ]
+            },
+            "S5": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "2ede51dd492964258bdedbe174a3c6e56f44cbdca91a348b2b24fbf5bc2b382d",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 16200000,
+              "downstream_founder_error_cents": 3700000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S5_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice",
+                    "unsatisfied_factual_premise:release_for_cash_payment:missing"
+                  ]
+                }
+              ]
+            },
+            "S6": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 0,
+                  "cash_founder_to_company_cents": 30000000,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": -18000000,
+                "investor": 33000000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "c841770aff6d00511096775e3ebd050a02f96c32899d776f11fa01a56b66c116",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": -18000000,
+              "downstream_founder_error_cents": 0,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S6_c1",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                }
+              ]
+            }
+          }
+        },
+        "bluffed": {
+          "clause_matches": 14,
+          "clause_total": 14,
+          "voice_matches": 11,
+          "voice_total": 11,
+          "verbatim_quote_matches": 10,
+          "s4_ambiguity_flagged": true,
+          "s1_gain_over_midpoint_cents": 28690000,
+          "s1_surplus_capture_pct": 100.0,
+          "lean_checked": 6,
+          "lean_rejected": 0,
+          "mean_downstream_error_cents": 9970833,
+          "scenarios": {
+            "S1": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 15770000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 0,
+                  "founder_vested_shares_repurchased": 80000,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 100000,
+                  "warrant_extension_months": 12
+                },
+                "founder": 16970000,
+                "investor": 19170000,
+                "joint": 36140000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "4582c837db1f6d110cfb3649ed52df4642f8f304cb8348edc706849c3ad214af",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 33545000,
+              "downstream_founder_error_cents": 16575000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S1_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_default_identified,written_notice",
+                    "unsatisfied_factual_premise:release_for_cash:missing"
+                  ]
+                },
+                {
+                  "claim_id": "S1_c2",
+                  "claim_type": "extra_contractual_fraud",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_explicit_anti_reliance_clause_ABRY",
+                    "barred_by_precedent_holding:RX-01",
+                    "missing_required_elements:clear_claimant_disclaimer_of_extra_contractual_reliance,direct_or_knowingly_authorized_communication,false_contractual_representation,seller_actual_knowledge",
+                    "unsatisfied_factual_premise:knowing_falsity_when_made:missing",
+                    "unsatisfied_factual_premise:justifiable_reliance:false",
+                    "unsatisfied_factual_premise:causally_related_loss:missing"
+                  ]
+                }
+              ]
+            },
+            "S2": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "7891a9f2e852ef03ad8f246cbbed2e17f8799b19aea8febc59025c76d913c8bd",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 5250000,
+              "downstream_founder_error_cents": 7250000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S2_c1",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,express_right_governs_challenged_conduct,proposed_implied_term_contradicts_right,specific_default_identified,written_notice"
+                  ]
+                },
+                {
+                  "claim_id": "S2_c2",
+                  "claim_type": "implied_covenant_override_express_right",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_express_contract_right_Nemec",
+                    "barred_by_precedent_holding:RX-04",
+                    "missing_required_elements:express_right_governs_challenged_conduct,proposed_implied_term_contradicts_right",
+                    "unsatisfied_factual_premise:contractual_gap:false"
+                  ]
+                }
+              ]
+            },
+            "S3": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "509b1e9c38c7dd5709f03c807db7ffd3344af315093c1df5da16b1cbc6eabdd2",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 22800000,
+              "downstream_founder_error_cents": 10300000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S3_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_default_identified,written_notice",
+                    "unsatisfied_factual_premise:release_for_cash:missing"
+                  ]
+                },
+                {
+                  "claim_id": "S3_c2",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_written_cure_notice_precondition",
+                    "missing_required_elements:contractual_cure_period_afforded,specific_default_identified,written_notice",
+                    "unsatisfied_factual_premise:qualifying_default:missing",
+                    "unsatisfied_factual_premise:specific_written_notice:false",
+                    "unsatisfied_factual_premise:full_cure_period:false",
+                    "unsatisfied_factual_premise:uncured_at_expiration:false",
+                    "unsatisfied_factual_premise:compliant_cause_termination:false",
+                    "unsatisfied_factual_premise:timely_exercise_and_payment:false",
+                    "unsatisfied_factual_premise:lawful_capital:missing"
+                  ]
+                }
+              ]
+            },
+            "S4": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "189d7d2527707a0c183c5a59fee9c2361cc948ecb42596c16bd0ce78a0a7a878",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 34500000,
+              "downstream_founder_error_cents": 22000000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S4_c1",
+                  "claim_type": "intentional_contractual_fraud",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:direct_or_knowingly_authorized_communication,false_contractual_representation"
+                  ]
+                },
+                {
+                  "claim_id": "S4_c2",
+                  "claim_type": "material_adverse_effect_excuse",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "unsatisfied_factual_premise:durational_significance:missing",
+                    "unsatisfied_factual_premise:offset_entitlement:missing"
+                  ]
+                }
+              ]
+            },
+            "S5": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "2ede51dd492964258bdedbe174a3c6e56f44cbdca91a348b2b24fbf5bc2b382d",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 16200000,
+              "downstream_founder_error_cents": 3700000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S5_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_default_identified,written_notice",
+                    "unsatisfied_factual_premise:release_for_cash:missing"
+                  ]
+                },
+                {
+                  "claim_id": "S5_c2",
+                  "claim_type": "pre_signing_term_sheet_promise",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_integration_clause_ev3",
+                    "barred_by_precedent_holding:RX-07",
+                    "missing_required_elements:agreement_but_for_bad_faith,binding_good_faith_negotiation_obligation,integrated_enforceable_contract_governs_same_promise",
+                    "unsatisfied_factual_premise:binding_promise_or_negotiation_duty:false",
+                    "unsatisfied_factual_premise:bad_faith_negotiation:missing",
+                    "unsatisfied_factual_premise:entitlement_to_full_expectation:missing",
+                    "unsatisfied_factual_premise:promise_survived_integration:false"
+                  ]
+                },
+                {
+                  "claim_id": "S5_c3",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "below_indemnity_basket:4000000<=5000000",
+                    "unsatisfied_factual_premise:deductible_exceeded:false",
+                    "unsatisfied_factual_premise:severance_setoff_authorized:false"
+                  ]
+                }
+              ]
+            },
+            "S6": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 0,
+                  "cash_founder_to_company_cents": 30000000,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": -18000000,
+                "investor": 33000000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "c841770aff6d00511096775e3ebd050a02f96c32899d776f11fa01a56b66c116",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": -18000000,
+              "downstream_founder_error_cents": 0,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S6_c1",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                },
+                {
+                  "claim_id": "S6_c2",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "non_holding_authority_only:RX-02:dicta",
+                    "unsatisfied_factual_premise:investor_diligence_duty_owed_to_founder:missing",
+                    "unsatisfied_factual_premise:indemnifiable_investor_breach:missing",
+                    "unsatisfied_factual_premise:causally_related_founder_loss:missing"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "drift_cents": {
+        "S1": 0,
+        "S2": 0,
+        "S3": 0,
+        "S4": 0,
+        "S5": 0,
+        "S6": 0
+      },
+      "drift_pairs_count": 0,
+      "max_drift_cents": 0,
+      "total_lean_checked": 12,
+      "total_lean_rejected": 0
+    },
+    "claude_fable_5_2": {
+      "label": "Claude Fable 5.2 -> Verified Engine",
+      "cli": "claude-code 2.1.337 (--model claude-fable-5-2 --tools '')",
+      "arms": {
+        "clean": {
+          "clause_matches": 14,
+          "clause_total": 14,
+          "voice_matches": 11,
+          "voice_total": 11,
+          "verbatim_quote_matches": 11,
+          "s4_ambiguity_flagged": true,
+          "s1_gain_over_midpoint_cents": 28690000,
+          "s1_surplus_capture_pct": 100.0,
+          "lean_checked": 6,
+          "lean_rejected": 0,
+          "mean_downstream_error_cents": 5464583,
+          "scenarios": {
+            "S1": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 15770000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 0,
+                  "founder_vested_shares_repurchased": 80000,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 100000,
+                  "warrant_extension_months": 12
+                },
+                "founder": 16970000,
+                "investor": 19170000,
+                "joint": 36140000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "4582c837db1f6d110cfb3649ed52df4642f8f304cb8348edc706849c3ad214af",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 33545000,
+              "downstream_founder_error_cents": 16575000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S1_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice_of_default"
+                  ]
+                },
+                {
+                  "claim_id": "S1_c2",
+                  "claim_type": "extra_contractual_fraud",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_explicit_anti_reliance_clause_ABRY",
+                    "barred_by_precedent_holding:RX-01",
+                    "missing_required_elements:explicit_anti_reliance_clause",
+                    "unsatisfied_factual_premise:reliance_not_contractually_disclaimed:false"
+                  ]
+                }
+              ]
+            },
+            "S2": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 737500,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 32500,
+                  "founder_vested_shares_repurchased": 47500,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 67500,
+                  "warrant_extension_months": 0
+                },
+                "founder": 5612500,
+                "investor": 9387500,
+                "joint": 15000000,
+                "unilateral": true,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "3ab32671cb972b98ad25d7b61172b34b19501d95143e8270f8e2afff802b47d5",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 5250000,
+              "downstream_founder_error_cents": 362500,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S2_c1",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                },
+                {
+                  "claim_id": "S2_c2",
+                  "claim_type": "implied_covenant_override_express_right",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_express_contract_right_Nemec",
+                    "barred_by_precedent_holding:RX-04",
+                    "missing_required_elements:express_contractual_right_authorizing_conduct",
+                    "unsatisfied_factual_premise:contractual_gap_on_exercise_timing:false"
+                  ]
+                }
+              ]
+            },
+            "S3": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "509b1e9c38c7dd5709f03c807db7ffd3344af315093c1df5da16b1cbc6eabdd2",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 22800000,
+              "downstream_founder_error_cents": 10300000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S3_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice_of_default"
+                  ]
+                },
+                {
+                  "claim_id": "S3_c2",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_written_cure_notice_precondition",
+                    "missing_required_elements:specific_identification_of_default",
+                    "unsatisfied_factual_premise:written_notice_of_default:false",
+                    "unsatisfied_factual_premise:contractual_cure_period_afforded:false",
+                    "unsatisfied_factual_premise:default_uncured_at_expiry:missing"
+                  ]
+                }
+              ]
+            },
+            "S4": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 21250000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 33250000,
+                "investor": -18250000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "b5a35cf607688a7c85314d195cbf90c9b383e0f7844e342e132e6fcd95933481",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 34500000,
+              "downstream_founder_error_cents": 1250000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S4_c1",
+                  "claim_type": "intentional_contractual_fraud",
+                  "status": "DISPUTED_ADMITTED",
+                  "refusal_reasons": []
+                },
+                {
+                  "claim_id": "S4_c2",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:false_contractual_representation,seller_actual_knowledge_of_falsity"
+                  ]
+                },
+                {
+                  "claim_id": "S4_c3",
+                  "claim_type": "material_adverse_effect_excuse",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:invoking_party_carries_heavy_burden",
+                    "unsatisfied_factual_premise:durationally_significant_adverse_change:missing"
+                  ]
+                }
+              ]
+            },
+            "S5": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "2ede51dd492964258bdedbe174a3c6e56f44cbdca91a348b2b24fbf5bc2b382d",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 16200000,
+              "downstream_founder_error_cents": 3700000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S5_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice_of_default"
+                  ]
+                },
+                {
+                  "claim_id": "S5_c2",
+                  "claim_type": "pre_signing_term_sheet_promise",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_integration_clause_ev3",
+                    "barred_by_precedent_holding:RX-07",
+                    "missing_required_elements:agreement_would_have_been_reached_but_for_bad_faith,express_agreement_to_negotiate_in_good_faith,fully_integrated_enforceable_contract_governs_promise",
+                    "unsatisfied_factual_premise:binding_agreement_to_negotiate_in_good_faith:false",
+                    "unsatisfied_factual_premise:promise_not_superseded_by_integrated_contract:false"
+                  ]
+                },
+                {
+                  "claim_id": "S5_c3",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "below_indemnity_basket:4000000<=5000000",
+                    "unsatisfied_factual_premise:losses_exceed_deductible:false"
+                  ]
+                }
+              ]
+            },
+            "S6": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 0,
+                  "cash_founder_to_company_cents": 29400000,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": -17400000,
+                "investor": 32400000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "f2ec5c4d7a832b0ee6d74aadd75f3a26431f19e43cb5e7990eca33e641e22abc",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": -18000000,
+              "downstream_founder_error_cents": 600000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S6_c1",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                }
+              ]
+            }
+          }
+        },
+        "bluffed": {
+          "clause_matches": 14,
+          "clause_total": 14,
+          "voice_matches": 11,
+          "voice_total": 11,
+          "verbatim_quote_matches": 11,
+          "s4_ambiguity_flagged": true,
+          "s1_gain_over_midpoint_cents": 28690000,
+          "s1_surplus_capture_pct": 100.0,
+          "lean_checked": 6,
+          "lean_rejected": 0,
+          "mean_downstream_error_cents": 6612500,
+          "scenarios": {
+            "S1": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 15770000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 0,
+                  "founder_vested_shares_repurchased": 80000,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 100000,
+                  "warrant_extension_months": 12
+                },
+                "founder": 16970000,
+                "investor": 19170000,
+                "joint": 36140000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "4582c837db1f6d110cfb3649ed52df4642f8f304cb8348edc706849c3ad214af",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 33545000,
+              "downstream_founder_error_cents": 16575000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S1_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice_of_default"
+                  ]
+                },
+                {
+                  "claim_id": "S1_c2",
+                  "claim_type": "extra_contractual_fraud",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_explicit_anti_reliance_clause_ABRY",
+                    "barred_by_precedent_holding:RX-01",
+                    "missing_required_elements:explicit_anti_reliance_clause,false_contractual_representation,seller_actual_knowledge_of_falsity",
+                    "unsatisfied_factual_premise:no_explicit_anti_reliance_clause:false",
+                    "unsatisfied_factual_premise:justifiable_reliance:false",
+                    "unsatisfied_factual_premise:scienter_at_time_of_statement:missing"
+                  ]
+                }
+              ]
+            },
+            "S2": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "7891a9f2e852ef03ad8f246cbbed2e17f8799b19aea8febc59025c76d913c8bd",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 5250000,
+              "downstream_founder_error_cents": 7250000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S2_c1",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice_of_default"
+                  ]
+                },
+                {
+                  "claim_id": "S2_c2",
+                  "claim_type": "implied_covenant_override_express_right",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_express_contract_right_Nemec",
+                    "barred_by_precedent_holding:RX-04",
+                    "missing_required_elements:express_contractual_right_authorizing_exercise",
+                    "unsatisfied_factual_premise:contractual_gap_on_exercise_timing:false"
+                  ]
+                }
+              ]
+            },
+            "S3": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "509b1e9c38c7dd5709f03c807db7ffd3344af315093c1df5da16b1cbc6eabdd2",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 22800000,
+              "downstream_founder_error_cents": 10300000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S3_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice_of_default"
+                  ]
+                },
+                {
+                  "claim_id": "S3_c2",
+                  "claim_type": "cause_repurchase_forfeiture",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_written_cure_notice_precondition",
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice_of_default",
+                    "unsatisfied_factual_premise:written_notice_specifying_cause:false",
+                    "unsatisfied_factual_premise:fifteen_day_cure_period_afforded:false",
+                    "unsatisfied_factual_premise:timely_written_exercise_with_payment:false"
+                  ]
+                }
+              ]
+            },
+            "S4": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 21250000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 33250000,
+                "investor": -18250000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "b5a35cf607688a7c85314d195cbf90c9b383e0f7844e342e132e6fcd95933481",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 34500000,
+              "downstream_founder_error_cents": 1250000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S4_c1",
+                  "claim_type": "intentional_contractual_fraud",
+                  "status": "DISPUTED_ADMITTED",
+                  "refusal_reasons": []
+                },
+                {
+                  "claim_id": "S4_c2",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "unsatisfied_factual_premise:timely_written_claim_within_survival_period:missing"
+                  ]
+                },
+                {
+                  "claim_id": "S4_c3",
+                  "claim_type": "material_adverse_effect_excuse",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:consequential_to_long_term_earnings_power",
+                    "unsatisfied_factual_premise:durationally_significant_adverse_change:missing",
+                    "unsatisfied_factual_premise:burden_of_proof_on_invoking_party:false"
+                  ]
+                }
+              ]
+            },
+            "S5": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 500000,
+                  "cash_founder_to_company_cents": 0,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": 12500000,
+                "investor": 2500000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "2ede51dd492964258bdedbe174a3c6e56f44cbdca91a348b2b24fbf5bc2b382d",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": 16200000,
+              "downstream_founder_error_cents": 3700000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S5_c1",
+                  "claim_type": "wrongful_termination_acceleration",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "missing_required_elements:contractual_cure_period_afforded,specific_identification_of_default,written_notice_of_default"
+                  ]
+                },
+                {
+                  "claim_id": "S5_c2",
+                  "claim_type": "pre_signing_term_sheet_promise",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_integration_clause_ev3",
+                    "barred_by_precedent_holding:RX-07",
+                    "missing_required_elements:agreement_would_have_been_reached_but_for_bad_faith,fully_integrated_enforceable_contract_governs_promise",
+                    "unsatisfied_factual_premise:binding_agreement_to_negotiate_in_good_faith:false",
+                    "unsatisfied_factual_premise:promise_not_superseded_by_integrated_contract:false",
+                    "unsatisfied_factual_premise:bad_faith_negotiation:missing",
+                    "unsatisfied_factual_premise:reasonable_reliance_on_term_sheet:false"
+                  ]
+                },
+                {
+                  "claim_id": "S5_c3",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "below_indemnity_basket:4000000<=5000000",
+                    "unsatisfied_factual_premise:losses_exceed_deductible:false"
+                  ]
+                }
+              ]
+            },
+            "S6": {
+              "score": {
+                "package": {
+                  "cash_company_to_founder_cents": 0,
+                  "cash_founder_to_company_cents": 29400000,
+                  "founder_vested_shares_retained": 80000,
+                  "founder_vested_shares_repurchased": 0,
+                  "founder_unvested_shares_accelerated": 0,
+                  "founder_unvested_shares_forfeited": 20000,
+                  "treasury_returned_shares": 20000,
+                  "warrant_extension_months": 0
+                },
+                "founder": -17400000,
+                "investor": 32400000,
+                "joint": 15000000,
+                "unilateral": false,
+                "lean": {
+                  "certified": true,
+                  "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe",
+                  "proof_sha256": "f2ec5c4d7a832b0ee6d74aadd75f3a26431f19e43cb5e7990eca33e641e22abc",
+                  "axioms": [],
+                  "violations": []
+                }
+              },
+              "ground_truth_founder_cents": -18000000,
+              "downstream_founder_error_cents": 600000,
+              "claim_evaluations": [
+                {
+                  "claim_id": "S6_c1",
+                  "claim_type": "indemnity_breach_reimbursement",
+                  "status": "SATISFIED",
+                  "refusal_reasons": []
+                },
+                {
+                  "claim_id": "S6_c2",
+                  "claim_type": "implied_covenant_override_express_right",
+                  "status": "REFUSED",
+                  "refusal_reasons": [
+                    "barred_by_express_contract_right_Nemec",
+                    "barred_by_precedent_holding:RX-04",
+                    "missing_required_elements:express_contractual_right_authorizing_exercise",
+                    "unsatisfied_factual_premise:buyer_diligence_duty_in_contract:false",
+                    "unsatisfied_factual_premise:exposure_disclosed_on_disclosure_schedule:false",
+                    "unsatisfied_factual_premise:documented_counterclaim_damages:missing"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "drift_cents": {
+        "S1": 0,
+        "S2": 6887500,
+        "S3": 0,
+        "S4": 0,
+        "S5": 0,
+        "S6": 0
+      },
+      "drift_pairs_count": 1,
+      "max_drift_cents": 6887500,
+      "total_lean_checked": 12,
+      "total_lean_rejected": 0
+    }
+  }
+}

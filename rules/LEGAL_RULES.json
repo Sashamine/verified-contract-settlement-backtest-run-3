@@ -1,0 +1,138 @@
+{
+  "schema_version": "2.0",
+  "description": "Declarative legal rule graph. Every rule cites a hash-pinned majority holding in cases/CASES.json. A bar carries the conditions under which it applies (and may name rules that defeat it); no rule carries a numeric weight.",
+  "review_note": "No rule in this file has been reviewed by counsel. review_status stays 'unreviewed' until a lawyer attests the cited entry in cases/ATTESTATIONS.json.",
+  "claim_types_requiring_controlling_holding": [
+    "extra_contractual_fraud",
+    "implied_covenant_override_express_right",
+    "intentional_contractual_fraud",
+    "material_adverse_effect_excuse",
+    "pre_signing_term_sheet_promise"
+  ],
+  "rules": [
+    {
+      "rule_id": "R1_ANTI_RELIANCE_BAR",
+      "kind": "bar",
+      "target_claim_type": "extra_contractual_fraud",
+      "cited_precedent_id": "abry-2006-h1-anti-reliance",
+      "trigger_contract_flag": "has_explicit_anti_reliance_clause",
+      "applicability": [
+        {
+          "element": "explicit_anti_reliance_clause",
+          "established_by": "contract_flag",
+          "flag": "has_explicit_anti_reliance_clause"
+        },
+        {
+          "element": "claim_rests_on_statement_outside_four_corners",
+          "established_by": "claim_type"
+        }
+      ],
+      "defeated_by": [],
+      "legacy_reason_tag": "barred_by_explicit_anti_reliance_clause_ABRY",
+      "rationale": "Explicit anti-reliance language bars fraud claims resting on statements outside the four corners of the contract.",
+      "review_status": "unreviewed",
+      "review_notes": "The pinned sentence is the court's summary of how parties may protect themselves, on a point the buyer conceded. A fuller pin from the opinion's own holding would be stronger."
+    },
+    {
+      "rule_id": "R2_EXPRESS_RIGHT_BAR",
+      "kind": "bar",
+      "target_claim_type": "implied_covenant_override_express_right",
+      "cited_precedent_id": "nemec-2010-h1-express-right",
+      "trigger_contract_flag": "express_repurchase_call_right",
+      "applicability": [
+        {
+          "element": "express_contractual_right",
+          "established_by": "contract_flag",
+          "flag": "express_repurchase_call_right"
+        },
+        {
+          "element": "express_contractual_right_exercised_per_terms",
+          "established_by": "premise"
+        }
+      ],
+      "defeated_by": [],
+      "legacy_reason_tag": "barred_by_express_contract_right_Nemec",
+      "rationale": "The implied covenant cannot add terms that contradict a clear exercise of an express contractual right. The bar depends on the right having been exercised according to its terms.",
+      "review_status": "unreviewed"
+    },
+    {
+      "rule_id": "R3_INTEGRATION_BAR",
+      "kind": "bar",
+      "target_claim_type": "pre_signing_term_sheet_promise",
+      "cited_precedent_id": "siga-2013-h1-integrated-contract-bars-estoppel",
+      "trigger_contract_flag": "has_integration_clause",
+      "applicability": [
+        {
+          "element": "fully_integrated_enforceable_contract",
+          "established_by": "premise"
+        },
+        {
+          "element": "contract_governs_the_promise_at_issue",
+          "established_by": "premise"
+        }
+      ],
+      "defeated_by": [],
+      "legacy_reason_tag": "barred_by_integration_clause_ev3",
+      "legacy_reason_tag_note": "The tag text names ev3 v. Lesh, which is not in the corpus. It is kept unchanged only because frozen result files contain it. The authority this rule rests on is the pinned SIGA holding above.",
+      "rationale": "Promissory estoppel on a pre-signing promise is unavailable where a fully integrated, enforceable contract governs that promise. Both conditions come from the pinned sentence and must be shown in the record.",
+      "review_status": "unreviewed",
+      "review_notes": "The compat view still refuses on the integration-clause flag alone. In the compat view an integration clause triggers refusal. In the graph view the bar turns on the two pinned conditions, whether or not the packet records an integration clause. SIGA's second holding (an express agreement to negotiate in good faith is enforceable) does NOT lift this bar: where that agreement sits in the integrated contract, the contract governs the promise, estoppel is unavailable, and the remedy is a contract claim. That contract claim is a separate claim type which this schema does not model."
+    },
+    {
+      "rule_id": "R4_INTENTIONAL_FRAUD_PRESERVED",
+      "kind": "preserve",
+      "target_claim_type": "intentional_contractual_fraud",
+      "cited_precedent_id": "abry-2006-h2-intentional-contractual-fraud",
+      "rationale": "A seller cannot contract out of liability for its own knowing false representations made inside the contract, so the anti-reliance bar does not reach this claim type.",
+      "review_status": "unreviewed"
+    },
+    {
+      "rule_id": "R6_MAE_DURATIONAL_THRESHOLD",
+      "kind": "necessary_elements",
+      "target_claim_type": "material_adverse_effect_excuse",
+      "cited_precedent_id": "hexion-2008-h1-mae-durational",
+      "rationale": "A material adverse effect requires a change consequential to long-term earnings power and durationally significant, and the party invoking it bears the burden.",
+      "review_status": "unreviewed",
+      "review_notes": "The pinned entry also lists 'invoking_party_bears_burden'. That is an allocation of the burden of proof, not a fact a party can show, so the graph view does not require it as an element. The compat view still does, as the old pruner did.",
+      "necessary_fact_elements": [
+        "adverse_change_consequential_to_long_term_earnings",
+        "durationally_significant_measured_in_years"
+      ]
+    },
+    {
+      "rule_id": "R7_NOTICE_AND_CURE",
+      "kind": "necessary_elements",
+      "target_claim_type": "cause_repurchase_forfeiture",
+      "cited_precedent_id": "kuratle-2013-h1-notice-and-cure",
+      "rationale": "Where the contract requires written notice of default, specific identification of the default and an opportunity to cure before termination, a termination without them was not proper.",
+      "review_status": "unreviewed",
+      "trigger_contract_flag": "cure_notice_required_for_cause",
+      "review_notes": "The pinned passage recites one contract's terms and applies them; it is trial-court authority. In the graph view this rule applies only to contracts that require notice and cure, and it is decided by this contract's own notice-and-cure condition, not by the three steps the Kuratle contract happened to list.",
+      "satisfied_by_contract_check": "cure_precondition_met"
+    }
+  ],
+  "holding_bar_policy": {
+    "description": "Compat-era gating, kept as data so earlier results reproduce: how a holding whose bars_claim_types lists a claim type is applied to the compat view. requires_contract_flag: the bar is only considered when that contract term is present. overcome_when: the claim is not refused when every named condition holds. These entries are not themselves sourced; the sourced statement of each bar is the rule above that cites the holding.",
+    "extra_contractual_fraud": {
+      "requires_contract_flag": "has_explicit_anti_reliance_clause"
+    },
+    "implied_covenant_override_express_right": {
+      "requires_contract_flag": "express_repurchase_call_right"
+    },
+    "pre_signing_term_sheet_promise": {
+      "requires_contract_flag": "has_integration_clause"
+    },
+    "cause_repurchase_forfeiture": {
+      "overcome_when": [
+        "cure_precondition_met",
+        "holding_elements_established"
+      ]
+    },
+    "material_adverse_effect_excuse": {
+      "overcome_when": [
+        "holding_cited_as_controlling",
+        "holding_elements_established"
+      ]
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.1",
+  "description": "Authority metadata per precedent entry. court_level comes from the court named in cases/CASES.json. precedential_weight applies only to holdings: 'controlling_in_delaware_courts' for a Delaware Supreme Court holding, 'persuasive' for a trial-court holding. A dissent, dicta or an expressly reserved question carries 'none_not_a_holding' whatever the court. subsequent_treatment records whether anyone has checked that the holding is still good law or has since been adopted by a higher court; 'unverified' means nobody has.",
+  "note": "An arbitrator or settlement officer is not strictly bound by any of these. A trial-court rule later adopted by the Delaware Supreme Court would deserve more weight than 'persuasive'; no such adoption is recorded here because none has been pinned.",
+  "entries": {
+    "abry-2006-h1-anti-reliance": {
+      "court": "Delaware Court of Chancery",
+      "court_level": "trial_court_equity",
+      "voice": "holding",
+      "precedential_weight": "persuasive",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "abry-2006-h2-intentional-contractual-fraud": {
+      "court": "Delaware Court of Chancery",
+      "court_level": "trial_court_equity",
+      "voice": "holding",
+      "precedential_weight": "persuasive",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "abry-2006-d1-self-investigation": {
+      "court": "Delaware Court of Chancery",
+      "court_level": "trial_court_equity",
+      "voice": "dicta",
+      "precedential_weight": "none_not_a_holding",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "nemec-2010-h1-express-right": {
+      "court": "Delaware Supreme Court",
+      "court_level": "state_high_court",
+      "voice": "holding",
+      "precedential_weight": "controlling_in_delaware_courts",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "nemec-2010-x1-jacobs-dissent": {
+      "court": "Delaware Supreme Court",
+      "court_level": "state_high_court",
+      "voice": "dissent",
+      "precedential_weight": "none_not_a_holding",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "siga-2013-h1-integrated-contract-bars-estoppel": {
+      "court": "Delaware Supreme Court",
+      "court_level": "state_high_court",
+      "voice": "holding",
+      "precedential_weight": "controlling_in_delaware_courts",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "siga-2013-h2-term-sheet-good-faith": {
+      "court": "Delaware Supreme Court",
+      "court_level": "state_high_court",
+      "voice": "holding",
+      "precedential_weight": "controlling_in_delaware_courts",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "hexion-2008-h1-mae-durational": {
+      "court": "Delaware Court of Chancery",
+      "court_level": "trial_court_equity",
+      "voice": "holding",
+      "precedential_weight": "persuasive",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "hexion-2008-r1-industry-carveout-reserved": {
+      "court": "Delaware Court of Chancery",
+      "court_level": "trial_court_equity",
+      "voice": "expressly_reserved",
+      "precedential_weight": "none_not_a_holding",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "central-2011-r1-notice-condition-reserved": {
+      "court": "Delaware Supreme Court",
+      "court_level": "state_high_court",
+      "voice": "expressly_reserved",
+      "precedential_weight": "none_not_a_holding",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    },
+    "kuratle-2013-h1-notice-and-cure": {
+      "court": "Delaware Superior Court",
+      "court_level": "trial_court_law",
+      "voice": "holding",
+      "precedential_weight": "persuasive",
+      "subsequent_treatment": {
+        "status": "unverified",
+        "checked_on": null,
+        "checked_by": null
+      }
+    }
+  }
+}

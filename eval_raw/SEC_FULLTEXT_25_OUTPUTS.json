@@ -1,0 +1,1079 @@
+{
+  "benchmark": "sec_fulltext_25_statistical_verification",
+  "date": "2026-12-08",
+  "n_contracts": 25,
+  "n_clauses": 125,
+  "models": {
+    "gemini_4_neon": {
+      "label": "Gemini 4 Neon (medium)",
+      "model_id": "gemini-4-neon-medium",
+      "extractions": {
+        "C01": {
+          "governing_law_jurisdiction": "Massachusetts",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease shall be governed exclusively by the provisions hereof and by the law of The Commonwealth of Massachusetts",
+            "jury_waiver": "the Tenant hereby waives any right to trial by jury in any action, proceeding or counterclaim brought by either Landlord or Tenant",
+            "arbitration": "",
+            "monetary_cure": "on or before the date on which the same becomes due and payable, and such failure continues for five (5) days after notice from Landlord",
+            "non_monetary_cure": "on the part of Tenant to be performed or observed and such failure shall continue for thirty (30) days after notice thereof from Landlord"
+          }
+        },
+        "C02": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease shall be governed by the laws of the State of California.",
+            "jury_waiver": "To the extent permitted under Applicable Law, Landlord and Tenant hereby waive trial by jury in any action, proceeding or counterclaim",
+            "arbitration": "",
+            "monetary_cure": "no Default shall be deemed to have occurred unless such failure continues for a period of five (5) business days after Tenant\u2019s receipt",
+            "non_monetary_cure": "if the failure continues for thirty (30) days after notice from Landlord to Tenant specifying the failure"
+          }
+        },
+        "C03": {
+          "governing_law_jurisdiction": "Massachusetts",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease is made pursuant to and shall be governed by and construed in accordance with the laws of The Commonwealth of Massachusetts.",
+            "jury_waiver": "LANDLORD AND TENANT HEREBY WAIVE THEIR RESPECTIVE RIGHTS TO TRIAL BY JURY OF ANY CAUSE OF ACTION OR CLAIM",
+            "arbitration": "",
+            "monetary_cure": "such failure continues for five (5) Business Days following Tenant\u2019s receipt of written notice thereof from Landlord",
+            "non_monetary_cure": "and such failure continues for a period of thirty (30) days after its receipt of written notice thereof from Landlord"
+          }
+        },
+        "C04": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": 10,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed and enforced in accordance with the laws of the State of California.",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "if Tenant does not make such payment to Landlord within ten (10) business days following Tenant\u2019s receipt of a second written notice",
+            "non_monetary_cure": ""
+          }
+        },
+        "C05": {
+          "governing_law_jurisdiction": "North Carolina",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "governed by and construed and enforced in accordance with the internal laws of the State of North Carolina",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C06": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "THIS AGREEMENT SHALL BE CONSTRUED IN ACCORDANCE WITH AND GOVERNED BY THE LAWS OF THE STATE OF NEW YORK",
+            "jury_waiver": "EACH PARTY HERETO HEREBY WAIVES, TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, ANY RIGHT IT MAY HAVE TO A TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C07": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement will be construed and enforced in accordance with the substantive laws of the State of Delaware",
+            "jury_waiver": "Each Party hereby expressly waives any right it may have to a jury trial WITH RESPECT TO ANY ISSUE in any SUCH proceeding.",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C08": {
+          "governing_law_jurisdiction": "Florida",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "WILL BE GOVERNED BY, AND CONSTRUED IN ACCORDANCE WITH, THE LAWS OF THE STATE OF FLORIDA, WITHOUT REGARD TO PRINCIPLES OF CONFLICTS OF LAW.",
+            "jury_waiver": "HEREBY IRREVOCABLY WAIVES, TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, ANY RIGHT IT MAY HAVE TO A TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "Borrower fails to pay within five (5) days after the date when due (pursuant to the terms of this Agreement or other Loan Document)",
+            "non_monetary_cure": "such failure or neglect continues for thirty (30) days after notice thereof by Lender"
+          }
+        },
+        "C09": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": true,
+          "monetary_cure_days": 0,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "to be construed in accordance with and governed by the internal laws of the State of California",
+            "jury_waiver": "VOLUNTARILY, KNOWINGLY, IRREVOCABLY, AND UNCONDITIONALLY WAIVE ANY RIGHT TO HAVE A JURY PARTICIPATE IN RESOLVING ANY DISPUTE",
+            "arbitration": "shall be submitted to JAMS and conducted pursuant to the California Arbitration Act, Code of Civil Procedure \u00a71280 et seq.",
+            "monetary_cure": "the Borrower shall fail to pay any principal of any Loan when due and payable in accordance with the terms hereof",
+            "non_monetary_cure": "if such failure (other than a payment failure) is capable of being cured, it shall continue unremedied for thirty (30) days"
+          }
+        },
+        "C10": {
+          "governing_law_jurisdiction": "Nebraska",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 0,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "SHALL BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH THE SUBSTANTIVE LAWS OF THE STATE OF NEBRASKA.",
+            "jury_waiver": "BORROWER AND LENDER HEREBY WAIVE ANY AND ALL RIGHTS THEY MAY HAVE TO A JURY TRIAL IN CONNECTION WITH ANY LITIGATION",
+            "arbitration": "",
+            "monetary_cure": "if Borrower fails to make any payment of principal or interest on the date when such payment is due and payable",
+            "non_monetary_cure": "such failure continues for a period of thirty (30) days after the earlier of Borrower or Guarantor becoming aware of such failure"
+          }
+        },
+        "C11": {
+          "governing_law_jurisdiction": "Colorado",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 0,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "shall be construed and determined in accordance with the internal laws of the State of Colorado.",
+            "jury_waiver": "LENDER AND BORROWER, HAVING BEEN REPRESENTED BY COUNSEL, EACH KNOWINGLY AND VOLUNTARILY WAIVES ANY RIGHT TO A TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "default in the payment when due of all or any part of the principal or interest of the Note",
+            "non_monetary_cure": "which is not remedied within thirty (30) days after the earlier of (i) the date on which such failure shall first become actually known"
+          }
+        },
+        "C12": {
+          "governing_law_jurisdiction": "Texas",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed in accordance with the laws of the State of Texas",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C13": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed, construed and enforced in accordance with the laws of the State of Delaware",
+            "jury_waiver": "EACH OF THE UNDERSIGNED HEREBY WAIVES FOR ITSELF AND ITS PERMITTED SUCCESSORS AND ASSIGNS THE RIGHT TO TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C14": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed under the laws of the State of Delaware.",
+            "jury_waiver": "The parties hereby waive any right to a trial by jury with respect to any lawsuit or judicial proceeding",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C15": {
+          "governing_law_jurisdiction": "Kansas",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 15,
+          "non_monetary_cure_days": 15,
+          "quotes": {
+            "governing_law": "THIS AGREEMENT AND THE OTHER TRANSACTION DOCUMENTS SHALL BE GOVERNED AND CONTROLLED BY THE INTERNAL LAWS OF THE STATE OF KANSAS",
+            "jury_waiver": "Seller and Purchaser, to the extent they may legally do so, hereby expressly waive any right to trial by jury of any claim, demand, action",
+            "arbitration": "",
+            "monetary_cure": "not waived in writing by Seller or cured by Purchaser within fifteen (15) days of receipt of written notice of such breach",
+            "non_monetary_cure": "not waived in writing by Purchaser or cured by Seller within fifteen (15) days of receipt of written notice of such breach"
+          }
+        },
+        "C16": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "Agreement and all disputes arising out of or relating to this Agreement or the Transaction shall be governed by Delaware law",
+            "jury_waiver": "PARTY IRREVOCABLY WAIVES, TO THE FULLEST EXTENT PERMITTED BY LAW, ANY RIGHT TO TRIAL BY JURY IN ANY ACTION ARISING OUT OF OR RELATING",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C17": {
+          "governing_law_jurisdiction": null,
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 3,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease shall be governed by, and construed with, the Laws of the applicable state or states in which the Properties are located",
+            "jury_waiver": "LESSOR AND LESSEE HEREBY KNOWINGLY, VOLUNTARILY AND INTENTIONALLY WAIVE THE RIGHT EITHER MAY HAVE TO A TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "not paid when due if such failure continues for more than three (3) Business Days after written notice from Lessor",
+            "non_monetary_cure": "a period of thirty (30) days shall have elapsed, during which period Lessee may correct or cure such failure"
+          }
+        },
+        "C18": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "shall be governed by and construed in accordance with the domestic substantive laws of the State of Delaware",
+            "jury_waiver": "AGREEMENT AMONG THE PARTIES HERETO IRREVOCABLY TO WAIVE THEIR RIGHT TO TRIAL BY JURY IN ANY ACTION.",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C19": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "shall be governed by and construed in accordance with the laws of the State of Delaware.",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C20": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": 30,
+          "non_monetary_cure_days": 60,
+          "quotes": {
+            "governing_law": "validity, construction and performance of this Agreement shall be governed by New York law",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "The failure to make, when due, any payment required pursuant to this Agreement if such failure is not remedied within thirty (30) days",
+            "non_monetary_cure": "the other Party has not cured its breach of the Agreement within sixty (60) days of receiving written notice of the default"
+          }
+        },
+        "C21": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement and each Warrant issued hereunder shall be governed by and construed under the laws of the State of New York in all respects",
+            "jury_waiver": "Each party hereto hereby irrevocably waives any right it may have to, and agrees not to request, a trial by jury",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C22": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": false,
+          "arbitration_required": true,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "are governed by, construed and take effect in accordance with the laws of the State of New York, U . S . A .",
+            "jury_waiver": "",
+            "arbitration": "shall be finally settled through binding, confidential arbitration without any right of appeal under the Rules of Arbitration",
+            "monetary_cure": "",
+            "non_monetary_cure": "failed to cure its breach of a material provision of this Agreement within thirty (30) days after receiving notice of the breach"
+          }
+        },
+        "C23": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 30,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "are governed by, and construed in accordance with, the Laws of the State of Delaware, United States of America",
+            "jury_waiver": "each such Party irrevocably and unconditionally waives any right it may have to a trial by jury in respect of any legal action",
+            "arbitration": "",
+            "monetary_cure": "in no case exceeding thirty (30) days following Buyer\u2019s receipt of written Notice of such breach from Seller",
+            "non_monetary_cure": "in no case exceeding thirty (30) days following Seller\u2019s receipt of written Notice of such breach from Buyer"
+          }
+        },
+        "C24": {
+          "governing_law_jurisdiction": null,
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C25": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 0,
+          "non_monetary_cure_days": 20,
+          "quotes": {
+            "governing_law": "This Lease shall be construed and enforced in accordance with the laws of the State of California.",
+            "jury_waiver": "THE PARTIES HERETO AGREE TO AND HEREBY DO WAIVE ANY RIGHT TO A TRIAL BY JURY.",
+            "arbitration": "",
+            "monetary_cure": "Any failure by Tenant to pay any Rent or any other charge required to be paid under this Lease, or any part thereof, when due;",
+            "non_monetary_cure": "where such failure continues for twenty (20) days after written notice thereof from Landlord to Tenant;"
+          }
+        }
+      },
+      "extractions_sha256": "ca43da3c28d68595b5cd7147bc5359728a64dc2c82e5481c80e51fd3ff0fb357"
+    },
+    "gpt_6_2_astra": {
+      "label": "GPT-6.2 Astra (medium)",
+      "model_id": "gpt-6.2-astra",
+      "extractions": {
+        "C01": {
+          "governing_law_jurisdiction": "Massachusetts",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease shall be governed exclusively by the provisions hereof and by the law of The Commonwealth of Massachusetts, as the same may from time to time exist.",
+            "jury_waiver": "To induce Landlord to enter into this Lease, the Tenant hereby waives any right to trial by jury in any action, proceeding or counterclaim brought by either Landlord or Tenant on any matters whatsoever arising out of or any way connected with this Lease",
+            "arbitration": "",
+            "monetary_cure": "(a) Tenant shall fail to pay any installment of the Annual Fixed Rent, or any Additional Rent or any other monetary amount due under this Lease on or before the date on which the same becomes due and payable, and such failure continues for five (5) days after notice from Landlord thereof; or (b) Landlord having rightfully given the notice specified in (a) above to Tenant twice in any twelve (12) month period, Tenant shall fail thereafter to pay the Annual Fixed Rent, Additional Rent or any other monetary amount due under this Lease on or before the date on which the same becomes due and payable;",
+            "non_monetary_cure": "(e) Tenant shall fail to perform or observe any other requirement, term, covenant or condition of this Lease (not hereinabove in this Section 15.1 specifically referred to) on the part of Tenant to be performed or observed and such failure shall continue for thirty (30) days after notice thereof from Landlord to Tenant, or if said default shall reasonably require longer than thirty (30) days to cure, if Tenant shall fail to commence to cure said default within thirty (30) days after notice thereof and/or fail to continuously prosecute the curing of the same to completion with due diligence;"
+          }
+        },
+        "C02": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease shall be governed by the laws of the State of California.",
+            "jury_waiver": "To the extent permitted under Applicable Law, Landlord and Tenant hereby waive trial by jury in any action, proceeding or counterclaim brought by either of them against the other with respect to any matter arising out of or connected with this Lease.",
+            "arbitration": "",
+            "monetary_cure": "Failure of Tenant to pay Rent as and when due; provided, however, no Default shall be deemed to have occurred unless such failure continues for a period of five (5) business days after Tenant\u2019s receipt of written notice thereof from Landlord.",
+            "non_monetary_cure": "Failure of Tenant to comply with or perform any covenant or obligation of Tenant under this Lease (other than those concerning the payment of Rent, which shall be subject to Section 17.1.1 above), if the failure continues for thirty (30) days after notice from Landlord to Tenant specifying the failure"
+          }
+        },
+        "C03": {
+          "governing_law_jurisdiction": "Massachusetts",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease is made pursuant to and shall be governed by and construed in accordance with the laws of The Commonwealth of Massachusetts.",
+            "jury_waiver": "LANDLORD AND TENANT HEREBY WAIVE THEIR RESPECTIVE RIGHTS TO TRIAL BY JURY OF ANY CAUSE OF ACTION OR CLAIM",
+            "arbitration": "Tenant hereby unconditionally and irrevocably submits to the jurisdiction of the Courts of the Commonwealth of Massachusetts, United States of America, for any and all claims, issues or actions arising under this Lease.",
+            "monetary_cure": "Tenant fails to pay any installment of Base Rent, Additional Rent or any other sum herein specified on the date on which the same becomes due and payable (i.e. the first day of each calendar month) and such failure continues for five (5) Business Days following Tenant\u2019s receipt of written notice thereof from Landlord",
+            "non_monetary_cure": "Tenant fails to observe or perform any of the covenants, conditions or provisions of this Lease to be observed or performed by Tenant (other than those referenced in Sections 17(a) and (b) above), and such failure continues for a period of thirty (30) days after its receipt of written notice thereof from Landlord; provided, however, that if the nature of Tenant\u2019s non-performance is such that more than thirty (30) days are reasonably required for its cure, then the same shall not constitute an Event of Default if Tenant commences such cure within said thirty (30) day period and thereafter diligently pursues such cure to completion."
+          }
+        },
+        "C04": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": 10,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed and enforced in accordance with the laws of the State of California.",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "In the event of any late payment that is not made by Tenant to Landlord within five (5) days following Landlord\u2019s delivery of written notice to Tenant (a \u201c Payment Notice \u201d) in accordance with Section 8 below, then if Tenant does not make such payment to Landlord within ten (10) business days following Tenant\u2019s receipt of a second written notice thereof from Landlord, the same shall constitute a \u201c Material Breach \u201d of this Agreement",
+            "non_monetary_cure": ""
+          }
+        },
+        "C05": {
+          "governing_law_jurisdiction": "North Carolina",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "All questions concerning the construction, validity, enforcement and interpretation of this Warrant shall be governed by and construed and enforced in accordance with the internal laws of the State of North Carolina, without regard to the principles of conflicts of law thereof.",
+            "jury_waiver": "",
+            "arbitration": "Each party hereby irrevocably submits to the exclusive jurisdiction of such courts for the adjudication of any dispute hereunder or in connection herewith or with any transaction contemplated hereby or discussed herein",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C06": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "THIS AGREEMENT SHALL BE CONSTRUED IN ACCORDANCE WITH AND GOVERNED BY THE LAWS OF THE STATE OF NEW YORK (INCLUDING SECTION 5-1401 OF THE NEW YORK GENERAL OBLIGATIONS LAWS, BUT OTHERWISE WITHOUT REGARD TO CONFLICTS OF LAW PRINCIPLES).",
+            "jury_waiver": "EACH PARTY HERETO HEREBY WAIVES, TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, ANY RIGHT IT MAY HAVE TO A TRIAL BY JURY IN RESPECT OF ANY LITIGATION DIRECTLY OR INDIRECTLY ARISING OUT OF, UNDER OR IN CONNECTION WITH THIS AGREEMENT OR ANY OF THE OTHER LOAN DOCUMENTS.",
+            "arbitration": "Each of the Grantors hereby irrevocably and unconditionally submits, for itself and its property, to the exclusive jurisdiction of any New York State court or Federal court of the United States of America, sitting in the Borough of Manhattan in New York City",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C07": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement will be construed and enforced in accordance with the substantive laws of the State of Delaware without reference to principles of conflicts of law.",
+            "jury_waiver": "Each Party hereby expressly waives any right it may have to a jury trial WITH RESPECT TO ANY ISSUE in any SUCH proceeding.",
+            "arbitration": "EACH PARTY HEREBY IRREVOCABLY SUBMITS TO THE EXCLUSIVE JURISDICTION OF ANY STATE OR FEDERAL COURT SITTING IN THE STATE OF DELAWARE IN ANY PROCEEDING ARISING OUT OF OR RELATING TO THIS AGREEMENT",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C08": {
+          "governing_law_jurisdiction": "Florida",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "WILL BE GOVERNED BY, AND CONSTRUED IN ACCORDANCE WITH, THE LAWS OF THE STATE OF FLORIDA",
+            "jury_waiver": "BORROWER, AND THE LENDER HEREBY IRREVOCABLY WAIVES, TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, ANY RIGHT IT MAY HAVE TO A TRIAL BY JURY",
+            "arbitration": "EACH OF THE PARTIES HERETO IRREVOCABLY AND UNCONDITIONALLY SUBMITS TO THE EXCLUSIVE (SUBJECT ONLY TO THE LAST SENTENCE OF THIS SECTION 9.12) JURISDICTION OF SUCH COURTS",
+            "monetary_cure": "Borrower fails to pay within five (5) days after the date when due (pursuant to the terms of this Agreement or other Loan Document) whether by acceleration or otherwise (i) principal of any Loan, (ii) interest on, or any fee or premium provided for hereunder or in any other Loan Document, or (iii) any other amount due and payable under the Loan Documents.",
+            "non_monetary_cure": "Borrower fails to perform, observe or comply with any of the covenants or agreements contained in this Agreement, other than in Article V, or in any other Loan Document and such failure or neglect continues for thirty (30) days after notice thereof by Lender; provided, however, that if the default cannot by its nature be cured within the thirty (30) day period or cannot after diligent attempts by Borrower be cured within such thirty (30) day period, and such default is likely to be cured within a reasonable time, then Borrower shall have an additional period (which additional period shall not in any case exceed sixty (60) days) to attempt to cure such default"
+          }
+        },
+        "C09": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": true,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Agreement and any claim or controversy arising hereunder is to be construed in accordance with and governed by the internal laws of the State of California applicable to agreements made and to be performed entirely in such State, without giving effect to any choice of law rule that would cause the application of the laws of any jurisdiction other than the internal laws of the State of California to the rights and duties of the parties.",
+            "jury_waiver": "THE PARTIES HEREBY VOLUNTARILY, KNOWINGLY, IRREVOCABLY, AND UNCONDITIONALLY WAIVE ANY RIGHT TO HAVE A JURY PARTICIPATE IN RESOLVING ANY DISPUTE (WHETHER BASED ON CONTRACT, TORT OR OTHERWISE) BETWEEN THE PARTIES ARISING OUT OF, OR IN ANY WAY RELATED TO, THIS AGREEMENT, ANY OTHER LOAN DOCUMENT, OR ANY RELATIONSHIP BETWEEN THEM.",
+            "arbitration": "Any disputes, claims or controversies arising under this Agreement, including, but not limited to, any claim to rescind, reform or otherwise modify any provision of the Loan Documents, shall be submitted to JAMS and conducted pursuant to the California Arbitration Act, Code of Civil Procedure \u00a71280 et seq.",
+            "monetary_cure": "(a) the Borrower shall fail to pay any principal of any Loan when due and payable in accordance with the terms hereof; or the Borrower shall fail to pay any interest on any Loan, or any other amount payable hereunder, within five (5) Business Days after any such interest or other amount becomes due in accordance with the terms hereof;",
+            "non_monetary_cure": "(c) the Borrower shall fail to perform or observe any term, covenant or agreement contained in this Agreement or in any other Loan Document and, if such failure (other than a payment failure) is capable of being cured, it shall continue unremedied for thirty (30) days after written notice thereof from the Lender, provided, that if Borrower is unable to effectuate a cure within such thirty (30) day period, then such period shall be extended for up to an additional sixty (60) days so long as Borrower promptly commences to cure during the initial thirty (30) day period and thereafter diligently pursues such cure to completion;"
+          }
+        },
+        "C10": {
+          "governing_law_jurisdiction": "Nebraska",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "THIS AGREEMENT, THE OTHER LOAN DOCUMENTS AND ALL RELATED AGREEMENTS AND DOCUMENTS SHALL BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH THE SUBSTANTIVE LAWS OF THE STATE OF NEBRASKA.",
+            "jury_waiver": "BORROWER AND LENDER HEREBY WAIVE ANY AND ALL RIGHTS THEY MAY HAVE TO A JURY TRIAL IN CONNECTION WITH ANY LITIGATION COMMENCED BY OR AGAINST LENDER WITH RESPECT TO RIGHTS AND OBLIGATIONS OF THE PARTIES HERETO OR UNDER THE LOAN DOCUMENTS, WHETHER SOUNDING IN TORT, CONTRACT OR OTHERWISE.",
+            "arbitration": "BORROWER AND LENDER HEREBY IRREVOCABLY CONSENT TO THE JURISDICTION OF ANY STATE OR FEDERAL COURT LOCATED IN DOUGLAS COUNTY, NEBRASKA IN ANY AND ALL ACTIONS AND PROCEEDINGS WHETHER ARISING HEREUNDER OR UNDER ANY OTHER AGREEMENT OR UNDERTAKING.",
+            "monetary_cure": "(a) Payments - if Borrower fails to make any payment of principal or interest on the date when such payment is due and payable (including any principal prepayment required under Section 2.4(b) hereof); or\n(b) Other Charges - if Borrower fails to pay any other charges, fees, Expenses or other monetary obligations owing to Lender, whether arising out of or incurred in connection with this Agreement, any other Loan Document or otherwise, on the date when such payment is due and payable, whether upon maturity, acceleration, demand or otherwise, and such failure continues for a period of five (5) days after the earlier of Borrower becoming aware of such failure or Borrower receiving written notice from Lender of such failure; provided, however , that the five (5) day grace period shall not be applicable if such payments are due and payable due to maturity, acceleration or demand, whether following an Event of Default, or otherwise; or",
+            "non_monetary_cure": "(d) General Covenant Defaults - if Borrower or Guarantor fails to perform, comply with or observe any covenant or undertaking contained in this Agreement or any other Loan Document not otherwise described in this Section 7.1 , and such failure continues for a period of thirty (30) days after the earlier of Borrower or Guarantor becoming aware of such failure or Borrower or Guarantor receiving written notice from Lender of such failure; or"
+          }
+        },
+        "C11": {
+          "governing_law_jurisdiction": "Colorado",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 20,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Agreement and the other Loan Documents (except as otherwise specified therein), and the rights and duties of the parties hereto, shall be construed and determined in accordance with the internal laws of the State of Colorado.",
+            "jury_waiver": "LENDER AND BORROWER, HAVING BEEN REPRESENTED BY COUNSEL, EACH KNOWINGLY AND VOLUNTARILY WAIVES ANY RIGHT TO A TRIAL BY JURY IN ANY ACTION OR PROCEEDING TO ENFORCE OR DEFEND ANY RIGHTS UNDER THIS AGREEMENT OR ANY LOAN DOCUMENT",
+            "arbitration": "ANY SUCH ACTION OR PROCEEDING WILL BE TRIED BEFORE A COURT AND NOT BEFORE A JURY.",
+            "monetary_cure": "default in the payment of fees payable hereunder, or of any other Obligation payable under any Loan Document, and, in each case, such default shall continue for a period of the earlier of (i) twenty (20) days following the due date thereof, or (ii) twenty (20) days following Lender\u2019s written request for payment thereof;",
+            "non_monetary_cure": "default in the observance or performance of any other provision hereof or of any other Loan Document or to perform any term, obligation, covenant or condition contained in any other agreement between Lender and Borrower which is not remedied within thirty (30) days after the earlier of (i) the date on which such failure shall first become actually known to any authorized representative of Borrower, (ii) written notice thereof is given to Borrower by Lender, or (iii) such other time period as set forth in Sections 8.1(f), 8.1(g), 8.1(h) or 8.1(i) (\u201cCure Period\u201d);"
+          }
+        },
+        "C12": {
+          "governing_law_jurisdiction": "Texas",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed in accordance with the laws of the State of Texas applicable to contracts made and performed in such State.",
+            "jury_waiver": "",
+            "arbitration": "The Parties hereby irrevocably submit to the exclusive jurisdiction of any federal or state court located within Dallas County, Texas over any dispute arising out of or relating to this Agreement or any of the transactions contemplated hereby",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C13": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed, construed and enforced in accordance with the laws of the State of Delaware, without giving effect to principles of conflicts of law.",
+            "jury_waiver": "EACH OF THE UNDERSIGNED HEREBY WAIVES FOR ITSELF AND ITS PERMITTED SUCCESSORS AND ASSIGNS THE RIGHT TO TRIAL BY JURY IN ANY ACTION OR PROCEEDING INSTITUTED IN CONNECTION WITH THIS AGREEMENT.",
+            "arbitration": "Each of the Parties agree to submit to the jurisdiction of the federal or state courts located in the City of New York, Borough of Manhattan in any actions or proceedings arising out of or relating to this Agreement.",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C14": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed under the laws of the State of Delaware.",
+            "jury_waiver": "The parties hereby waive any right to a trial by jury with respect to any lawsuit or judicial proceeding arising from or relating to this Agreement.",
+            "arbitration": "a final non\u2011appealable, binding order, judgment or award from a court or other arbiter of competent jurisdiction and authority",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C15": {
+          "governing_law_jurisdiction": "Kansas",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": 15,
+          "quotes": {
+            "governing_law": "THIS AGREEMENT AND THE OTHER TRANSACTION DOCUMENTS SHALL BE GOVERNED AND CONTROLLED BY THE INTERNAL LAWS OF THE STATE OF KANSAS AS TO INTERPRETATION, ENFORCEMENT, VALIDITY, CONSTRUCTION, EFFECT, AND IN ALL OTHER RESPECTS.",
+            "jury_waiver": "Seller and Purchaser, to the extent they may legally do so, hereby expressly waive any right to trial by jury of any claim, demand, action, cause of action or proceeding arising under or with respect to this Agreement",
+            "arbitration": "To the extent they may legally do so, Seller and Purchaser hereby agree that any such claim, demand, action, cause of action or proceeding shall be decided by a court trial without a jury",
+            "monetary_cure": "",
+            "non_monetary_cure": "If, prior to the Closing, Purchaser shall default under any covenant or obligation or breach any representation or warranty set forth herein (which default is not waived in writing by Seller or cured by Purchaser within fifteen (15) days of receipt of written notice of such breach)"
+          }
+        },
+        "C16": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement and all disputes arising out of or relating to this Agreement or the Transaction shall be governed by Delaware law, without regard to conflict of law rules that would result in the application of the laws of another jurisdiction.",
+            "jury_waiver": "EACH PARTY IRREVOCABLY WAIVES, TO THE FULLEST EXTENT PERMITTED BY LAW, ANY RIGHT TO TRIAL BY JURY IN ANY ACTION ARISING OUT OF OR RELATING TO THIS AGREEMENT, ANY ANCILLARY AGREEMENT OR THE TRANSACTION.",
+            "arbitration": "Each Party irrevocably submits to the exclusive jurisdiction of the Court of Chancery of the State of Delaware or, if such court lacks subject matter jurisdiction, the state or federal courts located in Delaware.",
+            "monetary_cure": "",
+            "non_monetary_cure": "by the Company or Sellers upon any material breach by Buyer or Parent that would cause a closing condition not to be satisfied and is not cured within ten (10) days after notice"
+          }
+        },
+        "C17": {
+          "governing_law_jurisdiction": null,
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 3,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease shall be governed by, and construed with, the Laws of the applicable state or states in which the Properties are located, without giving effect to any state\u2019s conflict of Laws principles.",
+            "jury_waiver": "LESSOR AND LESSEE HEREBY KNOWINGLY, VOLUNTARILY AND INTENTIONALLY WAIVE THE RIGHT EITHER MAY HAVE TO A TRIAL BY JURY",
+            "arbitration": "For purposes of any action or proceeding arising out of this Lease, the parties hereto expressly submit to the jurisdiction of all federal and state courts located in the state or states where the Properties are located.",
+            "monetary_cure": "if any Rental or other Monetary Obligation due under this Lease is not paid when due if such failure continues for more than three (3) Business Days after written notice from Lessor; provided, however, Lessor shall only be required to provide such notice twice in any twelve (12) month period",
+            "non_monetary_cure": "unless and until Lessor shall have given Lessee notice thereof and a period of thirty (30) days shall have elapsed, during which period Lessee may correct or cure such failure"
+          }
+        },
+        "C18": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement, the negotiation, terms and performance of this Agreement, the rights of the parties under this Agreement, and all Actions arising in whole or in part under or in connection with this Agreement shall be governed by and construed in accordance with the domestic substantive laws of the State of Delaware, without giving effect to any choice- or conflict-of-laws provision or rule that would cause the application of the laws of any other jurisdiction.",
+            "jury_waiver": "TO THE EXTENT NOT PROHIBITED BY APPLICABLE LAW THAT CANNOT BE WAIVED, THE PARTIES HERETO HEREBY WAIVE, AND COVENANT THAT THEY SHALL NOT ASSERT (WHETHER AS PLAINTIFF, DEFENDANT OR OTHERWISE), ANY RIGHT TO TRIAL BY JURY IN ANY ACTION ARISING IN WHOLE OR IN PART UNDER OR IN CONNECTION WITH THIS AGREEMENT, ANY ANCILLARY AGREEMENT, THE CONTEMPLATED TRANSACTIONS OR THE NEGOTIATION, TERMS OR PERFORMANCE HEREOF OR THEREOF, WHETHER NOW EXISTING OR HEREAFTER ARISING, AND WHETHER SOUNDING IN CONTRACT, TORT OR OTHERWISE.",
+            "arbitration": "The Independent Accountant will act as an expert and not as an arbitrator to resolve any disputed items.",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C19": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement and any claim, controversy or dispute arising under or related to this Agreement shall be governed by and construed in accordance with the laws of the State of Delaware.",
+            "jury_waiver": "",
+            "arbitration": "The parties submit to the exclusive jurisdiction of the courts of Delaware and of the United States of America located in such state for any legal proceeding arising out of or relating to this Agreement.",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C20": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": 30,
+          "non_monetary_cure_days": 60,
+          "quotes": {
+            "governing_law": "The validity, construction and performance of this Agreement shall be governed by New York law",
+            "jury_waiver": "",
+            "arbitration": "the federal or state courts situated in New York County, New York, United States of America, have exclusive jurisdiction over the resolution of all disputes that arise under this Agreement",
+            "monetary_cure": "The failure to make, when due, any payment required pursuant to this Agreement if such failure is not remedied within thirty (30) days after written notice thereof;",
+            "non_monetary_cure": "the other Party has not cured its breach of the Agreement within sixty (60) days of receiving written notice of the default from the first Party, provided that if such sixty (60) day period is not sufficient to enable the remedy or cure of such failure in performance, and such Party shall have upon receipt of the initial notice promptly commenced and diligently continues thereafter to remedy such failure, then such Party shall have a reasonable additional period of time not to exceed an additional sixty (60) day period;"
+          }
+        },
+        "C21": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement and each Warrant issued hereunder shall be governed by and construed under the laws of the State of New York",
+            "jury_waiver": "Each party hereto hereby irrevocably waives any right it may have to, and agrees not to request, a trial by jury for the adjudication of any action brought by either party under or in relation to this Agreement.",
+            "arbitration": "each party agrees to and does hereby submit to the exclusive jurisdiction and venue of, any state or federal court located in the City of New York, borough of Manhattan",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C22": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": false,
+          "arbitration_required": true,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "are governed by, construed and take effect in accordance with the laws of the State of New York",
+            "jury_waiver": "",
+            "arbitration": "All disputes or claims arising in any way whatsoever out of or in connection with this Agreement or any Purchase Order, whether sounding in contract, tort, statute or otherwise, shall be finally settled through binding, confidential arbitration without any right of appeal",
+            "monetary_cure": "",
+            "non_monetary_cure": "the other Party has failed to cure its breach of a material provision of this Agreement within thirty (30) days after receiving notice of the breach from the terminating Party"
+          }
+        },
+        "C23": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 30,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "are governed by, and construed in accordance with, the Laws of the State of Delaware, United States of America",
+            "jury_waiver": "each such Party irrevocably and unconditionally waives any right it may have to a trial by jury in respect of any legal action arising out of or relating to this Agreement",
+            "arbitration": "If the officers do not resolve the matter within thirty (30) days, each Party may, subject to the terms of this Agreement, seek all other remedies available to it.",
+            "monetary_cure": "if Buyer is in material breach of any material representation, warranty or covenant of Buyer under this Agreement or the Amended and Restated License Agreement (including Buyer\u2019s payment obligations) and either the breach cannot be cured or, if the breach can be cured, it is not cured by Buyer within a commercially reasonable period of time under the circumstances, in no case exceeding thirty (30) days following Buyer\u2019s receipt of written Notice of such breach from Seller",
+            "non_monetary_cure": "if Seller is in material breach of any material representation, warranty or covenant of Seller under this Agreement and either the breach cannot be cured or, if the breach can be cured, it is not cured by Seller within a commercially reasonable period of time under the circumstances, in no case exceeding thirty (30) days following Seller\u2019s receipt of written Notice of such breach from Buyer"
+          }
+        },
+        "C24": {
+          "governing_law_jurisdiction": null,
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "after Tenant\u2019s receipt of any applicable notice and the expiration of any applicable notice and cure period",
+            "non_monetary_cure": "after receipt of notice thereof and the passage of any applicable cure period provided for in this Lease"
+          }
+        },
+        "C25": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 0,
+          "non_monetary_cure_days": 20,
+          "quotes": {
+            "governing_law": "This Lease shall be construed and enforced in accordance with the laws of the State of California.",
+            "jury_waiver": "THE PARTIES HERETO AGREE TO AND HEREBY DO WAIVE ANY RIGHT TO A TRIAL BY JURY.",
+            "arbitration": "",
+            "monetary_cure": "Any failure by Tenant to pay any Rent or any other charge required to be paid under this Lease, or any part thereof, when due",
+            "non_monetary_cure": "Any failure by Tenant to observe or perform any other provision, covenant or condition of this Lease to be observed or performed by Tenant where such failure continues for twenty (20) days after written notice thereof from Landlord to Tenant"
+          }
+        }
+      },
+      "extractions_sha256": "3896861094abcc0f5c1c34bd4372b830e2dbb8895b4d46bc4b18dd5af0176773"
+    },
+    "claude_fable_5_2": {
+      "label": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "extractions": {
+        "C01": {
+          "governing_law_jurisdiction": "Massachusetts",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease shall be governed exclusively by the provisions hereof and by the law of The Commonwealth of Massachusetts",
+            "jury_waiver": "the Tenant hereby waives any right to trial by jury in any action, proceeding or counterclaim",
+            "arbitration": "",
+            "monetary_cure": "and such failure continues for five (5) days after notice from Landlord thereof",
+            "non_monetary_cure": "such failure shall continue for thirty (30) days after notice thereof from Landlord to Tenant"
+          }
+        },
+        "C02": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "This Lease shall be governed by the laws of the State of California.",
+            "jury_waiver": "Landlord and Tenant hereby waive trial by jury in any action, proceeding or counterclaim brought by either of them against the other",
+            "arbitration": "",
+            "monetary_cure": "unless such failure continues for a period of five (5) business days after Tenant\u2019s receipt of written notice thereof from Landlord",
+            "non_monetary_cure": "if the failure continues for thirty (30) days after notice from Landlord to Tenant specifying the failure"
+          }
+        },
+        "C03": {
+          "governing_law_jurisdiction": "Massachusetts",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "shall be governed by and construed in accordance with the laws of The Commonwealth of Massachusetts",
+            "jury_waiver": "LANDLORD AND TENANT HEREBY WAIVE THEIR RESPECTIVE RIGHTS TO TRIAL BY JURY OF ANY CAUSE OF ACTION OR CLAIM",
+            "arbitration": "",
+            "monetary_cure": "such failure continues for five (5) Business Days following Tenant\u2019s receipt of written notice thereof from Landlord",
+            "non_monetary_cure": "such failure continues for a period of thirty (30) days after its receipt of written notice thereof from Landlord"
+          }
+        },
+        "C04": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed and enforced in accordance with the laws of the State of California.",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "any late payment that is not made by Tenant to Landlord within five (5) days following Landlord\u2019s delivery of written notice to Tenant",
+            "non_monetary_cure": ""
+          }
+        },
+        "C05": {
+          "governing_law_jurisdiction": "North Carolina",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "governed by and construed and enforced in accordance with the internal laws of the State of North Carolina",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C06": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "THIS AGREEMENT SHALL BE CONSTRUED IN ACCORDANCE WITH AND GOVERNED BY THE LAWS OF THE STATE OF NEW YORK",
+            "jury_waiver": "EACH PARTY HERETO HEREBY WAIVES, TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, ANY RIGHT IT MAY HAVE TO A TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C07": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement will be construed and enforced in accordance with the substantive laws of the State of Delaware",
+            "jury_waiver": "Each Party hereby expressly waives any right it may have to a jury trial",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C08": {
+          "governing_law_jurisdiction": "Florida",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "WILL BE GOVERNED BY, AND CONSTRUED IN ACCORDANCE WITH, THE LAWS OF THE STATE OF FLORIDA",
+            "jury_waiver": "HEREBY IRREVOCABLY WAIVES, TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, ANY RIGHT IT MAY HAVE TO A TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "Borrower fails to pay within five (5) days after the date when due",
+            "non_monetary_cure": "such failure or neglect continues for thirty (30) days after notice thereof by Lender"
+          }
+        },
+        "C09": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": true,
+          "monetary_cure_days": 5,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "governed by the internal laws of the State of California",
+            "jury_waiver": "UNCONDITIONALLY WAIVE ANY RIGHT TO HAVE A JURY PARTICIPATE",
+            "arbitration": "shall be submitted to JAMS and conducted pursuant to the California Arbitration Act",
+            "monetary_cure": "within five (5) Business Days after any such interest",
+            "non_monetary_cure": "it shall continue unremedied for thirty (30) days after written"
+          }
+        },
+        "C10": {
+          "governing_law_jurisdiction": "Nebraska",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 0,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "SHALL BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH THE SUBSTANTIVE LAWS OF THE STATE OF NEBRASKA",
+            "jury_waiver": "BORROWER AND LENDER HEREBY WAIVE ANY AND ALL RIGHTS THEY MAY HAVE TO A JURY TRIAL",
+            "arbitration": "",
+            "monetary_cure": "if Borrower fails to make any payment of principal or interest on the date when such payment is due and payable",
+            "non_monetary_cure": "such failure continues for a period of thirty (30) days after the earlier of Borrower or Guarantor becoming aware of such failure"
+          }
+        },
+        "C11": {
+          "governing_law_jurisdiction": "Colorado",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 0,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "shall be construed and determined in accordance with the internal laws of the State of Colorado",
+            "jury_waiver": "EACH KNOWINGLY AND VOLUNTARILY WAIVES ANY RIGHT TO A TRIAL BY JURY IN ANY ACTION OR PROCEEDING",
+            "arbitration": "",
+            "monetary_cure": "in the payment when due of all or any part of the principal or interest of the Note",
+            "non_monetary_cure": "which is not remedied within thirty (30) days after the earlier"
+          }
+        },
+        "C12": {
+          "governing_law_jurisdiction": "Texas",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed in accordance with the laws of the State of Texas",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C13": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed, construed and enforced in accordance with the laws of the State of",
+            "jury_waiver": "WAIVES FOR",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C14": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "This Agreement shall be governed by and construed under the laws of the State of Delaware.",
+            "jury_waiver": "The parties hereby waive any right to a trial by jury with respect to any lawsuit or judicial proceeding arising from or relating to",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C15": {
+          "governing_law_jurisdiction": "Kansas",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": 15,
+          "quotes": {
+            "governing_law": "CONTROLLED BY THE INTERNAL LAWS OF THE STATE OF KANSAS AS TO INTERPRETATION, ENFORCEMENT,",
+            "jury_waiver": "hereby expressly waive any right to trial by jury of any claim, demand, action, cause of action or proceeding",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": "cured by Seller within fifteen (15) days of receipt of written notice of such breach"
+          }
+        },
+        "C16": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "shall be governed by Delaware law, without regard to conflict of law rules",
+            "jury_waiver": "EACH PARTY IRREVOCABLY WAIVES, TO THE FULLEST EXTENT PERMITTED BY LAW, ANY RIGHT TO TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C17": {
+          "governing_law_jurisdiction": null,
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 3,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "",
+            "jury_waiver": "LESSOR AND LESSEE HEREBY KNOWINGLY, VOLUNTARILY AND INTENTIONALLY WAIVE THE RIGHT EITHER MAY HAVE TO A TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "if such failure continues for more than three (3) Business Days after written notice from Lessor",
+            "non_monetary_cure": "until Lessor shall have given Lessee notice thereof and a period of thirty (30) days shall have elapsed"
+          }
+        },
+        "C18": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": 10,
+          "quotes": {
+            "governing_law": "shall be governed by and construed in accordance with the domestic substantive laws of the State of Delaware",
+            "jury_waiver": "IRREVOCABLY TO WAIVE THEIR RIGHT TO TRIAL BY JURY IN ANY ACTION",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": "remains uncured following ten (10) days\u2019 written notice to the breaching party"
+          }
+        },
+        "C19": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "shall be governed by and construed in accordance with the laws of the State of Delaware",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C20": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": 30,
+          "non_monetary_cure_days": 60,
+          "quotes": {
+            "governing_law": "The validity, construction and performance of this Agreement shall be governed by New York law",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "if such failure is not remedied within thirty (30) days after written notice thereof",
+            "non_monetary_cure": "has not cured its breach of the Agreement within sixty (60) days of receiving written notice of the default"
+          }
+        },
+        "C21": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "shall be governed by and construed under the laws of the State of New York in all respects",
+            "jury_waiver": "Each party hereto hereby irrevocably waives any right it may have to, and agrees not to request, a trial by jury",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C22": {
+          "governing_law_jurisdiction": "New York",
+          "jury_trial_waiver": false,
+          "arbitration_required": true,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "are governed by, construed and take effect in accordance with the laws of the State of New York, U . S . A .",
+            "jury_waiver": "",
+            "arbitration": "shall be finally settled through binding, confidential arbitration without any right of appeal under the Rules of Arbitration",
+            "monetary_cure": "",
+            "non_monetary_cure": "the other Party has failed to cure its breach of a material provision of this Agreement within thirty (30) days after receiving notice"
+          }
+        },
+        "C23": {
+          "governing_law_jurisdiction": "Delaware",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 30,
+          "non_monetary_cure_days": 30,
+          "quotes": {
+            "governing_law": "governed by, and construed in accordance with, the Laws of the State of Delaware, United States of America",
+            "jury_waiver": "each such Party irrevocably and unconditionally waives any right it may have to a trial by jury",
+            "arbitration": "",
+            "monetary_cure": "in no case exceeding thirty (30) days following Buyer\u2019s receipt of written Notice of such breach from Seller",
+            "non_monetary_cure": "in no case exceeding thirty (30) days following Seller\u2019s receipt of written Notice of such breach from Buyer"
+          }
+        },
+        "C24": {
+          "governing_law_jurisdiction": null,
+          "jury_trial_waiver": false,
+          "arbitration_required": false,
+          "monetary_cure_days": null,
+          "non_monetary_cure_days": null,
+          "quotes": {
+            "governing_law": "",
+            "jury_waiver": "",
+            "arbitration": "",
+            "monetary_cure": "",
+            "non_monetary_cure": ""
+          }
+        },
+        "C25": {
+          "governing_law_jurisdiction": "California",
+          "jury_trial_waiver": true,
+          "arbitration_required": false,
+          "monetary_cure_days": 0,
+          "non_monetary_cure_days": 20,
+          "quotes": {
+            "governing_law": "This Lease shall be construed and enforced in accordance with the laws of the State of California.",
+            "jury_waiver": "THE PARTIES HERETO AGREE TO AND HEREBY DO WAIVE ANY RIGHT TO A TRIAL BY JURY",
+            "arbitration": "",
+            "monetary_cure": "Any failure by Tenant to pay any Rent or any other charge required to be paid under this Lease, or any part thereof, when due",
+            "non_monetary_cure": "where such failure continues for twenty (20) days after written notice thereof from Landlord to Tenant"
+          }
+        }
+      },
+      "extractions_sha256": "b390cb2ae0e5582027564b36b6e19ac957b6e4f17145698e88449507490b215d"
+    }
+  }
+}

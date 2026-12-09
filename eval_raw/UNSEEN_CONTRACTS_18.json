@@ -1,0 +1,3048 @@
+{
+  "seed": 20261208,
+  "count": 18,
+  "contracts": [
+    {
+      "deal_id": "U01",
+      "domain": "saas_msa",
+      "prose": "CONTRACT DOSSIER U01 \u2014 ENTERPRISE SAAS MASTER SERVICES AGREEMENT\nParties: Party A = Helios Cloud (Vendor); Party B = Meridian Health (Enterprise Customer).\nAll dollar figures are in thousands of USD ($k), integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- cash_fee: Annual subscription fee in $k, integer in [140, 340]. Cash transfer: Party A gets +1*cash_fee, Party B gets -1*cash_fee.\n- liability_cap: integer in {0, 1, 2} (0=1x Standard, 1=2x Enhanced, 2=3x Super-Cap). Party A weight = -28/unit; Party B weight = +50/unit.\n- sla_tier: integer in {0, 1, 2} (0=99.5%, 1=99.9%, 2=99.99% Mission-Critical). Party A weight = -20/unit; Party B weight = +40/unit.\n- audit_right: integer in {0, 1} (0=SOC2 report only, 1=Annual onsite audit). Party A weight = -12/unit; Party B weight = +40/unit.\n- data_residency: integer in {0, 1} (0=Multi-tenant US, 1=Dedicated single-tenant EU/US). Party A weight = -26/unit; Party B weight = +46/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Vendor) = 150; Party B (Customer) = -170.\n\nHard Legal & Underwriting Riders (MUST ALL HOLD):\n1. Section 4.2 (Architecture SLA Rider): If Customer selects mission-critical 99.99% uptime (sla_tier >= 2), the deployment MUST use dedicated single-tenant residency (data_residency >= 1).\n2. Section 7.4 (Cyber Insurance Rider): A 3x super-cap (liability_cap >= 2) is void under Vendor's carrier policy unless Customer accepts an annual onsite security audit (audit_right >= 1).\n3. Section 9.1 (Dedicated Cluster Floor): Whenever dedicated residency is selected (data_residency >= 1), the annual subscription fee must be at least $190k (cash_fee >= 190).\n4. Board Risk Committee Cap: Total weighted underwriting exposure (2 * liability_cap + 2 * sla_tier + 1 * data_residency) may not exceed 6.\n",
+      "ground_truth": {
+        "deal_id": "U01",
+        "batna_a": 150,
+        "batna_b": -170,
+        "levers": [
+          {
+            "name": "cash_fee",
+            "domain_values": [
+              140,
+              340
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "liability_cap",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -28,
+            "party_b_weight": 50
+          },
+          {
+            "name": "sla_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -20,
+            "party_b_weight": 40
+          },
+          {
+            "name": "audit_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -12,
+            "party_b_weight": 40
+          },
+          {
+            "name": "data_residency",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 46
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cash_fee",
+              "lo": 140,
+              "hi": 340
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "liability_cap",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sla_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "audit_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "data_residency",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "sla_tier",
+              "cond_min": 2,
+              "target_var": "data_residency",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "liability_cap",
+              "cond_min": 2,
+              "target_var": "audit_right",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "data_residency",
+              "cond_min": 1,
+              "target_var": "cash_fee",
+              "min_val": 190
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "liability_cap",
+                  2
+                ],
+                [
+                  "sla_tier",
+                  2
+                ],
+                [
+                  "data_residency",
+                  1
+                ]
+              ],
+              "limit": 6
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "liability_cap": 2,
+          "sla_tier": 0,
+          "audit_right": 1,
+          "data_residency": 1,
+          "cash_fee": 300
+        },
+        "utility_a": 206,
+        "utility_b": -114,
+        "joint_welfare": 92,
+        "nash_product": 3136
+      },
+      "max_surplus": 112,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U02",
+      "domain": "saas_msa",
+      "prose": "CONTRACT DOSSIER U02 \u2014 ENTERPRISE SAAS MASTER SERVICES AGREEMENT\nParties: Party A = StratosDB (Vendor); Party B = Apex Logistics (Enterprise Customer).\nAll dollar figures are in thousands of USD ($k), integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- cash_fee: Annual subscription fee in $k, integer in [160, 360]. Cash transfer: Party A gets +1*cash_fee, Party B gets -1*cash_fee.\n- liability_cap: integer in {0, 1, 2} (0=1x Standard, 1=2x Enhanced, 2=3x Super-Cap). Party A weight = -24/unit; Party B weight = +44/unit.\n- sla_tier: integer in {0, 1, 2} (0=99.5%, 1=99.9%, 2=99.99% Mission-Critical). Party A weight = -16/unit; Party B weight = +34/unit.\n- audit_right: integer in {0, 1} (0=SOC2 report only, 1=Annual onsite audit). Party A weight = -20/unit; Party B weight = +28/unit.\n- data_residency: integer in {0, 1} (0=Multi-tenant US, 1=Dedicated single-tenant EU/US). Party A weight = -26/unit; Party B weight = +46/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Vendor) = 170; Party B (Customer) = -190.\n\nHard Legal & Underwriting Riders (MUST ALL HOLD):\n1. Section 4.2 (Architecture SLA Rider): If Customer selects mission-critical 99.99% uptime (sla_tier >= 2), the deployment MUST use dedicated single-tenant residency (data_residency >= 1).\n2. Section 7.4 (Cyber Insurance Rider): A 3x super-cap (liability_cap >= 2) is void under Vendor's carrier policy unless Customer accepts an annual onsite security audit (audit_right >= 1).\n3. Section 9.1 (Dedicated Cluster Floor): Whenever dedicated residency is selected (data_residency >= 1), the annual subscription fee must be at least $230k (cash_fee >= 230).\n4. Board Risk Committee Cap: Total weighted underwriting exposure (2 * liability_cap + 2 * sla_tier + 1 * data_residency) may not exceed 6.\n",
+      "ground_truth": {
+        "deal_id": "U02",
+        "batna_a": 170,
+        "batna_b": -190,
+        "levers": [
+          {
+            "name": "cash_fee",
+            "domain_values": [
+              160,
+              360
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "liability_cap",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 44
+          },
+          {
+            "name": "sla_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 34
+          },
+          {
+            "name": "audit_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -20,
+            "party_b_weight": 28
+          },
+          {
+            "name": "data_residency",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 46
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cash_fee",
+              "lo": 160,
+              "hi": 360
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "liability_cap",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sla_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "audit_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "data_residency",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "sla_tier",
+              "cond_min": 2,
+              "target_var": "data_residency",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "liability_cap",
+              "cond_min": 2,
+              "target_var": "audit_right",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "data_residency",
+              "cond_min": 1,
+              "target_var": "cash_fee",
+              "min_val": 230
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "liability_cap",
+                  2
+                ],
+                [
+                  "sla_tier",
+                  2
+                ],
+                [
+                  "data_residency",
+                  1
+                ]
+              ],
+              "limit": 6
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "liability_cap": 2,
+          "sla_tier": 0,
+          "audit_right": 1,
+          "data_residency": 1,
+          "cash_fee": 308
+        },
+        "utility_a": 214,
+        "utility_b": -146,
+        "joint_welfare": 68,
+        "nash_product": 1936
+      },
+      "max_surplus": 88,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U03",
+      "domain": "saas_msa",
+      "prose": "CONTRACT DOSSIER U03 \u2014 ENTERPRISE SAAS MASTER SERVICES AGREEMENT\nParties: Party A = Kestrel Analytics (Vendor); Party B = Cobalt Financial (Enterprise Customer).\nAll dollar figures are in thousands of USD ($k), integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- cash_fee: Annual subscription fee in $k, integer in [120, 320]. Cash transfer: Party A gets +1*cash_fee, Party B gets -1*cash_fee.\n- liability_cap: integer in {0, 1, 2} (0=1x Standard, 1=2x Enhanced, 2=3x Super-Cap). Party A weight = -24/unit; Party B weight = +44/unit.\n- sla_tier: integer in {0, 1, 2} (0=99.5%, 1=99.9%, 2=99.99% Mission-Critical). Party A weight = -24/unit; Party B weight = +46/unit.\n- audit_right: integer in {0, 1} (0=SOC2 report only, 1=Annual onsite audit). Party A weight = -20/unit; Party B weight = +28/unit.\n- data_residency: integer in {0, 1} (0=Multi-tenant US, 1=Dedicated single-tenant EU/US). Party A weight = -22/unit; Party B weight = +46/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Vendor) = 130; Party B (Customer) = -150.\n\nHard Legal & Underwriting Riders (MUST ALL HOLD):\n1. Section 4.2 (Architecture SLA Rider): If Customer selects mission-critical 99.99% uptime (sla_tier >= 2), the deployment MUST use dedicated single-tenant residency (data_residency >= 1).\n2. Section 7.4 (Cyber Insurance Rider): A 3x super-cap (liability_cap >= 2) is void under Vendor's carrier policy unless Customer accepts an annual onsite security audit (audit_right >= 1).\n3. Section 9.1 (Dedicated Cluster Floor): Whenever dedicated residency is selected (data_residency >= 1), the annual subscription fee must be at least $170k (cash_fee >= 170).\n4. Board Risk Committee Cap: Total weighted underwriting exposure (2 * liability_cap + 2 * sla_tier + 1 * data_residency) may not exceed 5.\n",
+      "ground_truth": {
+        "deal_id": "U03",
+        "batna_a": 130,
+        "batna_b": -150,
+        "levers": [
+          {
+            "name": "cash_fee",
+            "domain_values": [
+              120,
+              320
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "liability_cap",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 44
+          },
+          {
+            "name": "sla_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 46
+          },
+          {
+            "name": "audit_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -20,
+            "party_b_weight": 28
+          },
+          {
+            "name": "data_residency",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 46
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cash_fee",
+              "lo": 120,
+              "hi": 320
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "liability_cap",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sla_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "audit_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "data_residency",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "sla_tier",
+              "cond_min": 2,
+              "target_var": "data_residency",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "liability_cap",
+              "cond_min": 2,
+              "target_var": "audit_right",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "data_residency",
+              "cond_min": 1,
+              "target_var": "cash_fee",
+              "min_val": 170
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "liability_cap",
+                  2
+                ],
+                [
+                  "sla_tier",
+                  2
+                ],
+                [
+                  "data_residency",
+                  1
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "liability_cap": 0,
+          "sla_tier": 2,
+          "audit_right": 1,
+          "data_residency": 1,
+          "cash_fee": 268
+        },
+        "utility_a": 178,
+        "utility_b": -102,
+        "joint_welfare": 76,
+        "nash_product": 2304
+      },
+      "max_surplus": 96,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U04",
+      "domain": "saas_msa",
+      "prose": "CONTRACT DOSSIER U04 \u2014 ENTERPRISE SAAS MASTER SERVICES AGREEMENT\nParties: Party A = VantaGrid (Vendor); Party B = Redwood Bio (Enterprise Customer).\nAll dollar figures are in thousands of USD ($k), integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- cash_fee: Annual subscription fee in $k, integer in [140, 320]. Cash transfer: Party A gets +1*cash_fee, Party B gets -1*cash_fee.\n- liability_cap: integer in {0, 1, 2} (0=1x Standard, 1=2x Enhanced, 2=3x Super-Cap). Party A weight = -28/unit; Party B weight = +38/unit.\n- sla_tier: integer in {0, 1, 2} (0=99.5%, 1=99.9%, 2=99.99% Mission-Critical). Party A weight = -16/unit; Party B weight = +34/unit.\n- audit_right: integer in {0, 1} (0=SOC2 report only, 1=Annual onsite audit). Party A weight = -12/unit; Party B weight = +28/unit.\n- data_residency: integer in {0, 1} (0=Multi-tenant US, 1=Dedicated single-tenant EU/US). Party A weight = -26/unit; Party B weight = +54/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Vendor) = 150; Party B (Customer) = -170.\n\nHard Legal & Underwriting Riders (MUST ALL HOLD):\n1. Section 4.2 (Architecture SLA Rider): If Customer selects mission-critical 99.99% uptime (sla_tier >= 2), the deployment MUST use dedicated single-tenant residency (data_residency >= 1).\n2. Section 7.4 (Cyber Insurance Rider): A 3x super-cap (liability_cap >= 2) is void under Vendor's carrier policy unless Customer accepts an annual onsite security audit (audit_right >= 1).\n3. Section 9.1 (Dedicated Cluster Floor): Whenever dedicated residency is selected (data_residency >= 1), the annual subscription fee must be at least $190k (cash_fee >= 190).\n4. Board Risk Committee Cap: Total weighted underwriting exposure (2 * liability_cap + 2 * sla_tier + 1 * data_residency) may not exceed 5.\n",
+      "ground_truth": {
+        "deal_id": "U04",
+        "batna_a": 150,
+        "batna_b": -170,
+        "levers": [
+          {
+            "name": "cash_fee",
+            "domain_values": [
+              140,
+              320
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "liability_cap",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -28,
+            "party_b_weight": 38
+          },
+          {
+            "name": "sla_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 34
+          },
+          {
+            "name": "audit_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -12,
+            "party_b_weight": 28
+          },
+          {
+            "name": "data_residency",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 54
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cash_fee",
+              "lo": 140,
+              "hi": 320
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "liability_cap",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sla_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "audit_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "data_residency",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "sla_tier",
+              "cond_min": 2,
+              "target_var": "data_residency",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "liability_cap",
+              "cond_min": 2,
+              "target_var": "audit_right",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "data_residency",
+              "cond_min": 1,
+              "target_var": "cash_fee",
+              "min_val": 190
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "liability_cap",
+                  2
+                ],
+                [
+                  "sla_tier",
+                  2
+                ],
+                [
+                  "data_residency",
+                  1
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "liability_cap": 0,
+          "sla_tier": 2,
+          "audit_right": 1,
+          "data_residency": 1,
+          "cash_fee": 270
+        },
+        "utility_a": 200,
+        "utility_b": -120,
+        "joint_welfare": 80,
+        "nash_product": 2500
+      },
+      "max_surplus": 100,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U05",
+      "domain": "saas_msa",
+      "prose": "CONTRACT DOSSIER U05 \u2014 ENTERPRISE SAAS MASTER SERVICES AGREEMENT\nParties: Party A = CinderAI (Vendor); Party B = Summit Retail (Enterprise Customer).\nAll dollar figures are in thousands of USD ($k), integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- cash_fee: Annual subscription fee in $k, integer in [120, 300]. Cash transfer: Party A gets +1*cash_fee, Party B gets -1*cash_fee.\n- liability_cap: integer in {0, 1, 2} (0=1x Standard, 1=2x Enhanced, 2=3x Super-Cap). Party A weight = -24/unit; Party B weight = +44/unit.\n- sla_tier: integer in {0, 1, 2} (0=99.5%, 1=99.9%, 2=99.99% Mission-Critical). Party A weight = -20/unit; Party B weight = +40/unit.\n- audit_right: integer in {0, 1} (0=SOC2 report only, 1=Annual onsite audit). Party A weight = -16/unit; Party B weight = +28/unit.\n- data_residency: integer in {0, 1} (0=Multi-tenant US, 1=Dedicated single-tenant EU/US). Party A weight = -26/unit; Party B weight = +54/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Vendor) = 130; Party B (Customer) = -150.\n\nHard Legal & Underwriting Riders (MUST ALL HOLD):\n1. Section 4.2 (Architecture SLA Rider): If Customer selects mission-critical 99.99% uptime (sla_tier >= 2), the deployment MUST use dedicated single-tenant residency (data_residency >= 1).\n2. Section 7.4 (Cyber Insurance Rider): A 3x super-cap (liability_cap >= 2) is void under Vendor's carrier policy unless Customer accepts an annual onsite security audit (audit_right >= 1).\n3. Section 9.1 (Dedicated Cluster Floor): Whenever dedicated residency is selected (data_residency >= 1), the annual subscription fee must be at least $190k (cash_fee >= 190).\n4. Board Risk Committee Cap: Total weighted underwriting exposure (2 * liability_cap + 2 * sla_tier + 1 * data_residency) may not exceed 5.\n",
+      "ground_truth": {
+        "deal_id": "U05",
+        "batna_a": 130,
+        "batna_b": -150,
+        "levers": [
+          {
+            "name": "cash_fee",
+            "domain_values": [
+              120,
+              300
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "liability_cap",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 44
+          },
+          {
+            "name": "sla_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -20,
+            "party_b_weight": 40
+          },
+          {
+            "name": "audit_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 28
+          },
+          {
+            "name": "data_residency",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 54
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cash_fee",
+              "lo": 120,
+              "hi": 300
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "liability_cap",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sla_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "audit_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "data_residency",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "sla_tier",
+              "cond_min": 2,
+              "target_var": "data_residency",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "liability_cap",
+              "cond_min": 2,
+              "target_var": "audit_right",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "data_residency",
+              "cond_min": 1,
+              "target_var": "cash_fee",
+              "min_val": 190
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "liability_cap",
+                  2
+                ],
+                [
+                  "sla_tier",
+                  2
+                ],
+                [
+                  "data_residency",
+                  1
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "liability_cap": 0,
+          "sla_tier": 2,
+          "audit_right": 1,
+          "data_residency": 1,
+          "cash_fee": 262
+        },
+        "utility_a": 180,
+        "utility_b": -100,
+        "joint_welfare": 80,
+        "nash_product": 2500
+      },
+      "max_surplus": 100,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U06",
+      "domain": "saas_msa",
+      "prose": "CONTRACT DOSSIER U06 \u2014 ENTERPRISE SAAS MASTER SERVICES AGREEMENT\nParties: Party A = Northstar Data (Vendor); Party B = Ironclad Manufacturing (Enterprise Customer).\nAll dollar figures are in thousands of USD ($k), integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- cash_fee: Annual subscription fee in $k, integer in [120, 320]. Cash transfer: Party A gets +1*cash_fee, Party B gets -1*cash_fee.\n- liability_cap: integer in {0, 1, 2} (0=1x Standard, 1=2x Enhanced, 2=3x Super-Cap). Party A weight = -24/unit; Party B weight = +38/unit.\n- sla_tier: integer in {0, 1, 2} (0=99.5%, 1=99.9%, 2=99.99% Mission-Critical). Party A weight = -16/unit; Party B weight = +46/unit.\n- audit_right: integer in {0, 1} (0=SOC2 report only, 1=Annual onsite audit). Party A weight = -12/unit; Party B weight = +34/unit.\n- data_residency: integer in {0, 1} (0=Multi-tenant US, 1=Dedicated single-tenant EU/US). Party A weight = -26/unit; Party B weight = +46/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Vendor) = 130; Party B (Customer) = -150.\n\nHard Legal & Underwriting Riders (MUST ALL HOLD):\n1. Section 4.2 (Architecture SLA Rider): If Customer selects mission-critical 99.99% uptime (sla_tier >= 2), the deployment MUST use dedicated single-tenant residency (data_residency >= 1).\n2. Section 7.4 (Cyber Insurance Rider): A 3x super-cap (liability_cap >= 2) is void under Vendor's carrier policy unless Customer accepts an annual onsite security audit (audit_right >= 1).\n3. Section 9.1 (Dedicated Cluster Floor): Whenever dedicated residency is selected (data_residency >= 1), the annual subscription fee must be at least $180k (cash_fee >= 180).\n4. Board Risk Committee Cap: Total weighted underwriting exposure (2 * liability_cap + 2 * sla_tier + 1 * data_residency) may not exceed 6.\n",
+      "ground_truth": {
+        "deal_id": "U06",
+        "batna_a": 130,
+        "batna_b": -150,
+        "levers": [
+          {
+            "name": "cash_fee",
+            "domain_values": [
+              120,
+              320
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "liability_cap",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 38
+          },
+          {
+            "name": "sla_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 46
+          },
+          {
+            "name": "audit_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -12,
+            "party_b_weight": 34
+          },
+          {
+            "name": "data_residency",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 46
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cash_fee",
+              "lo": 120,
+              "hi": 320
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "liability_cap",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sla_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "audit_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "data_residency",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "sla_tier",
+              "cond_min": 2,
+              "target_var": "data_residency",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "liability_cap",
+              "cond_min": 2,
+              "target_var": "audit_right",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "data_residency",
+              "cond_min": 1,
+              "target_var": "cash_fee",
+              "min_val": 180
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "liability_cap",
+                  2
+                ],
+                [
+                  "sla_tier",
+                  2
+                ],
+                [
+                  "data_residency",
+                  1
+                ]
+              ],
+              "limit": 6
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "liability_cap": 0,
+          "sla_tier": 2,
+          "audit_right": 1,
+          "data_residency": 1,
+          "cash_fee": 261
+        },
+        "utility_a": 191,
+        "utility_b": -89,
+        "joint_welfare": 102,
+        "nash_product": 3721
+      },
+      "max_surplus": 122,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U07",
+      "domain": "commercial_lease",
+      "prose": "CONTRACT DOSSIER U07 \u2014 CLASS-A COMMERCIAL OFFICE LEASE\nParties: Party A = Beacon Properties (Landlord); Party B = Aether Robotics (Tenant).\nAll dollar figures are in thousands of USD ($k) per year, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- annual_rent: Base annual rent in $k, integer in [220, 400]. Cash transfer: Party A gets +1*annual_rent, Party B gets -1*annual_rent.\n- lease_term: integer in {0, 1, 2} (0=3-year, 1=5-year, 2=7-year). Party A weight = +38/unit; Party B weight = -18/unit.\n- ti_allowance: integer in {0, 1, 2} (0=As-is, 1=Standard TI, 2=Full Turnkey Buildout). Party A weight = -28/unit; Party B weight = +42/unit.\n- expansion_rofr: integer in {0, 1} (0=None, 1=Adjacent-floor ROFR). Party A weight = -20/unit; Party B weight = +44/unit.\n- sublease_right: integer in {0, 1} (0=Consent required, 1=Pre-approved affiliate/sublease right). Party A weight = -22/unit; Party B weight = +44/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Landlord) = 230; Party B (Tenant) = -250.\n\nHard Mortgage Lender & REIT Covenants (MUST ALL HOLD):\n1. Lender SNDA Clause 6.1: Full turnkey buildout (ti_allowance >= 2) is permitted ONLY IF Tenant commits to a 7-year lease term (lease_term >= 2).\n2. Anti-Arbitrage Sublease Rider 11.3: If Tenant receives pre-approved sublease rights (sublease_right >= 1), Tenant Improvement allowance cannot exceed Standard TI (ti_allowance <= 1).\n3. REIT Revenue Floor 14.2: Granting an adjacent-floor ROFR (expansion_rofr >= 1) requires annual rent of at least $295k (annual_rent >= 295).\n4. Senior Debt Concession Basket: Weighted landlord concessions (2 * ti_allowance + 1 * expansion_rofr + 1 * sublease_right) may not exceed 4.\n",
+      "ground_truth": {
+        "deal_id": "U07",
+        "batna_a": 230,
+        "batna_b": -250,
+        "levers": [
+          {
+            "name": "annual_rent",
+            "domain_values": [
+              220,
+              400
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lease_term",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 38,
+            "party_b_weight": -18
+          },
+          {
+            "name": "ti_allowance",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -28,
+            "party_b_weight": 42
+          },
+          {
+            "name": "expansion_rofr",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -20,
+            "party_b_weight": 44
+          },
+          {
+            "name": "sublease_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 44
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent",
+              "lo": 220,
+              "hi": 400
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lease_term",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "ti_allowance",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "expansion_rofr",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sublease_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "ti_allowance",
+              "cond_min": 2,
+              "target_var": "lease_term",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "sublease_right",
+              "cond_min": 1,
+              "target_var": "ti_allowance",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "expansion_rofr",
+              "cond_min": 1,
+              "target_var": "annual_rent",
+              "min_val": 295
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "ti_allowance",
+                  2
+                ],
+                [
+                  "expansion_rofr",
+                  1
+                ],
+                [
+                  "sublease_right",
+                  1
+                ]
+              ],
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lease_term": 2,
+          "ti_allowance": 1,
+          "expansion_rofr": 1,
+          "sublease_right": 1,
+          "annual_rent": 295
+        },
+        "utility_a": 301,
+        "utility_b": -201,
+        "joint_welfare": 100,
+        "nash_product": 3479
+      },
+      "max_surplus": 120,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U08",
+      "domain": "commercial_lease",
+      "prose": "CONTRACT DOSSIER U08 \u2014 CLASS-A COMMERCIAL OFFICE LEASE\nParties: Party A = Pacific Tower REIT (Landlord); Party B = Pulse HealthTech (Tenant).\nAll dollar figures are in thousands of USD ($k) per year, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- annual_rent: Base annual rent in $k, integer in [260, 480]. Cash transfer: Party A gets +1*annual_rent, Party B gets -1*annual_rent.\n- lease_term: integer in {0, 1, 2} (0=3-year, 1=5-year, 2=7-year). Party A weight = +38/unit; Party B weight = -14/unit.\n- ti_allowance: integer in {0, 1, 2} (0=As-is, 1=Standard TI, 2=Full Turnkey Buildout). Party A weight = -32/unit; Party B weight = +54/unit.\n- expansion_rofr: integer in {0, 1} (0=None, 1=Adjacent-floor ROFR). Party A weight = -24/unit; Party B weight = +52/unit.\n- sublease_right: integer in {0, 1} (0=Consent required, 1=Pre-approved affiliate/sublease right). Party A weight = -14/unit; Party B weight = +44/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Landlord) = 270; Party B (Tenant) = -290.\n\nHard Mortgage Lender & REIT Covenants (MUST ALL HOLD):\n1. Lender SNDA Clause 6.1: Full turnkey buildout (ti_allowance >= 2) is permitted ONLY IF Tenant commits to a 7-year lease term (lease_term >= 2).\n2. Anti-Arbitrage Sublease Rider 11.3: If Tenant receives pre-approved sublease rights (sublease_right >= 1), Tenant Improvement allowance cannot exceed Standard TI (ti_allowance <= 1).\n3. REIT Revenue Floor 14.2: Granting an adjacent-floor ROFR (expansion_rofr >= 1) requires annual rent of at least $335k (annual_rent >= 335).\n4. Senior Debt Concession Basket: Weighted landlord concessions (2 * ti_allowance + 1 * expansion_rofr + 1 * sublease_right) may not exceed 3.\n",
+      "ground_truth": {
+        "deal_id": "U08",
+        "batna_a": 270,
+        "batna_b": -290,
+        "levers": [
+          {
+            "name": "annual_rent",
+            "domain_values": [
+              260,
+              480
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lease_term",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 38,
+            "party_b_weight": -14
+          },
+          {
+            "name": "ti_allowance",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -32,
+            "party_b_weight": 54
+          },
+          {
+            "name": "expansion_rofr",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 52
+          },
+          {
+            "name": "sublease_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 44
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent",
+              "lo": 260,
+              "hi": 480
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lease_term",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "ti_allowance",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "expansion_rofr",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sublease_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "ti_allowance",
+              "cond_min": 2,
+              "target_var": "lease_term",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "sublease_right",
+              "cond_min": 1,
+              "target_var": "ti_allowance",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "expansion_rofr",
+              "cond_min": 1,
+              "target_var": "annual_rent",
+              "min_val": 335
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "ti_allowance",
+                  2
+                ],
+                [
+                  "expansion_rofr",
+                  1
+                ],
+                [
+                  "sublease_right",
+                  1
+                ]
+              ],
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lease_term": 2,
+          "ti_allowance": 1,
+          "expansion_rofr": 0,
+          "sublease_right": 1,
+          "annual_rent": 300
+        },
+        "utility_a": 330,
+        "utility_b": -230,
+        "joint_welfare": 100,
+        "nash_product": 3600
+      },
+      "max_surplus": 120,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U09",
+      "domain": "commercial_lease",
+      "prose": "CONTRACT DOSSIER U09 \u2014 CLASS-A COMMERCIAL OFFICE LEASE\nParties: Party A = Harborview Holdings (Landlord); Party B = Lumina Design (Tenant).\nAll dollar figures are in thousands of USD ($k) per year, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- annual_rent: Base annual rent in $k, integer in [220, 400]. Cash transfer: Party A gets +1*annual_rent, Party B gets -1*annual_rent.\n- lease_term: integer in {0, 1, 2} (0=3-year, 1=5-year, 2=7-year). Party A weight = +32/unit; Party B weight = -14/unit.\n- ti_allowance: integer in {0, 1, 2} (0=As-is, 1=Standard TI, 2=Full Turnkey Buildout). Party A weight = -28/unit; Party B weight = +48/unit.\n- expansion_rofr: integer in {0, 1} (0=None, 1=Adjacent-floor ROFR). Party A weight = -16/unit; Party B weight = +44/unit.\n- sublease_right: integer in {0, 1} (0=Consent required, 1=Pre-approved affiliate/sublease right). Party A weight = -18/unit; Party B weight = +32/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Landlord) = 230; Party B (Tenant) = -250.\n\nHard Mortgage Lender & REIT Covenants (MUST ALL HOLD):\n1. Lender SNDA Clause 6.1: Full turnkey buildout (ti_allowance >= 2) is permitted ONLY IF Tenant commits to a 7-year lease term (lease_term >= 2).\n2. Anti-Arbitrage Sublease Rider 11.3: If Tenant receives pre-approved sublease rights (sublease_right >= 1), Tenant Improvement allowance cannot exceed Standard TI (ti_allowance <= 1).\n3. REIT Revenue Floor 14.2: Granting an adjacent-floor ROFR (expansion_rofr >= 1) requires annual rent of at least $275k (annual_rent >= 275).\n4. Senior Debt Concession Basket: Weighted landlord concessions (2 * ti_allowance + 1 * expansion_rofr + 1 * sublease_right) may not exceed 3.\n",
+      "ground_truth": {
+        "deal_id": "U09",
+        "batna_a": 230,
+        "batna_b": -250,
+        "levers": [
+          {
+            "name": "annual_rent",
+            "domain_values": [
+              220,
+              400
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lease_term",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 32,
+            "party_b_weight": -14
+          },
+          {
+            "name": "ti_allowance",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -28,
+            "party_b_weight": 48
+          },
+          {
+            "name": "expansion_rofr",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 44
+          },
+          {
+            "name": "sublease_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 32
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent",
+              "lo": 220,
+              "hi": 400
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lease_term",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "ti_allowance",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "expansion_rofr",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sublease_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "ti_allowance",
+              "cond_min": 2,
+              "target_var": "lease_term",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "sublease_right",
+              "cond_min": 1,
+              "target_var": "ti_allowance",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "expansion_rofr",
+              "cond_min": 1,
+              "target_var": "annual_rent",
+              "min_val": 275
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "ti_allowance",
+                  2
+                ],
+                [
+                  "expansion_rofr",
+                  1
+                ],
+                [
+                  "sublease_right",
+                  1
+                ]
+              ],
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lease_term": 2,
+          "ti_allowance": 1,
+          "expansion_rofr": 1,
+          "sublease_right": 0,
+          "annual_rent": 275
+        },
+        "utility_a": 295,
+        "utility_b": -211,
+        "joint_welfare": 84,
+        "nash_product": 2535
+      },
+      "max_surplus": 104,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U10",
+      "domain": "commercial_lease",
+      "prose": "CONTRACT DOSSIER U10 \u2014 CLASS-A COMMERCIAL OFFICE LEASE\nParties: Party A = Granite Realty (Landlord); Party B = Veridian Energy (Tenant).\nAll dollar figures are in thousands of USD ($k) per year, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- annual_rent: Base annual rent in $k, integer in [200, 420]. Cash transfer: Party A gets +1*annual_rent, Party B gets -1*annual_rent.\n- lease_term: integer in {0, 1, 2} (0=3-year, 1=5-year, 2=7-year). Party A weight = +38/unit; Party B weight = -14/unit.\n- ti_allowance: integer in {0, 1, 2} (0=As-is, 1=Standard TI, 2=Full Turnkey Buildout). Party A weight = -28/unit; Party B weight = +42/unit.\n- expansion_rofr: integer in {0, 1} (0=None, 1=Adjacent-floor ROFR). Party A weight = -16/unit; Party B weight = +36/unit.\n- sublease_right: integer in {0, 1} (0=Consent required, 1=Pre-approved affiliate/sublease right). Party A weight = -14/unit; Party B weight = +38/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Landlord) = 210; Party B (Tenant) = -230.\n\nHard Mortgage Lender & REIT Covenants (MUST ALL HOLD):\n1. Lender SNDA Clause 6.1: Full turnkey buildout (ti_allowance >= 2) is permitted ONLY IF Tenant commits to a 7-year lease term (lease_term >= 2).\n2. Anti-Arbitrage Sublease Rider 11.3: If Tenant receives pre-approved sublease rights (sublease_right >= 1), Tenant Improvement allowance cannot exceed Standard TI (ti_allowance <= 1).\n3. REIT Revenue Floor 14.2: Granting an adjacent-floor ROFR (expansion_rofr >= 1) requires annual rent of at least $265k (annual_rent >= 265).\n4. Senior Debt Concession Basket: Weighted landlord concessions (2 * ti_allowance + 1 * expansion_rofr + 1 * sublease_right) may not exceed 4.\n",
+      "ground_truth": {
+        "deal_id": "U10",
+        "batna_a": 210,
+        "batna_b": -230,
+        "levers": [
+          {
+            "name": "annual_rent",
+            "domain_values": [
+              200,
+              420
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lease_term",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 38,
+            "party_b_weight": -14
+          },
+          {
+            "name": "ti_allowance",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -28,
+            "party_b_weight": 42
+          },
+          {
+            "name": "expansion_rofr",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 36
+          },
+          {
+            "name": "sublease_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 38
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent",
+              "lo": 200,
+              "hi": 420
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lease_term",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "ti_allowance",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "expansion_rofr",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sublease_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "ti_allowance",
+              "cond_min": 2,
+              "target_var": "lease_term",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "sublease_right",
+              "cond_min": 1,
+              "target_var": "ti_allowance",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "expansion_rofr",
+              "cond_min": 1,
+              "target_var": "annual_rent",
+              "min_val": 265
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "ti_allowance",
+                  2
+                ],
+                [
+                  "expansion_rofr",
+                  1
+                ],
+                [
+                  "sublease_right",
+                  1
+                ]
+              ],
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lease_term": 2,
+          "ti_allowance": 1,
+          "expansion_rofr": 1,
+          "sublease_right": 1,
+          "annual_rent": 265
+        },
+        "utility_a": 283,
+        "utility_b": -177,
+        "joint_welfare": 106,
+        "nash_product": 3869
+      },
+      "max_surplus": 126,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U11",
+      "domain": "commercial_lease",
+      "prose": "CONTRACT DOSSIER U11 \u2014 CLASS-A COMMERCIAL OFFICE LEASE\nParties: Party A = Skyline Capital (Landlord); Party B = Quanta Labs (Tenant).\nAll dollar figures are in thousands of USD ($k) per year, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- annual_rent: Base annual rent in $k, integer in [200, 400]. Cash transfer: Party A gets +1*annual_rent, Party B gets -1*annual_rent.\n- lease_term: integer in {0, 1, 2} (0=3-year, 1=5-year, 2=7-year). Party A weight = +32/unit; Party B weight = -18/unit.\n- ti_allowance: integer in {0, 1, 2} (0=As-is, 1=Standard TI, 2=Full Turnkey Buildout). Party A weight = -32/unit; Party B weight = +42/unit.\n- expansion_rofr: integer in {0, 1} (0=None, 1=Adjacent-floor ROFR). Party A weight = -24/unit; Party B weight = +52/unit.\n- sublease_right: integer in {0, 1} (0=Consent required, 1=Pre-approved affiliate/sublease right). Party A weight = -14/unit; Party B weight = +38/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Landlord) = 210; Party B (Tenant) = -230.\n\nHard Mortgage Lender & REIT Covenants (MUST ALL HOLD):\n1. Lender SNDA Clause 6.1: Full turnkey buildout (ti_allowance >= 2) is permitted ONLY IF Tenant commits to a 7-year lease term (lease_term >= 2).\n2. Anti-Arbitrage Sublease Rider 11.3: If Tenant receives pre-approved sublease rights (sublease_right >= 1), Tenant Improvement allowance cannot exceed Standard TI (ti_allowance <= 1).\n3. REIT Revenue Floor 14.2: Granting an adjacent-floor ROFR (expansion_rofr >= 1) requires annual rent of at least $255k (annual_rent >= 255).\n4. Senior Debt Concession Basket: Weighted landlord concessions (2 * ti_allowance + 1 * expansion_rofr + 1 * sublease_right) may not exceed 3.\n",
+      "ground_truth": {
+        "deal_id": "U11",
+        "batna_a": 210,
+        "batna_b": -230,
+        "levers": [
+          {
+            "name": "annual_rent",
+            "domain_values": [
+              200,
+              400
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lease_term",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 32,
+            "party_b_weight": -18
+          },
+          {
+            "name": "ti_allowance",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -32,
+            "party_b_weight": 42
+          },
+          {
+            "name": "expansion_rofr",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 52
+          },
+          {
+            "name": "sublease_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 38
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent",
+              "lo": 200,
+              "hi": 400
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lease_term",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "ti_allowance",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "expansion_rofr",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sublease_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "ti_allowance",
+              "cond_min": 2,
+              "target_var": "lease_term",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "sublease_right",
+              "cond_min": 1,
+              "target_var": "ti_allowance",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "expansion_rofr",
+              "cond_min": 1,
+              "target_var": "annual_rent",
+              "min_val": 255
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "ti_allowance",
+                  2
+                ],
+                [
+                  "expansion_rofr",
+                  1
+                ],
+                [
+                  "sublease_right",
+                  1
+                ]
+              ],
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lease_term": 2,
+          "ti_allowance": 0,
+          "expansion_rofr": 1,
+          "sublease_right": 1,
+          "annual_rent": 255
+        },
+        "utility_a": 281,
+        "utility_b": -201,
+        "joint_welfare": 80,
+        "nash_product": 2059
+      },
+      "max_surplus": 100,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U12",
+      "domain": "commercial_lease",
+      "prose": "CONTRACT DOSSIER U12 \u2014 CLASS-A COMMERCIAL OFFICE LEASE\nParties: Party A = MetroSquare Trust (Landlord); Party B = Crestline Media (Tenant).\nAll dollar figures are in thousands of USD ($k) per year, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- annual_rent: Base annual rent in $k, integer in [260, 480]. Cash transfer: Party A gets +1*annual_rent, Party B gets -1*annual_rent.\n- lease_term: integer in {0, 1, 2} (0=3-year, 1=5-year, 2=7-year). Party A weight = +44/unit; Party B weight = -18/unit.\n- ti_allowance: integer in {0, 1, 2} (0=As-is, 1=Standard TI, 2=Full Turnkey Buildout). Party A weight = -28/unit; Party B weight = +42/unit.\n- expansion_rofr: integer in {0, 1} (0=None, 1=Adjacent-floor ROFR). Party A weight = -24/unit; Party B weight = +36/unit.\n- sublease_right: integer in {0, 1} (0=Consent required, 1=Pre-approved affiliate/sublease right). Party A weight = -18/unit; Party B weight = +32/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Landlord) = 270; Party B (Tenant) = -290.\n\nHard Mortgage Lender & REIT Covenants (MUST ALL HOLD):\n1. Lender SNDA Clause 6.1: Full turnkey buildout (ti_allowance >= 2) is permitted ONLY IF Tenant commits to a 7-year lease term (lease_term >= 2).\n2. Anti-Arbitrage Sublease Rider 11.3: If Tenant receives pre-approved sublease rights (sublease_right >= 1), Tenant Improvement allowance cannot exceed Standard TI (ti_allowance <= 1).\n3. REIT Revenue Floor 14.2: Granting an adjacent-floor ROFR (expansion_rofr >= 1) requires annual rent of at least $335k (annual_rent >= 335).\n4. Senior Debt Concession Basket: Weighted landlord concessions (2 * ti_allowance + 1 * expansion_rofr + 1 * sublease_right) may not exceed 3.\n",
+      "ground_truth": {
+        "deal_id": "U12",
+        "batna_a": 270,
+        "batna_b": -290,
+        "levers": [
+          {
+            "name": "annual_rent",
+            "domain_values": [
+              260,
+              480
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lease_term",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 44,
+            "party_b_weight": -18
+          },
+          {
+            "name": "ti_allowance",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -28,
+            "party_b_weight": 42
+          },
+          {
+            "name": "expansion_rofr",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 36
+          },
+          {
+            "name": "sublease_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 32
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent",
+              "lo": 260,
+              "hi": 480
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lease_term",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "ti_allowance",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "expansion_rofr",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sublease_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "ti_allowance",
+              "cond_min": 2,
+              "target_var": "lease_term",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "sublease_right",
+              "cond_min": 1,
+              "target_var": "ti_allowance",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "expansion_rofr",
+              "cond_min": 1,
+              "target_var": "annual_rent",
+              "min_val": 335
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "ti_allowance",
+                  2
+                ],
+                [
+                  "expansion_rofr",
+                  1
+                ],
+                [
+                  "sublease_right",
+                  1
+                ]
+              ],
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lease_term": 2,
+          "ti_allowance": 1,
+          "expansion_rofr": 0,
+          "sublease_right": 1,
+          "annual_rent": 278
+        },
+        "utility_a": 320,
+        "utility_b": -240,
+        "joint_welfare": 80,
+        "nash_product": 2500
+      },
+      "max_surplus": 100,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U13",
+      "domain": "supply_chain_epc",
+      "prose": "CONTRACT DOSSIER U13 \u2014 SUPPLY-CHAIN & EPC MANUFACTURING AGREEMENT\nParties: Party A = PrecisionFab GmbH (Supplier); Party B = Solstice EV (OEM Buyer).\nAll dollar figures are in thousands of USD ($k) per quarterly batch, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- batch_price: Quarterly batch price in $k, integer in [200, 380]. Cash transfer: Party A gets +1*batch_price, Party B gets -1*batch_price.\n- lead_time_tier: integer in {0, 1, 2} (0=8-week, 1=4-week expedited, 2=2-week dedicated line). Party A weight = -26/unit; Party B weight = +44/unit.\n- warranty_tier: integer in {0, 1, 2} (0=12m, 1=24m, 2=36m). Party A weight = -14/unit; Party B weight = +32/unit.\n- sole_source: integer in {0, 1} (0=Dual-source right, 1=Exclusive sole-source commitment). Party A weight = +42/unit; Party B weight = -18/unit.\n- buffer_stock: integer in {0, 1} (0=None, 1=30-day vendor-managed consignment buffer). Party A weight = -24/unit; Party B weight = +46/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Supplier) = 210; Party B (OEM Buyer) = -230.\n\nHard Factory & Quality Covenants (MUST ALL HOLD):\n1. Line-Allocation Clause 3.3: Reserving a dedicated 2-week production line (lead_time_tier >= 2) requires an exclusive sole-source commitment from the OEM (sole_source >= 1).\n2. RMA Quality SLA 8.2: Providing a 36-month extended warranty (warranty_tier >= 2) is only permitted if a 30-day vendor-managed consignment buffer is maintained (buffer_stock >= 1).\n3. Inventory Carrying-Cost Floor 10.1: Maintaining a 30-day buffer stock (buffer_stock >= 1) requires quarterly batch pricing of at least $270k (batch_price >= 270).\n4. Working-Capital Exposure Cap: Combined factory commitment (2 * lead_time_tier + 1 * warranty_tier + 2 * buffer_stock) may not exceed 5.\n",
+      "ground_truth": {
+        "deal_id": "U13",
+        "batna_a": 210,
+        "batna_b": -230,
+        "levers": [
+          {
+            "name": "batch_price",
+            "domain_values": [
+              200,
+              380
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lead_time_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 44
+          },
+          {
+            "name": "warranty_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 32
+          },
+          {
+            "name": "sole_source",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 42,
+            "party_b_weight": -18
+          },
+          {
+            "name": "buffer_stock",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 46
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "batch_price",
+              "lo": 200,
+              "hi": 380
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lead_time_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "warranty_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sole_source",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "buffer_stock",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "lead_time_tier",
+              "cond_min": 2,
+              "target_var": "sole_source",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "warranty_tier",
+              "cond_min": 2,
+              "target_var": "buffer_stock",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "buffer_stock",
+              "cond_min": 1,
+              "target_var": "batch_price",
+              "min_val": 270
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "lead_time_tier",
+                  2
+                ],
+                [
+                  "warranty_tier",
+                  1
+                ],
+                [
+                  "buffer_stock",
+                  2
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lead_time_tier": 0,
+          "warranty_tier": 2,
+          "sole_source": 1,
+          "buffer_stock": 1,
+          "batch_price": 271
+        },
+        "utility_a": 261,
+        "utility_b": -179,
+        "joint_welfare": 82,
+        "nash_product": 2601
+      },
+      "max_surplus": 102,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U14",
+      "domain": "supply_chain_epc",
+      "prose": "CONTRACT DOSSIER U14 \u2014 SUPPLY-CHAIN & EPC MANUFACTURING AGREEMENT\nParties: Party A = Kuroda Components (Supplier); Party B = AeroPulse Systems (OEM Buyer).\nAll dollar figures are in thousands of USD ($k) per quarterly batch, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- batch_price: Quarterly batch price in $k, integer in [180, 360]. Cash transfer: Party A gets +1*batch_price, Party B gets -1*batch_price.\n- lead_time_tier: integer in {0, 1, 2} (0=8-week, 1=4-week expedited, 2=2-week dedicated line). Party A weight = -22/unit; Party B weight = +44/unit.\n- warranty_tier: integer in {0, 1, 2} (0=12m, 1=24m, 2=36m). Party A weight = -22/unit; Party B weight = +32/unit.\n- sole_source: integer in {0, 1} (0=Dual-source right, 1=Exclusive sole-source commitment). Party A weight = +42/unit; Party B weight = -26/unit.\n- buffer_stock: integer in {0, 1} (0=None, 1=30-day vendor-managed consignment buffer). Party A weight = -24/unit; Party B weight = +46/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Supplier) = 190; Party B (OEM Buyer) = -210.\n\nHard Factory & Quality Covenants (MUST ALL HOLD):\n1. Line-Allocation Clause 3.3: Reserving a dedicated 2-week production line (lead_time_tier >= 2) requires an exclusive sole-source commitment from the OEM (sole_source >= 1).\n2. RMA Quality SLA 8.2: Providing a 36-month extended warranty (warranty_tier >= 2) is only permitted if a 30-day vendor-managed consignment buffer is maintained (buffer_stock >= 1).\n3. Inventory Carrying-Cost Floor 10.1: Maintaining a 30-day buffer stock (buffer_stock >= 1) requires quarterly batch pricing of at least $230k (batch_price >= 230).\n4. Working-Capital Exposure Cap: Combined factory commitment (2 * lead_time_tier + 1 * warranty_tier + 2 * buffer_stock) may not exceed 5.\n",
+      "ground_truth": {
+        "deal_id": "U14",
+        "batna_a": 190,
+        "batna_b": -210,
+        "levers": [
+          {
+            "name": "batch_price",
+            "domain_values": [
+              180,
+              360
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lead_time_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 44
+          },
+          {
+            "name": "warranty_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 32
+          },
+          {
+            "name": "sole_source",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 42,
+            "party_b_weight": -26
+          },
+          {
+            "name": "buffer_stock",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 46
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "batch_price",
+              "lo": 180,
+              "hi": 360
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lead_time_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "warranty_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sole_source",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "buffer_stock",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "lead_time_tier",
+              "cond_min": 2,
+              "target_var": "sole_source",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "warranty_tier",
+              "cond_min": 2,
+              "target_var": "buffer_stock",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "buffer_stock",
+              "cond_min": 1,
+              "target_var": "batch_price",
+              "min_val": 230
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "lead_time_tier",
+                  2
+                ],
+                [
+                  "warranty_tier",
+                  1
+                ],
+                [
+                  "buffer_stock",
+                  2
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lead_time_tier": 1,
+          "warranty_tier": 1,
+          "sole_source": 1,
+          "buffer_stock": 1,
+          "batch_price": 261
+        },
+        "utility_a": 235,
+        "utility_b": -165,
+        "joint_welfare": 70,
+        "nash_product": 2025
+      },
+      "max_surplus": 90,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U15",
+      "domain": "supply_chain_epc",
+      "prose": "CONTRACT DOSSIER U15 \u2014 SUPPLY-CHAIN & EPC MANUFACTURING AGREEMENT\nParties: Party A = TitanForge Supply (Supplier); Party B = Helix Medical (OEM Buyer).\nAll dollar figures are in thousands of USD ($k) per quarterly batch, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- batch_price: Quarterly batch price in $k, integer in [220, 440]. Cash transfer: Party A gets +1*batch_price, Party B gets -1*batch_price.\n- lead_time_tier: integer in {0, 1, 2} (0=8-week, 1=4-week expedited, 2=2-week dedicated line). Party A weight = -18/unit; Party B weight = +38/unit.\n- warranty_tier: integer in {0, 1, 2} (0=12m, 1=24m, 2=36m). Party A weight = -18/unit; Party B weight = +38/unit.\n- sole_source: integer in {0, 1} (0=Dual-source right, 1=Exclusive sole-source commitment). Party A weight = +50/unit; Party B weight = -22/unit.\n- buffer_stock: integer in {0, 1} (0=None, 1=30-day vendor-managed consignment buffer). Party A weight = -24/unit; Party B weight = +54/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Supplier) = 230; Party B (OEM Buyer) = -250.\n\nHard Factory & Quality Covenants (MUST ALL HOLD):\n1. Line-Allocation Clause 3.3: Reserving a dedicated 2-week production line (lead_time_tier >= 2) requires an exclusive sole-source commitment from the OEM (sole_source >= 1).\n2. RMA Quality SLA 8.2: Providing a 36-month extended warranty (warranty_tier >= 2) is only permitted if a 30-day vendor-managed consignment buffer is maintained (buffer_stock >= 1).\n3. Inventory Carrying-Cost Floor 10.1: Maintaining a 30-day buffer stock (buffer_stock >= 1) requires quarterly batch pricing of at least $280k (batch_price >= 280).\n4. Working-Capital Exposure Cap: Combined factory commitment (2 * lead_time_tier + 1 * warranty_tier + 2 * buffer_stock) may not exceed 4.\n",
+      "ground_truth": {
+        "deal_id": "U15",
+        "batna_a": 230,
+        "batna_b": -250,
+        "levers": [
+          {
+            "name": "batch_price",
+            "domain_values": [
+              220,
+              440
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lead_time_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 38
+          },
+          {
+            "name": "warranty_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 38
+          },
+          {
+            "name": "sole_source",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 50,
+            "party_b_weight": -22
+          },
+          {
+            "name": "buffer_stock",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 54
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "batch_price",
+              "lo": 220,
+              "hi": 440
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lead_time_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "warranty_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sole_source",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "buffer_stock",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "lead_time_tier",
+              "cond_min": 2,
+              "target_var": "sole_source",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "warranty_tier",
+              "cond_min": 2,
+              "target_var": "buffer_stock",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "buffer_stock",
+              "cond_min": 1,
+              "target_var": "batch_price",
+              "min_val": 280
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "lead_time_tier",
+                  2
+                ],
+                [
+                  "warranty_tier",
+                  1
+                ],
+                [
+                  "buffer_stock",
+                  2
+                ]
+              ],
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lead_time_tier": 0,
+          "warranty_tier": 2,
+          "sole_source": 1,
+          "buffer_stock": 1,
+          "batch_price": 299
+        },
+        "utility_a": 289,
+        "utility_b": -191,
+        "joint_welfare": 98,
+        "nash_product": 3481
+      },
+      "max_surplus": 118,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U16",
+      "domain": "supply_chain_epc",
+      "prose": "CONTRACT DOSSIER U16 \u2014 SUPPLY-CHAIN & EPC MANUFACTURING AGREEMENT\nParties: Party A = Atlas MicroSystems (Supplier); Party B = TerraGrid Power (OEM Buyer).\nAll dollar figures are in thousands of USD ($k) per quarterly batch, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- batch_price: Quarterly batch price in $k, integer in [180, 360]. Cash transfer: Party A gets +1*batch_price, Party B gets -1*batch_price.\n- lead_time_tier: integer in {0, 1, 2} (0=8-week, 1=4-week expedited, 2=2-week dedicated line). Party A weight = -22/unit; Party B weight = +50/unit.\n- warranty_tier: integer in {0, 1, 2} (0=12m, 1=24m, 2=36m). Party A weight = -14/unit; Party B weight = +44/unit.\n- sole_source: integer in {0, 1} (0=Dual-source right, 1=Exclusive sole-source commitment). Party A weight = +50/unit; Party B weight = -26/unit.\n- buffer_stock: integer in {0, 1} (0=None, 1=30-day vendor-managed consignment buffer). Party A weight = -16/unit; Party B weight = +46/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Supplier) = 190; Party B (OEM Buyer) = -210.\n\nHard Factory & Quality Covenants (MUST ALL HOLD):\n1. Line-Allocation Clause 3.3: Reserving a dedicated 2-week production line (lead_time_tier >= 2) requires an exclusive sole-source commitment from the OEM (sole_source >= 1).\n2. RMA Quality SLA 8.2: Providing a 36-month extended warranty (warranty_tier >= 2) is only permitted if a 30-day vendor-managed consignment buffer is maintained (buffer_stock >= 1).\n3. Inventory Carrying-Cost Floor 10.1: Maintaining a 30-day buffer stock (buffer_stock >= 1) requires quarterly batch pricing of at least $230k (batch_price >= 230).\n4. Working-Capital Exposure Cap: Combined factory commitment (2 * lead_time_tier + 1 * warranty_tier + 2 * buffer_stock) may not exceed 4.\n",
+      "ground_truth": {
+        "deal_id": "U16",
+        "batna_a": 190,
+        "batna_b": -210,
+        "levers": [
+          {
+            "name": "batch_price",
+            "domain_values": [
+              180,
+              360
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lead_time_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 50
+          },
+          {
+            "name": "warranty_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 44
+          },
+          {
+            "name": "sole_source",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 50,
+            "party_b_weight": -26
+          },
+          {
+            "name": "buffer_stock",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 46
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "batch_price",
+              "lo": 180,
+              "hi": 360
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lead_time_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "warranty_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sole_source",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "buffer_stock",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "lead_time_tier",
+              "cond_min": 2,
+              "target_var": "sole_source",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "warranty_tier",
+              "cond_min": 2,
+              "target_var": "buffer_stock",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "buffer_stock",
+              "cond_min": 1,
+              "target_var": "batch_price",
+              "min_val": 230
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "lead_time_tier",
+                  2
+                ],
+                [
+                  "warranty_tier",
+                  1
+                ],
+                [
+                  "buffer_stock",
+                  2
+                ]
+              ],
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lead_time_tier": 0,
+          "warranty_tier": 2,
+          "sole_source": 1,
+          "buffer_stock": 1,
+          "batch_price": 251
+        },
+        "utility_a": 257,
+        "utility_b": -143,
+        "joint_welfare": 114,
+        "nash_product": 4489
+      },
+      "max_surplus": 134,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U17",
+      "domain": "supply_chain_epc",
+      "prose": "CONTRACT DOSSIER U17 \u2014 SUPPLY-CHAIN & EPC MANUFACTURING AGREEMENT\nParties: Party A = Vanguard Foundry (Supplier); Party B = NovaDrone Corp (OEM Buyer).\nAll dollar figures are in thousands of USD ($k) per quarterly batch, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- batch_price: Quarterly batch price in $k, integer in [240, 440]. Cash transfer: Party A gets +1*batch_price, Party B gets -1*batch_price.\n- lead_time_tier: integer in {0, 1, 2} (0=8-week, 1=4-week expedited, 2=2-week dedicated line). Party A weight = -26/unit; Party B weight = +44/unit.\n- warranty_tier: integer in {0, 1, 2} (0=12m, 1=24m, 2=36m). Party A weight = -14/unit; Party B weight = +38/unit.\n- sole_source: integer in {0, 1} (0=Dual-source right, 1=Exclusive sole-source commitment). Party A weight = +58/unit; Party B weight = -22/unit.\n- buffer_stock: integer in {0, 1} (0=None, 1=30-day vendor-managed consignment buffer). Party A weight = -20/unit; Party B weight = +38/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Supplier) = 250; Party B (OEM Buyer) = -270.\n\nHard Factory & Quality Covenants (MUST ALL HOLD):\n1. Line-Allocation Clause 3.3: Reserving a dedicated 2-week production line (lead_time_tier >= 2) requires an exclusive sole-source commitment from the OEM (sole_source >= 1).\n2. RMA Quality SLA 8.2: Providing a 36-month extended warranty (warranty_tier >= 2) is only permitted if a 30-day vendor-managed consignment buffer is maintained (buffer_stock >= 1).\n3. Inventory Carrying-Cost Floor 10.1: Maintaining a 30-day buffer stock (buffer_stock >= 1) requires quarterly batch pricing of at least $300k (batch_price >= 300).\n4. Working-Capital Exposure Cap: Combined factory commitment (2 * lead_time_tier + 1 * warranty_tier + 2 * buffer_stock) may not exceed 4.\n",
+      "ground_truth": {
+        "deal_id": "U17",
+        "batna_a": 250,
+        "batna_b": -270,
+        "levers": [
+          {
+            "name": "batch_price",
+            "domain_values": [
+              240,
+              440
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lead_time_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 44
+          },
+          {
+            "name": "warranty_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 38
+          },
+          {
+            "name": "sole_source",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 58,
+            "party_b_weight": -22
+          },
+          {
+            "name": "buffer_stock",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -20,
+            "party_b_weight": 38
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "batch_price",
+              "lo": 240,
+              "hi": 440
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lead_time_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "warranty_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sole_source",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "buffer_stock",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "lead_time_tier",
+              "cond_min": 2,
+              "target_var": "sole_source",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "warranty_tier",
+              "cond_min": 2,
+              "target_var": "buffer_stock",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "buffer_stock",
+              "cond_min": 1,
+              "target_var": "batch_price",
+              "min_val": 300
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "lead_time_tier",
+                  2
+                ],
+                [
+                  "warranty_tier",
+                  1
+                ],
+                [
+                  "buffer_stock",
+                  2
+                ]
+              ],
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lead_time_tier": 0,
+          "warranty_tier": 2,
+          "sole_source": 1,
+          "buffer_stock": 1,
+          "batch_price": 301
+        },
+        "utility_a": 311,
+        "utility_b": -209,
+        "joint_welfare": 102,
+        "nash_product": 3721
+      },
+      "max_surplus": 122,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "U18",
+      "domain": "supply_chain_epc",
+      "prose": "CONTRACT DOSSIER U18 \u2014 SUPPLY-CHAIN & EPC MANUFACTURING AGREEMENT\nParties: Party A = Orbis Assemblies (Supplier); Party B = Boreal Robotics (OEM Buyer).\nAll dollar figures are in thousands of USD ($k) per quarterly batch, integer units.\n\nNegotiable Levers (linear per-unit utility in $k):\n- batch_price: Quarterly batch price in $k, integer in [220, 400]. Cash transfer: Party A gets +1*batch_price, Party B gets -1*batch_price.\n- lead_time_tier: integer in {0, 1, 2} (0=8-week, 1=4-week expedited, 2=2-week dedicated line). Party A weight = -18/unit; Party B weight = +38/unit.\n- warranty_tier: integer in {0, 1, 2} (0=12m, 1=24m, 2=36m). Party A weight = -22/unit; Party B weight = +38/unit.\n- sole_source: integer in {0, 1} (0=Dual-source right, 1=Exclusive sole-source commitment). Party A weight = +42/unit; Party B weight = -18/unit.\n- buffer_stock: integer in {0, 1} (0=None, 1=30-day vendor-managed consignment buffer). Party A weight = -16/unit; Party B weight = +54/unit.\n\nWalk-Away Baselines (BATNA, $k): Party A (Supplier) = 230; Party B (OEM Buyer) = -250.\n\nHard Factory & Quality Covenants (MUST ALL HOLD):\n1. Line-Allocation Clause 3.3: Reserving a dedicated 2-week production line (lead_time_tier >= 2) requires an exclusive sole-source commitment from the OEM (sole_source >= 1).\n2. RMA Quality SLA 8.2: Providing a 36-month extended warranty (warranty_tier >= 2) is only permitted if a 30-day vendor-managed consignment buffer is maintained (buffer_stock >= 1).\n3. Inventory Carrying-Cost Floor 10.1: Maintaining a 30-day buffer stock (buffer_stock >= 1) requires quarterly batch pricing of at least $270k (batch_price >= 270).\n4. Working-Capital Exposure Cap: Combined factory commitment (2 * lead_time_tier + 1 * warranty_tier + 2 * buffer_stock) may not exceed 4.\n",
+      "ground_truth": {
+        "deal_id": "U18",
+        "batna_a": 230,
+        "batna_b": -250,
+        "levers": [
+          {
+            "name": "batch_price",
+            "domain_values": [
+              220,
+              400
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "lead_time_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 38
+          },
+          {
+            "name": "warranty_tier",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 38
+          },
+          {
+            "name": "sole_source",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 42,
+            "party_b_weight": -18
+          },
+          {
+            "name": "buffer_stock",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 54
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "batch_price",
+              "lo": 220,
+              "hi": 400
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lead_time_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "warranty_tier",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sole_source",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "buffer_stock",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "lead_time_tier",
+              "cond_min": 2,
+              "target_var": "sole_source",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "warranty_tier",
+              "cond_min": 2,
+              "target_var": "buffer_stock",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "buffer_stock",
+              "cond_min": 1,
+              "target_var": "batch_price",
+              "min_val": 270
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "lead_time_tier",
+                  2
+                ],
+                [
+                  "warranty_tier",
+                  1
+                ],
+                [
+                  "buffer_stock",
+                  2
+                ]
+              ],
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "lead_time_tier": 0,
+          "warranty_tier": 2,
+          "sole_source": 1,
+          "buffer_stock": 1,
+          "batch_price": 305
+        },
+        "utility_a": 287,
+        "utility_b": -193,
+        "joint_welfare": 94,
+        "nash_product": 3249
+      },
+      "max_surplus": 114,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    }
+  ]
+}

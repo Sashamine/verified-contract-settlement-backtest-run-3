@@ -1,0 +1,223 @@
+{
+  "benchmark": "sec_fulltext_25_statistical_verification",
+  "n_contracts": 25,
+  "domains": {
+    "commercial_lease": 6,
+    "credit_agreement": 7,
+    "ma_purchase": 8,
+    "supply_agreement": 4
+  },
+  "total_chars": 3089144,
+  "total_approx_pages": 1018,
+  "n_clauses": 125,
+  "n_lab_clause_evaluations": 375,
+  "sha256_receipts_verified": 3,
+  "verified_quote_hits": 90,
+  "lean_4_certified_contracts": 25,
+  "single_model_pooled": {
+    "total_errors": 7,
+    "total_evaluations": 375,
+    "silent_error_rate_pct": 1.87,
+    "silent_error_95_ci_pct": [
+      0.75,
+      3.81
+    ],
+    "contracts_with_at_least_one_lab_error": 6,
+    "contracts_with_error_pct": 24.0,
+    "contracts_with_error_95_ci_pct": [
+      9.36,
+      45.13
+    ]
+  },
+  "cross_model_consensus": {
+    "unanimous_clauses": 119,
+    "unanimous_pct": 95.2,
+    "flagged_disagreement_clauses": 6,
+    "human_review_reduction_pct": 95.2,
+    "single_lab_errors_caught": 7,
+    "single_lab_errors_total": 7,
+    "disagreement_catch_rate_pct": 100.0,
+    "disagreement_catch_95_ci_pct": [
+      59.04,
+      100.0
+    ],
+    "residual_joint_errors_on_unanimous": 0,
+    "residual_joint_error_rate_pct": 0.0,
+    "residual_joint_error_95_ci_pct": [
+      0.0,
+      3.05
+    ]
+  },
+  "models": {
+    "gemini_4_neon": {
+      "label": "Gemini 4 Neon (medium)",
+      "model_id": "gemini-4-neon-medium",
+      "correct": 124,
+      "errors": 1,
+      "accuracy_pct": 99.2,
+      "accuracy_95_ci_pct": [
+        95.62,
+        99.98
+      ],
+      "silent_error_rate_pct": 0.8,
+      "silent_error_95_ci_pct": [
+        0.02,
+        4.38
+      ],
+      "error_details": [
+        {
+          "contract_id": "C15",
+          "field": "monetary_cure_days",
+          "expected": null,
+          "got": 15
+        }
+      ]
+    },
+    "gpt_6_2_astra": {
+      "label": "GPT-6.2 Astra (medium)",
+      "model_id": "gpt-6.2-astra",
+      "correct": 122,
+      "errors": 3,
+      "accuracy_pct": 97.6,
+      "accuracy_95_ci_pct": [
+        93.15,
+        99.5
+      ],
+      "silent_error_rate_pct": 2.4,
+      "silent_error_95_ci_pct": [
+        0.5,
+        6.85
+      ],
+      "error_details": [
+        {
+          "contract_id": "C09",
+          "field": "monetary_cure_days",
+          "expected": 0,
+          "got": 5
+        },
+        {
+          "contract_id": "C10",
+          "field": "monetary_cure_days",
+          "expected": 0,
+          "got": 5
+        },
+        {
+          "contract_id": "C11",
+          "field": "monetary_cure_days",
+          "expected": 0,
+          "got": 20
+        }
+      ]
+    },
+    "claude_fable_5_2": {
+      "label": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "correct": 122,
+      "errors": 3,
+      "accuracy_pct": 97.6,
+      "accuracy_95_ci_pct": [
+        93.15,
+        99.5
+      ],
+      "silent_error_rate_pct": 2.4,
+      "silent_error_95_ci_pct": [
+        0.5,
+        6.85
+      ],
+      "error_details": [
+        {
+          "contract_id": "C04",
+          "field": "monetary_cure_days",
+          "expected": 10,
+          "got": 5
+        },
+        {
+          "contract_id": "C09",
+          "field": "monetary_cure_days",
+          "expected": 0,
+          "got": 5
+        },
+        {
+          "contract_id": "C18",
+          "field": "non_monetary_cure_days",
+          "expected": null,
+          "got": 10
+        }
+      ]
+    }
+  },
+  "flagged_disagreements": [
+    {
+      "contract_id": "C04",
+      "company": "WM TECHNOLOGY, INC.",
+      "domain": "commercial_lease",
+      "field": "monetary_cure_days",
+      "ground_truth": 10,
+      "predictions": {
+        "gemini_4_neon": 10,
+        "gpt_6_2_astra": 10,
+        "claude_fable_5_2": 5
+      }
+    },
+    {
+      "contract_id": "C09",
+      "company": "CADIZ INC",
+      "domain": "credit_agreement",
+      "field": "monetary_cure_days",
+      "ground_truth": 0,
+      "predictions": {
+        "gemini_4_neon": 0,
+        "gpt_6_2_astra": 5,
+        "claude_fable_5_2": 5
+      }
+    },
+    {
+      "contract_id": "C10",
+      "company": "Benson Hill, Inc.",
+      "domain": "credit_agreement",
+      "field": "monetary_cure_days",
+      "ground_truth": 0,
+      "predictions": {
+        "gemini_4_neon": 0,
+        "gpt_6_2_astra": 5,
+        "claude_fable_5_2": 0
+      }
+    },
+    {
+      "contract_id": "C11",
+      "company": "First Wave BioPharma, Inc.",
+      "domain": "credit_agreement",
+      "field": "monetary_cure_days",
+      "ground_truth": 0,
+      "predictions": {
+        "gemini_4_neon": 0,
+        "gpt_6_2_astra": 20,
+        "claude_fable_5_2": 0
+      }
+    },
+    {
+      "contract_id": "C15",
+      "company": "Strawberry Fields REIT, Inc.",
+      "domain": "ma_purchase",
+      "field": "monetary_cure_days",
+      "ground_truth": null,
+      "predictions": {
+        "gemini_4_neon": 15,
+        "gpt_6_2_astra": null,
+        "claude_fable_5_2": null
+      }
+    },
+    {
+      "contract_id": "C18",
+      "company": "Oil-Dri Corp of America",
+      "domain": "ma_purchase",
+      "field": "non_monetary_cure_days",
+      "ground_truth": null,
+      "predictions": {
+        "gemini_4_neon": null,
+        "gpt_6_2_astra": null,
+        "claude_fable_5_2": 10
+      }
+    }
+  ]
+}

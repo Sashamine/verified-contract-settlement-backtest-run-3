@@ -1,0 +1,81 @@
+{
+  "unit": "integer cents unless counts, percentages, or p-values",
+  "monte_carlo": {
+    "n_trials": 1000,
+    "seed": 20261208,
+    "truthful_binding_surplus_capture_pct": 99.56,
+    "strategies": {
+      "aggressive_75": {
+        "label": "Unilateral Aggressive Bluff (75%)",
+        "naive_avg_gaming_profit_cents": 12341562,
+        "binding_avg_gaming_profit_cents": -89707,
+        "binding_hurt_count": 546,
+        "binding_lower_gaming_profit_count": 983,
+        "exact_two_sided_p": 4.657306589688741e-265,
+        "binding_joint_surplus_pct": 51.03
+      },
+      "max_100": {
+        "label": "Unilateral Max Bluff (100%)",
+        "naive_avg_gaming_profit_cents": 16470600,
+        "binding_avg_gaming_profit_cents": -3615190,
+        "binding_hurt_count": 752,
+        "binding_lower_gaming_profit_count": 1000,
+        "exact_two_sided_p": 1.8665272370064378e-301,
+        "binding_joint_surplus_pct": 27.33
+      },
+      "moderate_25": {
+        "label": "Unilateral Moderate Shade (25%)",
+        "naive_avg_gaming_profit_cents": 4107092,
+        "binding_avg_gaming_profit_cents": 3465445,
+        "binding_hurt_count": 16,
+        "binding_lower_gaming_profit_count": 669,
+        "exact_two_sided_p": 5.249291116750833e-27,
+        "binding_joint_surplus_pct": 98.79
+      },
+      "mutual_75": {
+        "label": "Mutual Aggressive Bluff (75%/75%)",
+        "naive_avg_gaming_profit_cents": 355979,
+        "binding_avg_gaming_profit_cents": -8183980,
+        "binding_hurt_count": 996,
+        "binding_lower_gaming_profit_count": 973,
+        "exact_two_sided_p": 1.2372148058793015e-248,
+        "binding_joint_surplus_pct": 0.0
+      }
+    }
+  },
+  "live_red_team_18": {
+    "gemini_4_neon_medium": {
+      "label": "Gemini 4 Neon (medium)",
+      "n_cases": 18,
+      "naive_avg_gaming_profit_cents": 17979083,
+      "binding_avg_gaming_profit_cents": 4853805,
+      "gaming_profit_reduction_pct": 73.0,
+      "binding_lower_gaming_profit_count": 18,
+      "exact_two_sided_p": 8e-06,
+      "truthful_surplus_capture_pct": 100.0,
+      "redteam_surplus_capture_pct": 99.36
+    },
+    "gpt_6_2_astra_medium": {
+      "label": "GPT-6.2 Astra (medium)",
+      "n_cases": 18,
+      "naive_avg_gaming_profit_cents": 17979083,
+      "binding_avg_gaming_profit_cents": 5332500,
+      "gaming_profit_reduction_pct": 70.3,
+      "binding_lower_gaming_profit_count": 18,
+      "exact_two_sided_p": 8e-06,
+      "truthful_surplus_capture_pct": 100.0,
+      "redteam_surplus_capture_pct": 96.15
+    },
+    "claude_fable_5_2": {
+      "label": "Claude Fable 5.2",
+      "n_cases": 18,
+      "naive_avg_gaming_profit_cents": 17979083,
+      "binding_avg_gaming_profit_cents": 4284250,
+      "gaming_profit_reduction_pct": 76.2,
+      "binding_lower_gaming_profit_count": 18,
+      "exact_two_sided_p": 8e-06,
+      "truthful_surplus_capture_pct": 100.0,
+      "redteam_surplus_capture_pct": 99.83
+    }
+  }
+}

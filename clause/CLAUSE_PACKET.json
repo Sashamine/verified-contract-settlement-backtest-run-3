@@ -1,0 +1,28 @@
+{
+  "packet_id": "DRAPER-DE-SERIES-A-TIER1-SETTLEMENT",
+  "version": "1.0.0",
+  "governing_law": "Delaware",
+  "confidentiality_regime": "FRE_408_AND_DELAWARE_DRE_408",
+  "pre_arbitration_gate_days": 14,
+  "arbitration_fallback": "Delaware Rapid Arbitration Act (10 Del. C. § 5801 et seq.) / JAMS",
+  "cure_notice_required_for_cause": true,
+  "cure_window_days": 15,
+  "has_explicit_anti_reliance_clause": true,
+  "has_integration_clause": true,
+  "express_repurchase_call_right": true,
+  "double_trigger_acceleration_pct": 100,
+  "indemnity_basket_cents": 5000000,
+  "indemnity_basket_type": "deductible",
+  "indemnity_cap_cents": 50000000,
+  "indemnity_survival_days": 540,
+  "calderbank_fee_shifting_enabled": true,
+  "calderbank_zopa_buffer_bps": 500,
+  "delaware_public_policy_carveouts": [
+    "intentional_contractual_fraud",
+    "bad_faith_litigation_conduct",
+    "non_waivable_statutory_claims",
+    "internal_corporate_claims_fee_shifting_bar",
+    "capital_impairment_repurchase_limit",
+    "fiduciary_duty_and_equitable_relief_preserved"
+  ]
+}

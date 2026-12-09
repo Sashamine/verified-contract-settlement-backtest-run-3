@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "note": "Exact bytes as downloaded. CAP JSON from the Harvard Caselaw Access Project static archive; PDF from the official Delaware Courts website. No bot gate or CAPTCHA was bypassed; sources that returned 403/404 were not used.",
+  "files": [
+    {
+      "source_file": "cases/SOURCES/abry_partners_891_A2d_1032.json",
+      "source_url": "https://static.case.law/a2d/891/cases/1032-01.json",
+      "sha256": "0e2840cd29ff5de5618a24ac0be4312e2ee77fb40ea0954ce5c1aaf861fa8983",
+      "retrieved_on": "2026-12-08",
+      "format": "cap_case_json",
+      "text_field": "casebody.opinions[].text (opinion.type distinguishes majority/dissent)"
+    },
+    {
+      "source_file": "cases/SOURCES/central_mortgage_v_morgan_stanley_27_A3d_531.json",
+      "source_url": "https://static.case.law/a3d/27/cases/0531-01.json",
+      "sha256": "82132b27010a90ecc8ef65f3825a96973d06d86fd7a1c2a359e858e79b7b82d1",
+      "retrieved_on": "2026-12-08",
+      "format": "cap_case_json",
+      "text_field": "casebody.opinions[].text (opinion.type distinguishes majority/dissent)"
+    },
+    {
+      "source_file": "cases/SOURCES/hexion_v_huntsman_965_A2d_715.json",
+      "source_url": "https://static.case.law/a2d/965/cases/0715-01.json",
+      "sha256": "beddfa7a72617ff40610f8542d8e3c93aee10d6b87cc13512c92d190622f9b91",
+      "retrieved_on": "2026-12-08",
+      "format": "cap_case_json",
+      "text_field": "casebody.opinions[].text (opinion.type distinguishes majority/dissent)"
+    },
+    {
+      "source_file": "cases/SOURCES/kuratle_v_linden_green_N12C-03-079.pdf",
+      "source_url": "https://courts.delaware.gov/opinions/download.aspx?ID=197950",
+      "sha256": "4726913dc246b4561e85fe70fda35dacf1e4d9dc115f76ae389a84237223a95d",
+      "retrieved_on": "2026-12-08",
+      "format": "court_pdf",
+      "text_sidecar": "cases/SOURCES/kuratle_v_linden_green_N12C-03-079.pdf.txt",
+      "text_sidecar_sha256": "33cb11a9038fd736b42a3cb3b980caba3f9e35eb285ec7646ad3755b3df63493",
+      "extraction_command": "pdftotext -enc UTF-8 <source_file> <text_sidecar>  (poppler pdftotext 26.02.0)"
+    },
+    {
+      "source_file": "cases/SOURCES/nemec_v_shrader_991_A2d_1120.json",
+      "source_url": "https://static.case.law/a2d/991/cases/1120-01.json",
+      "sha256": "596134bd3769ae1a9ad5c8fc34ef73d49043f1515b815d3fcb928cea182fbafa",
+      "retrieved_on": "2026-12-08",
+      "format": "cap_case_json",
+      "text_field": "casebody.opinions[].text (opinion.type distinguishes majority/dissent)"
+    },
+    {
+      "source_file": "cases/SOURCES/siga_v_pharmathene_67_A3d_330.json",
+      "source_url": "https://static.case.law/a3d/67/cases/0330-01.json",
+      "sha256": "222f3acef8e9c712d82e1052e7825d61b0670bc0cd28b41ebe138d8d467f8783",
+      "retrieved_on": "2026-12-08",
+      "format": "cap_case_json",
+      "text_field": "casebody.opinions[].text (opinion.type distinguishes majority/dissent)"
+    }
+  ]
+}

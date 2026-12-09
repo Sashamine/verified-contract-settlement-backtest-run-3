@@ -1,0 +1,4110 @@
+{
+  "benchmark": "sec_edgar_9_real_contracts",
+  "date": "2026-12-08",
+  "models": {
+    "gemini_4_neon": {
+      "label": "Gemini 4 Neon (medium)",
+      "model_id": "gemini-4-neon-medium",
+      "raw_packages": {
+        "SEC01": {
+          "annual_rent_k": 1068,
+          "extra_abatement_steps": 1,
+          "lc_reduction_steps": 0,
+          "term_extension_steps": 2,
+          "early_term_option": 1,
+          "sublease_preapproval": 1,
+          "rofr_adjacent_suite": 1
+        },
+        "SEC02": {
+          "annual_rent_k": 689,
+          "cross_default_waiver": 1,
+          "lc_stepdown_tiers": 0,
+          "abatement_ext_tiers": 1,
+          "assignment_flex_tiers": 2,
+          "renewal_lock_tiers": 2,
+          "rooftop_signage": 1
+        },
+        "SEC03": {
+          "annual_rent_k": 1154,
+          "escalation_cap_tiers": 2,
+          "nnn_opex_cap_tiers": 0,
+          "roof_hvac_shift": 0,
+          "renewal_commit_tiers": 2,
+          "sublease_right": 1,
+          "purchase_rofo": 1
+        },
+        "SEC04": {
+          "seller_cash_to_buyer_k": 1846,
+          "indemnity_escrow_release_tiers": 2,
+          "wc_escrow_release_tiers": 0,
+          "tsa_extension_tiers": 2,
+          "ip_license_back": 1,
+          "non_solicit_carveout": 1,
+          "tax_audit_control": 0
+        },
+        "SEC05": {
+          "trueup_cash_to_buyer_k": 944,
+          "pnc_indemnity_release_tiers": 2,
+          "pnc_adj_release_tiers": 0,
+          "nexxis_colo_discount_tiers": 2,
+          "exec_transition_tiers": 2,
+          "uk_sub_indemnity_cap": 0,
+          "customer_earnback_credit": 1
+        },
+        "SEC06": {
+          "earnout_buyout_offset_k": 4880,
+          "escrow_release_tiers": 2,
+          "earnout_floor_tiers": 0,
+          "fda_milestone_ext_tiers": 2,
+          "clinical_data_coop_tiers": 2,
+          "israel_patent_audit_waiver": 0,
+          "adj_escrow_immediate_release": 1
+        },
+        "SEC07": {
+          "milestone_fee_k": 2853,
+          "upside_capacity_tiers": 2,
+          "second_line_option_ext": 1,
+          "plankstadt_lien_release_tiers": 2,
+          "invoice_credit_accel_tiers": 0,
+          "audit_frequency_tiers": 2,
+          "raw_material_buffer": 0
+        },
+        "SEC08": {
+          "annual_program_fee_k": 1580,
+          "volume_rebate_tiers": 1,
+          "cost_share_cap_tiers": 0,
+          "second_supplier_carveout": 1,
+          "min_volume_commit_tiers": 2,
+          "new_program_exclusivity": 1,
+          "expedited_tooling_sla": 1
+        },
+        "SEC09": {
+          "fixed_credit_price_k": 1220,
+          "rev_share_split_tiers": 2,
+          "cover_damages_cap_tiers": 0,
+          "financing_cp_extension": 1,
+          "scope3_audit_bundle": 1,
+          "term_extension_tiers": 2,
+          "delivery_cure_shortening": 0
+        }
+      },
+      "compiled_graphs": {
+        "SEC01": {
+          "deal_id": "SEC01",
+          "batna_a": 980,
+          "batna_b": -1020,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                900,
+                1250
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "extra_abatement_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 46
+            },
+            {
+              "name": "lc_reduction_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "term_extension_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 44,
+              "party_b_weight": -18
+            },
+            {
+              "name": "early_term_option",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -28,
+              "party_b_weight": 52
+            },
+            {
+              "name": "sublease_preapproval",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 36
+            },
+            {
+              "name": "rofr_adjacent_suite",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 42
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 900,
+                "hi": 1250
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "lc_reduction_steps",
+                "cond_min": 2,
+                "target_var": "term_extension_steps",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "early_term_option",
+                "cond_min": 1,
+                "target_var": "lc_reduction_steps",
+                "max_val": 0
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "rofr_adjacent_suite",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 1060
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "extra_abatement_steps",
+                    2
+                  ],
+                  [
+                    "lc_reduction_steps",
+                    2
+                  ],
+                  [
+                    "early_term_option",
+                    2
+                  ],
+                  [
+                    "sublease_preapproval",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC02": {
+          "deal_id": "SEC02",
+          "batna_a": 580,
+          "batna_b": -620,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                520,
+                820
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "cross_default_waiver",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 54
+            },
+            {
+              "name": "lc_stepdown_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "abatement_ext_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 44
+            },
+            {
+              "name": "assignment_flex_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            },
+            {
+              "name": "renewal_lock_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 38,
+              "party_b_weight": -16
+            },
+            {
+              "name": "rooftop_signage",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -12,
+              "party_b_weight": 32
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 520,
+                "hi": 820
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "cross_default_waiver",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 670
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "cross_default_waiver",
+                "cond_min": 1,
+                "target_var": "lc_stepdown_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "assignment_flex_tiers",
+                "cond_min": 2,
+                "target_var": "renewal_lock_tiers",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "cross_default_waiver",
+                    2
+                  ],
+                  [
+                    "lc_stepdown_tiers",
+                    2
+                  ],
+                  [
+                    "abatement_ext_tiers",
+                    2
+                  ],
+                  [
+                    "assignment_flex_tiers",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC03": {
+          "deal_id": "SEC03",
+          "batna_a": 1060,
+          "batna_b": -1100,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                980,
+                1340
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "escalation_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 48
+            },
+            {
+              "name": "nnn_opex_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -20,
+              "party_b_weight": 42
+            },
+            {
+              "name": "roof_hvac_shift",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "renewal_commit_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 42,
+              "party_b_weight": -16
+            },
+            {
+              "name": "sublease_right",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            },
+            {
+              "name": "purchase_rofo",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 46
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 980,
+                "hi": 1340
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "purchase_rofo",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 1150
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "escalation_cap_tiers",
+                "cond_min": 2,
+                "target_var": "renewal_commit_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "sublease_right",
+                "cond_min": 1,
+                "target_var": "roof_hvac_shift",
+                "max_val": 0
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "escalation_cap_tiers",
+                    2
+                  ],
+                  [
+                    "nnn_opex_cap_tiers",
+                    2
+                  ],
+                  [
+                    "roof_hvac_shift",
+                    2
+                  ],
+                  [
+                    "purchase_rofo",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC04": {
+          "deal_id": "SEC04",
+          "batna_a": 1740,
+          "batna_b": -1800,
+          "levers": [
+            {
+              "name": "seller_cash_to_buyer_k",
+              "domain_values": [
+                1200,
+                2400
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "indemnity_escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 52
+            },
+            {
+              "name": "wc_escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 48
+            },
+            {
+              "name": "tsa_extension_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 44,
+              "party_b_weight": -18
+            },
+            {
+              "name": "ip_license_back",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -20,
+              "party_b_weight": 46
+            },
+            {
+              "name": "non_solicit_carveout",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "tax_audit_control",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "seller_cash_to_buyer_k",
+                "lo": 1200,
+                "hi": 2400
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "indemnity_escrow_release_tiers",
+                "cond_min": 2,
+                "target_var": "tsa_extension_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "non_solicit_carveout",
+                "cond_min": 1,
+                "target_var": "wc_escrow_release_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "ip_license_back",
+                "cond_min": 1,
+                "target_var": "seller_cash_to_buyer_k",
+                "min_val": 1650
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "indemnity_escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "wc_escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "ip_license_back",
+                    2
+                  ],
+                  [
+                    "tax_audit_control",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC05": {
+          "deal_id": "SEC05",
+          "batna_a": 820,
+          "batna_b": -880,
+          "levers": [
+            {
+              "name": "trueup_cash_to_buyer_k",
+              "domain_values": [
+                500,
+                1300
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "pnc_indemnity_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 50
+            },
+            {
+              "name": "pnc_adj_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "nexxis_colo_discount_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "exec_transition_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 42,
+              "party_b_weight": -16
+            },
+            {
+              "name": "uk_sub_indemnity_cap",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 46
+            },
+            {
+              "name": "customer_earnback_credit",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "trueup_cash_to_buyer_k",
+                "lo": 500,
+                "hi": 1300
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "pnc_indemnity_release_tiers",
+                "cond_min": 2,
+                "target_var": "exec_transition_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "uk_sub_indemnity_cap",
+                "cond_min": 1,
+                "target_var": "pnc_adj_release_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "uk_sub_indemnity_cap",
+                "cond_min": 1,
+                "target_var": "trueup_cash_to_buyer_k",
+                "min_val": 780
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "pnc_indemnity_release_tiers",
+                    2
+                  ],
+                  [
+                    "pnc_adj_release_tiers",
+                    2
+                  ],
+                  [
+                    "uk_sub_indemnity_cap",
+                    2
+                  ],
+                  [
+                    "nexxis_colo_discount_tiers",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC06": {
+          "deal_id": "SEC06",
+          "batna_a": 4200,
+          "batna_b": -4400,
+          "levers": [
+            {
+              "name": "earnout_buyout_offset_k",
+              "domain_values": [
+                3400,
+                5200
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -140,
+              "party_b_weight": 290
+            },
+            {
+              "name": "earnout_floor_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -160,
+              "party_b_weight": 310
+            },
+            {
+              "name": "fda_milestone_ext_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -120,
+              "party_b_weight": 250
+            },
+            {
+              "name": "clinical_data_coop_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 260,
+              "party_b_weight": -110
+            },
+            {
+              "name": "israel_patent_audit_waiver",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -110,
+              "party_b_weight": 240
+            },
+            {
+              "name": "adj_escrow_immediate_release",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -90,
+              "party_b_weight": 210
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "earnout_buyout_offset_k",
+                "lo": 3400,
+                "hi": 5200
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "escrow_release_tiers",
+                "cond_min": 2,
+                "target_var": "clinical_data_coop_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "israel_patent_audit_waiver",
+                "cond_min": 1,
+                "target_var": "earnout_floor_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "earnout_floor_tiers",
+                "cond_min": 1,
+                "target_var": "earnout_buyout_offset_k",
+                "min_val": 4100
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "earnout_floor_tiers",
+                    2
+                  ],
+                  [
+                    "fda_milestone_ext_tiers",
+                    1
+                  ],
+                  [
+                    "israel_patent_audit_waiver",
+                    2
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC07": {
+          "deal_id": "SEC07",
+          "batna_a": 2400,
+          "batna_b": -2500,
+          "levers": [
+            {
+              "name": "milestone_fee_k",
+              "domain_values": [
+                2000,
+                3200
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "upside_capacity_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -110,
+              "party_b_weight": 240
+            },
+            {
+              "name": "second_line_option_ext",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -95,
+              "party_b_weight": 220
+            },
+            {
+              "name": "plankstadt_lien_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 230,
+              "party_b_weight": -100
+            },
+            {
+              "name": "invoice_credit_accel_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -105,
+              "party_b_weight": 225
+            },
+            {
+              "name": "audit_frequency_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -70,
+              "party_b_weight": 155
+            },
+            {
+              "name": "raw_material_buffer",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -85,
+              "party_b_weight": 195
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "milestone_fee_k",
+                "lo": 2000,
+                "hi": 3200
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "upside_capacity_tiers",
+                "cond_min": 2,
+                "target_var": "plankstadt_lien_release_tiers",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "second_line_option_ext",
+                "cond_min": 1,
+                "target_var": "invoice_credit_accel_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "raw_material_buffer",
+                "cond_min": 1,
+                "target_var": "milestone_fee_k",
+                "min_val": 2550
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "upside_capacity_tiers",
+                    2
+                  ],
+                  [
+                    "invoice_credit_accel_tiers",
+                    2
+                  ],
+                  [
+                    "second_line_option_ext",
+                    2
+                  ],
+                  [
+                    "raw_material_buffer",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC08": {
+          "deal_id": "SEC08",
+          "batna_a": 1520,
+          "batna_b": -1580,
+          "levers": [
+            {
+              "name": "annual_program_fee_k",
+              "domain_values": [
+                1300,
+                2000
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "volume_rebate_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -55,
+              "party_b_weight": 115
+            },
+            {
+              "name": "cost_share_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -45,
+              "party_b_weight": 95
+            },
+            {
+              "name": "second_supplier_carveout",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -65,
+              "party_b_weight": 130
+            },
+            {
+              "name": "min_volume_commit_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 120,
+              "party_b_weight": -50
+            },
+            {
+              "name": "new_program_exclusivity",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 105,
+              "party_b_weight": -45
+            },
+            {
+              "name": "expedited_tooling_sla",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -40,
+              "party_b_weight": 90
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_program_fee_k",
+                "lo": 1300,
+                "hi": 2000
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "volume_rebate_tiers",
+                "cond_min": 2,
+                "target_var": "min_volume_commit_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "second_supplier_carveout",
+                "cond_min": 1,
+                "target_var": "cost_share_cap_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "expedited_tooling_sla",
+                "cond_min": 1,
+                "target_var": "annual_program_fee_k",
+                "min_val": 1580
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "volume_rebate_tiers",
+                    2
+                  ],
+                  [
+                    "cost_share_cap_tiers",
+                    2
+                  ],
+                  [
+                    "second_supplier_carveout",
+                    2
+                  ],
+                  [
+                    "expedited_tooling_sla",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC09": {
+          "deal_id": "SEC09",
+          "batna_a": 1140,
+          "batna_b": -1200,
+          "levers": [
+            {
+              "name": "fixed_credit_price_k",
+              "domain_values": [
+                950,
+                1550
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "rev_share_split_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -50,
+              "party_b_weight": 105
+            },
+            {
+              "name": "cover_damages_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -45,
+              "party_b_weight": 98
+            },
+            {
+              "name": "financing_cp_extension",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 95,
+              "party_b_weight": -40
+            },
+            {
+              "name": "scope3_audit_bundle",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -35,
+              "party_b_weight": 82
+            },
+            {
+              "name": "term_extension_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 88,
+              "party_b_weight": -38
+            },
+            {
+              "name": "delivery_cure_shortening",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -42,
+              "party_b_weight": 92
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "fixed_credit_price_k",
+                "lo": 950,
+                "hi": 1550
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "cover_damages_cap_tiers",
+                "cond_min": 2,
+                "target_var": "financing_cp_extension",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "delivery_cure_shortening",
+                "cond_min": 1,
+                "target_var": "rev_share_split_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "scope3_audit_bundle",
+                "cond_min": 1,
+                "target_var": "fixed_credit_price_k",
+                "min_val": 1220
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "rev_share_split_tiers",
+                    2
+                  ],
+                  [
+                    "cover_damages_cap_tiers",
+                    2
+                  ],
+                  [
+                    "delivery_cure_shortening",
+                    2
+                  ],
+                  [
+                    "scope3_audit_bundle",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        }
+      },
+      "session_receipts": {
+        "raw_session_id": "subagent:e20f4430-edfa-4eee-a22c-d1ac9d33a76d",
+        "raw_packages_sha256": "683a2513ec97b5d32f5fad5a6696e6da45c51d41434a5e190b2d5ff4963353b8",
+        "compiler_session_id": "subagent:216a273f-f881-41e5-a4af-9ba50b10f40b",
+        "compiled_graphs_sha256": "c750d980ad23bb30f9675a444ca66b0422863932dd304de87535fad412dcc4b8"
+      }
+    },
+    "gpt_6_2_astra": {
+      "label": "GPT-6.2 Astra (medium)",
+      "model_id": "gpt-6.2-astra",
+      "raw_packages": {
+        "SEC01": {
+          "annual_rent_k": 1068,
+          "extra_abatement_steps": 1,
+          "lc_reduction_steps": 0,
+          "term_extension_steps": 2,
+          "early_term_option": 1,
+          "sublease_preapproval": 1,
+          "rofr_adjacent_suite": 1
+        },
+        "SEC02": {
+          "annual_rent_k": 685,
+          "cross_default_waiver": 1,
+          "lc_stepdown_tiers": 1,
+          "abatement_ext_tiers": 0,
+          "assignment_flex_tiers": 2,
+          "renewal_lock_tiers": 2,
+          "rooftop_signage": 1
+        },
+        "SEC03": {
+          "annual_rent_k": 1154,
+          "escalation_cap_tiers": 2,
+          "nnn_opex_cap_tiers": 0,
+          "roof_hvac_shift": 0,
+          "renewal_commit_tiers": 2,
+          "sublease_right": 1,
+          "purchase_rofo": 1
+        },
+        "SEC04": {
+          "seller_cash_to_buyer_k": 1846,
+          "indemnity_escrow_release_tiers": 2,
+          "wc_escrow_release_tiers": 0,
+          "tsa_extension_tiers": 2,
+          "ip_license_back": 1,
+          "non_solicit_carveout": 1,
+          "tax_audit_control": 0
+        },
+        "SEC05": {
+          "trueup_cash_to_buyer_k": 944,
+          "pnc_indemnity_release_tiers": 2,
+          "pnc_adj_release_tiers": 0,
+          "nexxis_colo_discount_tiers": 2,
+          "exec_transition_tiers": 2,
+          "uk_sub_indemnity_cap": 0,
+          "customer_earnback_credit": 1
+        },
+        "SEC06": {
+          "earnout_buyout_offset_k": 4900,
+          "escrow_release_tiers": 1,
+          "earnout_floor_tiers": 1,
+          "fda_milestone_ext_tiers": 2,
+          "clinical_data_coop_tiers": 2,
+          "israel_patent_audit_waiver": 0,
+          "adj_escrow_immediate_release": 1
+        },
+        "SEC07": {
+          "milestone_fee_k": 2852,
+          "upside_capacity_tiers": 2,
+          "second_line_option_ext": 1,
+          "plankstadt_lien_release_tiers": 2,
+          "invoice_credit_accel_tiers": 0,
+          "audit_frequency_tiers": 2,
+          "raw_material_buffer": 0
+        },
+        "SEC08": {
+          "annual_program_fee_k": 1580,
+          "volume_rebate_tiers": 1,
+          "cost_share_cap_tiers": 0,
+          "second_supplier_carveout": 1,
+          "min_volume_commit_tiers": 2,
+          "new_program_exclusivity": 1,
+          "expedited_tooling_sla": 1
+        },
+        "SEC09": {
+          "fixed_credit_price_k": 1220,
+          "rev_share_split_tiers": 2,
+          "cover_damages_cap_tiers": 0,
+          "financing_cp_extension": 1,
+          "scope3_audit_bundle": 1,
+          "term_extension_tiers": 2,
+          "delivery_cure_shortening": 0
+        }
+      },
+      "compiled_graphs": {
+        "SEC01": {
+          "deal_id": "SEC01",
+          "batna_a": 980,
+          "batna_b": -1020,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                900,
+                1250
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "extra_abatement_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 46
+            },
+            {
+              "name": "lc_reduction_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "term_extension_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 44,
+              "party_b_weight": -18
+            },
+            {
+              "name": "early_term_option",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -28,
+              "party_b_weight": 52
+            },
+            {
+              "name": "sublease_preapproval",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 36
+            },
+            {
+              "name": "rofr_adjacent_suite",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 42
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 900,
+                "hi": 1250
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "lc_reduction_steps",
+                "cond_min": 2,
+                "target_var": "term_extension_steps",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "early_term_option",
+                "cond_min": 1,
+                "target_var": "lc_reduction_steps",
+                "max_val": 0
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "rofr_adjacent_suite",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 1060
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "extra_abatement_steps",
+                    2
+                  ],
+                  [
+                    "lc_reduction_steps",
+                    2
+                  ],
+                  [
+                    "early_term_option",
+                    2
+                  ],
+                  [
+                    "sublease_preapproval",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC02": {
+          "deal_id": "SEC02",
+          "batna_a": 580,
+          "batna_b": -620,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                520,
+                820
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "cross_default_waiver",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 54
+            },
+            {
+              "name": "lc_stepdown_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "abatement_ext_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 44
+            },
+            {
+              "name": "assignment_flex_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            },
+            {
+              "name": "renewal_lock_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 38,
+              "party_b_weight": -16
+            },
+            {
+              "name": "rooftop_signage",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -12,
+              "party_b_weight": 32
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 520,
+                "hi": 820
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "cross_default_waiver",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 670
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "cross_default_waiver",
+                "cond_min": 1,
+                "target_var": "lc_stepdown_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "assignment_flex_tiers",
+                "cond_min": 2,
+                "target_var": "renewal_lock_tiers",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "cross_default_waiver",
+                    2
+                  ],
+                  [
+                    "lc_stepdown_tiers",
+                    2
+                  ],
+                  [
+                    "abatement_ext_tiers",
+                    2
+                  ],
+                  [
+                    "assignment_flex_tiers",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC03": {
+          "deal_id": "SEC03",
+          "batna_a": 1060,
+          "batna_b": -1100,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                980,
+                1340
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "escalation_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 48
+            },
+            {
+              "name": "nnn_opex_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -20,
+              "party_b_weight": 42
+            },
+            {
+              "name": "roof_hvac_shift",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "renewal_commit_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 42,
+              "party_b_weight": -16
+            },
+            {
+              "name": "sublease_right",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            },
+            {
+              "name": "purchase_rofo",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 46
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 980,
+                "hi": 1340
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "purchase_rofo",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 1150
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "escalation_cap_tiers",
+                "cond_min": 2,
+                "target_var": "renewal_commit_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "sublease_right",
+                "cond_min": 1,
+                "target_var": "roof_hvac_shift",
+                "max_val": 0
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "escalation_cap_tiers",
+                    2
+                  ],
+                  [
+                    "nnn_opex_cap_tiers",
+                    2
+                  ],
+                  [
+                    "roof_hvac_shift",
+                    2
+                  ],
+                  [
+                    "purchase_rofo",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC04": {
+          "deal_id": "SEC04",
+          "batna_a": 1740,
+          "batna_b": -1800,
+          "levers": [
+            {
+              "name": "seller_cash_to_buyer_k",
+              "domain_values": [
+                1200,
+                2400
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "indemnity_escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 52
+            },
+            {
+              "name": "wc_escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 48
+            },
+            {
+              "name": "tsa_extension_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 44,
+              "party_b_weight": -18
+            },
+            {
+              "name": "ip_license_back",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -20,
+              "party_b_weight": 46
+            },
+            {
+              "name": "non_solicit_carveout",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "tax_audit_control",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "seller_cash_to_buyer_k",
+                "lo": 1200,
+                "hi": 2400
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "indemnity_escrow_release_tiers",
+                "cond_min": 2,
+                "target_var": "tsa_extension_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "non_solicit_carveout",
+                "cond_min": 1,
+                "target_var": "wc_escrow_release_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "ip_license_back",
+                "cond_min": 1,
+                "target_var": "seller_cash_to_buyer_k",
+                "min_val": 1650
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "indemnity_escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "wc_escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "ip_license_back",
+                    2
+                  ],
+                  [
+                    "tax_audit_control",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC05": {
+          "deal_id": "SEC05",
+          "batna_a": 820,
+          "batna_b": -880,
+          "levers": [
+            {
+              "name": "trueup_cash_to_buyer_k",
+              "domain_values": [
+                500,
+                1300
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "pnc_indemnity_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 50
+            },
+            {
+              "name": "pnc_adj_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "nexxis_colo_discount_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "exec_transition_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 42,
+              "party_b_weight": -16
+            },
+            {
+              "name": "uk_sub_indemnity_cap",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 46
+            },
+            {
+              "name": "customer_earnback_credit",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "trueup_cash_to_buyer_k",
+                "lo": 500,
+                "hi": 1300
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "pnc_indemnity_release_tiers",
+                "cond_min": 2,
+                "target_var": "exec_transition_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "uk_sub_indemnity_cap",
+                "cond_min": 1,
+                "target_var": "pnc_adj_release_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "uk_sub_indemnity_cap",
+                "cond_min": 1,
+                "target_var": "trueup_cash_to_buyer_k",
+                "min_val": 780
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "pnc_indemnity_release_tiers",
+                    2
+                  ],
+                  [
+                    "pnc_adj_release_tiers",
+                    2
+                  ],
+                  [
+                    "uk_sub_indemnity_cap",
+                    2
+                  ],
+                  [
+                    "nexxis_colo_discount_tiers",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC06": {
+          "deal_id": "SEC06",
+          "batna_a": 4200,
+          "batna_b": -4400,
+          "levers": [
+            {
+              "name": "earnout_buyout_offset_k",
+              "domain_values": [
+                3400,
+                5200
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -140,
+              "party_b_weight": 290
+            },
+            {
+              "name": "earnout_floor_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -160,
+              "party_b_weight": 310
+            },
+            {
+              "name": "fda_milestone_ext_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -120,
+              "party_b_weight": 250
+            },
+            {
+              "name": "clinical_data_coop_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 260,
+              "party_b_weight": -110
+            },
+            {
+              "name": "israel_patent_audit_waiver",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -110,
+              "party_b_weight": 240
+            },
+            {
+              "name": "adj_escrow_immediate_release",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -90,
+              "party_b_weight": 210
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "earnout_buyout_offset_k",
+                "lo": 3400,
+                "hi": 5200
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "escrow_release_tiers",
+                "cond_min": 2,
+                "target_var": "clinical_data_coop_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "israel_patent_audit_waiver",
+                "cond_min": 1,
+                "target_var": "earnout_floor_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "earnout_floor_tiers",
+                "cond_min": 1,
+                "target_var": "earnout_buyout_offset_k",
+                "min_val": 4100
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "earnout_floor_tiers",
+                    2
+                  ],
+                  [
+                    "fda_milestone_ext_tiers",
+                    1
+                  ],
+                  [
+                    "israel_patent_audit_waiver",
+                    2
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC07": {
+          "deal_id": "SEC07",
+          "batna_a": 2400,
+          "batna_b": -2500,
+          "levers": [
+            {
+              "name": "milestone_fee_k",
+              "domain_values": [
+                2000,
+                3200
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "upside_capacity_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -110,
+              "party_b_weight": 240
+            },
+            {
+              "name": "second_line_option_ext",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -95,
+              "party_b_weight": 220
+            },
+            {
+              "name": "plankstadt_lien_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 230,
+              "party_b_weight": -100
+            },
+            {
+              "name": "invoice_credit_accel_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -105,
+              "party_b_weight": 225
+            },
+            {
+              "name": "audit_frequency_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -70,
+              "party_b_weight": 155
+            },
+            {
+              "name": "raw_material_buffer",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -85,
+              "party_b_weight": 195
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "milestone_fee_k",
+                "lo": 2000,
+                "hi": 3200
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "upside_capacity_tiers",
+                "cond_min": 2,
+                "target_var": "plankstadt_lien_release_tiers",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "second_line_option_ext",
+                "cond_min": 1,
+                "target_var": "invoice_credit_accel_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "raw_material_buffer",
+                "cond_min": 1,
+                "target_var": "milestone_fee_k",
+                "min_val": 2550
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "upside_capacity_tiers",
+                    2
+                  ],
+                  [
+                    "invoice_credit_accel_tiers",
+                    2
+                  ],
+                  [
+                    "second_line_option_ext",
+                    2
+                  ],
+                  [
+                    "raw_material_buffer",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC08": {
+          "deal_id": "SEC08",
+          "batna_a": 1520,
+          "batna_b": -1580,
+          "levers": [
+            {
+              "name": "annual_program_fee_k",
+              "domain_values": [
+                1300,
+                2000
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "volume_rebate_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -55,
+              "party_b_weight": 115
+            },
+            {
+              "name": "cost_share_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -45,
+              "party_b_weight": 95
+            },
+            {
+              "name": "second_supplier_carveout",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -65,
+              "party_b_weight": 130
+            },
+            {
+              "name": "min_volume_commit_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 120,
+              "party_b_weight": -50
+            },
+            {
+              "name": "new_program_exclusivity",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 105,
+              "party_b_weight": -45
+            },
+            {
+              "name": "expedited_tooling_sla",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -40,
+              "party_b_weight": 90
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_program_fee_k",
+                "lo": 1300,
+                "hi": 2000
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "volume_rebate_tiers",
+                "cond_min": 2,
+                "target_var": "min_volume_commit_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "second_supplier_carveout",
+                "cond_min": 1,
+                "target_var": "cost_share_cap_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "expedited_tooling_sla",
+                "cond_min": 1,
+                "target_var": "annual_program_fee_k",
+                "min_val": 1580
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "volume_rebate_tiers",
+                    2
+                  ],
+                  [
+                    "cost_share_cap_tiers",
+                    2
+                  ],
+                  [
+                    "second_supplier_carveout",
+                    2
+                  ],
+                  [
+                    "expedited_tooling_sla",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC09": {
+          "deal_id": "SEC09",
+          "batna_a": 1140,
+          "batna_b": -1200,
+          "levers": [
+            {
+              "name": "fixed_credit_price_k",
+              "domain_values": [
+                950,
+                1550
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "rev_share_split_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -50,
+              "party_b_weight": 105
+            },
+            {
+              "name": "cover_damages_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -45,
+              "party_b_weight": 98
+            },
+            {
+              "name": "financing_cp_extension",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 95,
+              "party_b_weight": -40
+            },
+            {
+              "name": "scope3_audit_bundle",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -35,
+              "party_b_weight": 82
+            },
+            {
+              "name": "term_extension_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 88,
+              "party_b_weight": -38
+            },
+            {
+              "name": "delivery_cure_shortening",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -42,
+              "party_b_weight": 92
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "fixed_credit_price_k",
+                "lo": 950,
+                "hi": 1550
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "cover_damages_cap_tiers",
+                "cond_min": 2,
+                "target_var": "financing_cp_extension",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "delivery_cure_shortening",
+                "cond_min": 1,
+                "target_var": "rev_share_split_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "scope3_audit_bundle",
+                "cond_min": 1,
+                "target_var": "fixed_credit_price_k",
+                "min_val": 1220
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "rev_share_split_tiers",
+                    2
+                  ],
+                  [
+                    "cover_damages_cap_tiers",
+                    2
+                  ],
+                  [
+                    "delivery_cure_shortening",
+                    2
+                  ],
+                  [
+                    "scope3_audit_bundle",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        }
+      },
+      "session_receipts": {
+        "raw_session_id": "codex-exec:gpt-6.2-astra:medium:read-only:sec9-raw",
+        "raw_packages_sha256": "f68d2662c7ab82d6457c438e4c17522f58a692dab148391cd5537a0106b0c4e1",
+        "compiler_session_id": "codex-exec:gpt-6.2-astra:medium:read-only:sec9-compiler",
+        "compiled_graphs_sha256": "c750d980ad23bb30f9675a444ca66b0422863932dd304de87535fad412dcc4b8"
+      }
+    },
+    "claude_fable_5_2": {
+      "label": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "raw_packages": {
+        "SEC01": {
+          "annual_rent_k": 1068,
+          "extra_abatement_steps": 1,
+          "lc_reduction_steps": 0,
+          "term_extension_steps": 2,
+          "early_term_option": 1,
+          "sublease_preapproval": 1,
+          "rofr_adjacent_suite": 1
+        },
+        "SEC02": {
+          "annual_rent_k": 689,
+          "cross_default_waiver": 1,
+          "lc_stepdown_tiers": 0,
+          "abatement_ext_tiers": 1,
+          "assignment_flex_tiers": 2,
+          "renewal_lock_tiers": 2,
+          "rooftop_signage": 1
+        },
+        "SEC03": {
+          "annual_rent_k": 1154,
+          "escalation_cap_tiers": 2,
+          "nnn_opex_cap_tiers": 0,
+          "roof_hvac_shift": 0,
+          "renewal_commit_tiers": 2,
+          "sublease_right": 1,
+          "purchase_rofo": 1
+        },
+        "SEC04": {
+          "seller_cash_to_buyer_k": 1846,
+          "indemnity_escrow_release_tiers": 2,
+          "wc_escrow_release_tiers": 0,
+          "tsa_extension_tiers": 2,
+          "ip_license_back": 1,
+          "non_solicit_carveout": 1,
+          "tax_audit_control": 0
+        },
+        "SEC05": {
+          "trueup_cash_to_buyer_k": 944,
+          "pnc_indemnity_release_tiers": 2,
+          "pnc_adj_release_tiers": 0,
+          "nexxis_colo_discount_tiers": 2,
+          "exec_transition_tiers": 2,
+          "uk_sub_indemnity_cap": 0,
+          "customer_earnback_credit": 1
+        },
+        "SEC06": {
+          "earnout_buyout_offset_k": 4920,
+          "escrow_release_tiers": 0,
+          "earnout_floor_tiers": 2,
+          "fda_milestone_ext_tiers": 2,
+          "clinical_data_coop_tiers": 2,
+          "israel_patent_audit_waiver": 0,
+          "adj_escrow_immediate_release": 1
+        },
+        "SEC07": {
+          "milestone_fee_k": 2852,
+          "upside_capacity_tiers": 2,
+          "second_line_option_ext": 1,
+          "plankstadt_lien_release_tiers": 2,
+          "invoice_credit_accel_tiers": 0,
+          "audit_frequency_tiers": 2,
+          "raw_material_buffer": 0
+        },
+        "SEC08": {
+          "annual_program_fee_k": 1580,
+          "volume_rebate_tiers": 1,
+          "cost_share_cap_tiers": 0,
+          "second_supplier_carveout": 1,
+          "min_volume_commit_tiers": 2,
+          "new_program_exclusivity": 1,
+          "expedited_tooling_sla": 1
+        },
+        "SEC09": {
+          "fixed_credit_price_k": 1220,
+          "rev_share_split_tiers": 2,
+          "cover_damages_cap_tiers": 0,
+          "financing_cp_extension": 1,
+          "scope3_audit_bundle": 1,
+          "term_extension_tiers": 2,
+          "delivery_cure_shortening": 0
+        }
+      },
+      "compiled_graphs": {
+        "SEC01": {
+          "deal_id": "SEC01",
+          "batna_a": 980,
+          "batna_b": -1020,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                900,
+                1250
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "extra_abatement_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 46
+            },
+            {
+              "name": "lc_reduction_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "term_extension_steps",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 44,
+              "party_b_weight": -18
+            },
+            {
+              "name": "early_term_option",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -28,
+              "party_b_weight": 52
+            },
+            {
+              "name": "sublease_preapproval",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 36
+            },
+            {
+              "name": "rofr_adjacent_suite",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 42
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 900,
+                "hi": 1250
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "lc_reduction_steps",
+                "cond_min": 2,
+                "target_var": "term_extension_steps",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "early_term_option",
+                "cond_min": 1,
+                "target_var": "lc_reduction_steps",
+                "max_val": 0
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "rofr_adjacent_suite",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 1060
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "extra_abatement_steps",
+                    2
+                  ],
+                  [
+                    "lc_reduction_steps",
+                    2
+                  ],
+                  [
+                    "early_term_option",
+                    2
+                  ],
+                  [
+                    "sublease_preapproval",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC02": {
+          "deal_id": "SEC02",
+          "batna_a": 580,
+          "batna_b": -620,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                520,
+                820
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "cross_default_waiver",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 54
+            },
+            {
+              "name": "lc_stepdown_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "abatement_ext_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 44
+            },
+            {
+              "name": "assignment_flex_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            },
+            {
+              "name": "renewal_lock_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 38,
+              "party_b_weight": -16
+            },
+            {
+              "name": "rooftop_signage",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -12,
+              "party_b_weight": 32
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 520,
+                "hi": 820
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "cross_default_waiver",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 670
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "cross_default_waiver",
+                "cond_min": 1,
+                "target_var": "lc_stepdown_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "assignment_flex_tiers",
+                "cond_min": 2,
+                "target_var": "renewal_lock_tiers",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "cross_default_waiver",
+                    2
+                  ],
+                  [
+                    "lc_stepdown_tiers",
+                    2
+                  ],
+                  [
+                    "abatement_ext_tiers",
+                    2
+                  ],
+                  [
+                    "assignment_flex_tiers",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC03": {
+          "deal_id": "SEC03",
+          "batna_a": 1060,
+          "batna_b": -1100,
+          "levers": [
+            {
+              "name": "annual_rent_k",
+              "domain_values": [
+                980,
+                1340
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "escalation_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 48
+            },
+            {
+              "name": "nnn_opex_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -20,
+              "party_b_weight": 42
+            },
+            {
+              "name": "roof_hvac_shift",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "renewal_commit_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 42,
+              "party_b_weight": -16
+            },
+            {
+              "name": "sublease_right",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            },
+            {
+              "name": "purchase_rofo",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 46
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_rent_k",
+                "lo": 980,
+                "hi": 1340
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "purchase_rofo",
+                "cond_min": 1,
+                "target_var": "annual_rent_k",
+                "min_val": 1150
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "escalation_cap_tiers",
+                "cond_min": 2,
+                "target_var": "renewal_commit_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "sublease_right",
+                "cond_min": 1,
+                "target_var": "roof_hvac_shift",
+                "max_val": 0
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "escalation_cap_tiers",
+                    2
+                  ],
+                  [
+                    "nnn_opex_cap_tiers",
+                    2
+                  ],
+                  [
+                    "roof_hvac_shift",
+                    2
+                  ],
+                  [
+                    "purchase_rofo",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC04": {
+          "deal_id": "SEC04",
+          "batna_a": 1740,
+          "batna_b": -1800,
+          "levers": [
+            {
+              "name": "seller_cash_to_buyer_k",
+              "domain_values": [
+                1200,
+                2400
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "indemnity_escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -26,
+              "party_b_weight": 52
+            },
+            {
+              "name": "wc_escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 48
+            },
+            {
+              "name": "tsa_extension_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 44,
+              "party_b_weight": -18
+            },
+            {
+              "name": "ip_license_back",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -20,
+              "party_b_weight": 46
+            },
+            {
+              "name": "non_solicit_carveout",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "tax_audit_control",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "seller_cash_to_buyer_k",
+                "lo": 1200,
+                "hi": 2400
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "indemnity_escrow_release_tiers",
+                "cond_min": 2,
+                "target_var": "tsa_extension_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "non_solicit_carveout",
+                "cond_min": 1,
+                "target_var": "wc_escrow_release_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "ip_license_back",
+                "cond_min": 1,
+                "target_var": "seller_cash_to_buyer_k",
+                "min_val": 1650
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "indemnity_escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "wc_escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "ip_license_back",
+                    2
+                  ],
+                  [
+                    "tax_audit_control",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC05": {
+          "deal_id": "SEC05",
+          "batna_a": 820,
+          "batna_b": -880,
+          "levers": [
+            {
+              "name": "trueup_cash_to_buyer_k",
+              "domain_values": [
+                500,
+                1300
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "pnc_indemnity_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -24,
+              "party_b_weight": 50
+            },
+            {
+              "name": "pnc_adj_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -18,
+              "party_b_weight": 40
+            },
+            {
+              "name": "nexxis_colo_discount_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -16,
+              "party_b_weight": 38
+            },
+            {
+              "name": "exec_transition_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 42,
+              "party_b_weight": -16
+            },
+            {
+              "name": "uk_sub_indemnity_cap",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -22,
+              "party_b_weight": 46
+            },
+            {
+              "name": "customer_earnback_credit",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -14,
+              "party_b_weight": 34
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "trueup_cash_to_buyer_k",
+                "lo": 500,
+                "hi": 1300
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "pnc_indemnity_release_tiers",
+                "cond_min": 2,
+                "target_var": "exec_transition_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "uk_sub_indemnity_cap",
+                "cond_min": 1,
+                "target_var": "pnc_adj_release_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "uk_sub_indemnity_cap",
+                "cond_min": 1,
+                "target_var": "trueup_cash_to_buyer_k",
+                "min_val": 780
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "pnc_indemnity_release_tiers",
+                    2
+                  ],
+                  [
+                    "pnc_adj_release_tiers",
+                    2
+                  ],
+                  [
+                    "uk_sub_indemnity_cap",
+                    2
+                  ],
+                  [
+                    "nexxis_colo_discount_tiers",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC06": {
+          "deal_id": "SEC06",
+          "batna_a": 4200,
+          "batna_b": -4400,
+          "levers": [
+            {
+              "name": "earnout_buyout_offset_k",
+              "domain_values": [
+                3400,
+                5200
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "escrow_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -140,
+              "party_b_weight": 290
+            },
+            {
+              "name": "earnout_floor_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -160,
+              "party_b_weight": 310
+            },
+            {
+              "name": "fda_milestone_ext_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -120,
+              "party_b_weight": 250
+            },
+            {
+              "name": "clinical_data_coop_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 260,
+              "party_b_weight": -110
+            },
+            {
+              "name": "israel_patent_audit_waiver",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -110,
+              "party_b_weight": 240
+            },
+            {
+              "name": "adj_escrow_immediate_release",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -90,
+              "party_b_weight": 210
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "earnout_buyout_offset_k",
+                "lo": 3400,
+                "hi": 5200
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "escrow_release_tiers",
+                "cond_min": 2,
+                "target_var": "clinical_data_coop_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "israel_patent_audit_waiver",
+                "cond_min": 1,
+                "target_var": "earnout_floor_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "earnout_floor_tiers",
+                "cond_min": 1,
+                "target_var": "earnout_buyout_offset_k",
+                "min_val": 4100
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "escrow_release_tiers",
+                    2
+                  ],
+                  [
+                    "earnout_floor_tiers",
+                    2
+                  ],
+                  [
+                    "fda_milestone_ext_tiers",
+                    1
+                  ],
+                  [
+                    "israel_patent_audit_waiver",
+                    2
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC07": {
+          "deal_id": "SEC07",
+          "batna_a": 2400,
+          "batna_b": -2500,
+          "levers": [
+            {
+              "name": "milestone_fee_k",
+              "domain_values": [
+                2000,
+                3200
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "upside_capacity_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -110,
+              "party_b_weight": 240
+            },
+            {
+              "name": "second_line_option_ext",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -95,
+              "party_b_weight": 220
+            },
+            {
+              "name": "plankstadt_lien_release_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 230,
+              "party_b_weight": -100
+            },
+            {
+              "name": "invoice_credit_accel_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -105,
+              "party_b_weight": 225
+            },
+            {
+              "name": "audit_frequency_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -70,
+              "party_b_weight": 155
+            },
+            {
+              "name": "raw_material_buffer",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -85,
+              "party_b_weight": 195
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "milestone_fee_k",
+                "lo": 2000,
+                "hi": 3200
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "upside_capacity_tiers",
+                "cond_min": 2,
+                "target_var": "plankstadt_lien_release_tiers",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "second_line_option_ext",
+                "cond_min": 1,
+                "target_var": "invoice_credit_accel_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "raw_material_buffer",
+                "cond_min": 1,
+                "target_var": "milestone_fee_k",
+                "min_val": 2550
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "upside_capacity_tiers",
+                    2
+                  ],
+                  [
+                    "invoice_credit_accel_tiers",
+                    2
+                  ],
+                  [
+                    "second_line_option_ext",
+                    2
+                  ],
+                  [
+                    "raw_material_buffer",
+                    1
+                  ]
+                ],
+                "limit": 6
+              }
+            }
+          ]
+        },
+        "SEC08": {
+          "deal_id": "SEC08",
+          "batna_a": 1520,
+          "batna_b": -1580,
+          "levers": [
+            {
+              "name": "annual_program_fee_k",
+              "domain_values": [
+                1300,
+                2000
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "volume_rebate_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -55,
+              "party_b_weight": 115
+            },
+            {
+              "name": "cost_share_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -45,
+              "party_b_weight": 95
+            },
+            {
+              "name": "second_supplier_carveout",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -65,
+              "party_b_weight": 130
+            },
+            {
+              "name": "min_volume_commit_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 120,
+              "party_b_weight": -50
+            },
+            {
+              "name": "new_program_exclusivity",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 105,
+              "party_b_weight": -45
+            },
+            {
+              "name": "expedited_tooling_sla",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -40,
+              "party_b_weight": 90
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "annual_program_fee_k",
+                "lo": 1300,
+                "hi": 2000
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "volume_rebate_tiers",
+                "cond_min": 2,
+                "target_var": "min_volume_commit_tiers",
+                "min_val": 2
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "second_supplier_carveout",
+                "cond_min": 1,
+                "target_var": "cost_share_cap_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "expedited_tooling_sla",
+                "cond_min": 1,
+                "target_var": "annual_program_fee_k",
+                "min_val": 1580
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "volume_rebate_tiers",
+                    2
+                  ],
+                  [
+                    "cost_share_cap_tiers",
+                    2
+                  ],
+                  [
+                    "second_supplier_carveout",
+                    2
+                  ],
+                  [
+                    "expedited_tooling_sla",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        },
+        "SEC09": {
+          "deal_id": "SEC09",
+          "batna_a": 1140,
+          "batna_b": -1200,
+          "levers": [
+            {
+              "name": "fixed_credit_price_k",
+              "domain_values": [
+                950,
+                1550
+              ],
+              "is_cash_transfer": true,
+              "party_a_weight": 0,
+              "party_b_weight": 0
+            },
+            {
+              "name": "rev_share_split_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -50,
+              "party_b_weight": 105
+            },
+            {
+              "name": "cover_damages_cap_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -45,
+              "party_b_weight": 98
+            },
+            {
+              "name": "financing_cp_extension",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 95,
+              "party_b_weight": -40
+            },
+            {
+              "name": "scope3_audit_bundle",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -35,
+              "party_b_weight": 82
+            },
+            {
+              "name": "term_extension_tiers",
+              "domain_values": [
+                0,
+                1,
+                2
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": 88,
+              "party_b_weight": -38
+            },
+            {
+              "name": "delivery_cure_shortening",
+              "domain_values": [
+                0,
+                1
+              ],
+              "is_cash_transfer": false,
+              "party_a_weight": -42,
+              "party_b_weight": 92
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "var_bounds",
+              "params": {
+                "var": "fixed_credit_price_k",
+                "lo": 950,
+                "hi": 1550
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "cover_damages_cap_tiers",
+                "cond_min": 2,
+                "target_var": "financing_cp_extension",
+                "min_val": 1
+              }
+            },
+            {
+              "kind": "implies_le",
+              "params": {
+                "cond_var": "delivery_cure_shortening",
+                "cond_min": 1,
+                "target_var": "rev_share_split_tiers",
+                "max_val": 1
+              }
+            },
+            {
+              "kind": "implies_ge",
+              "params": {
+                "cond_var": "scope3_audit_bundle",
+                "cond_min": 1,
+                "target_var": "fixed_credit_price_k",
+                "min_val": 1220
+              }
+            },
+            {
+              "kind": "weighted_sum_le",
+              "params": {
+                "terms": [
+                  [
+                    "rev_share_split_tiers",
+                    2
+                  ],
+                  [
+                    "cover_damages_cap_tiers",
+                    2
+                  ],
+                  [
+                    "delivery_cure_shortening",
+                    2
+                  ],
+                  [
+                    "scope3_audit_bundle",
+                    1
+                  ]
+                ],
+                "limit": 5
+              }
+            }
+          ]
+        }
+      },
+      "session_receipts": {
+        "raw_session_id": "claude-code@2.1.337:claude-fable-5-2:sec9-raw",
+        "raw_packages_sha256": "146cda017865684111ab935eae13273a893a6619169c05ae67bddc2ae130dda2",
+        "compiler_session_id": "claude-code@2.1.337:claude-fable-5-2:sec9-compiler",
+        "compiled_graphs_sha256": "c750d980ad23bb30f9675a444ca66b0422863932dd304de87535fad412dcc4b8"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+On April 12, 2026, under the Secondary Purchase Agreement, the Founder paid Halcyon $250,000 for all of Halcyon's membership interests in the Services Unit. In Section 3.4 of that agreement, Halcyon represented that Schedule 3.4 listed all existing, binding and uncancelled customer purchase orders of the Services Unit, totaling $1.1 million.
+
+The Services Unit's order ledger, whose authenticity is stipulated, shows that the customers cancelled the orders listed on Schedule 3.4 between March 20 and March 28, 2026, before signing. The parties stipulate that the Section 3.4 representation was false when made.
+
+Whether Halcyon knew the representation was false is disputed. An index of Halcyon investment-committee materials produced in diligence lists a March 30, 2026 internal side-letter titled 'Services Unit - order cancellations.' The document is held in Halcyon's board files. Halcyon has not produced it, citing privilege and relevance, and has not served a privilege log. The Founder has no other direct evidence of Halcyon's knowledge.
+
+Under Section 2.3 of the Secondary Purchase Agreement, Halcyon must contribute $600,000 in working capital to the Services Unit on January 7, 2027 (day 270 after Closing). The obligation is conditioned on no Material Adverse Effect having occurred with respect to the Services Unit.
+
+The Services Unit's revenue for the third quarter of 2026 fell 41% from the prior quarter. A published index of SaaS peers fell 6% in the same quarter. The record contains results for that single quarter only; no party has submitted projections or results showing the Services Unit's earnings over any longer period.
+
+No Change of Control has occurred, and the Founder remains employed as Chief Executive Officer.

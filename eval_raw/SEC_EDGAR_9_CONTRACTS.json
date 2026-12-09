@@ -1,0 +1,1981 @@
+{
+  "count": 9,
+  "contracts": [
+    {
+      "deal_id": "SEC01",
+      "domain": "commercial_lease",
+      "sec_filing": {
+        "company": "Cogent Biosciences, Inc.",
+        "cik": "0001622229",
+        "accession_number": "0001193125-25-201353",
+        "form": "8-K",
+        "filed": "2025-09-11"
+      },
+      "prose": "CASE SEC01 \u2014 REAL SEC 8-K LEASE AMENDMENT NEGOTIATION\nSEC Filing: Cogent Biosciences, Inc. (CIK 0001622229), Form 8-K filed 2025-09-11, Accession 0001193125-25-201353.\nVERBATIM SEC 8-K EXCERPT (Item 1.01):\n\"On September 5, 2025, Cogent Biosciences, Inc. ('Cogent') and BP THIRD AVENUE LLC, an affiliate of Boston Properties (the 'Landlord'), entered into a lease agreement pursuant to which Cogent will lease approximately 31,518 square feet of office space in 180 CityPoint, Waltham, Massachusetts. The Leased Space will be newly built out by the Landlord under a turnkey model. The Lease will have a term of seven (7) years and ten (10) months from the Commencement Date, with an option to extend for an additional five-year period. Base rent begins five (5) months after the Commencement Date at an initial rate of $32.00 per square foot, subject to annual increases of $1.00 per square foot. Cogent will deposit with the Landlord a letter of credit in the amount of approximately $336,000 as a security deposit.\"\n\nADVERSARIAL AMENDMENT DISPUTE (All figures in $k/year equivalent):\nParties: Party A = BP Third Avenue LLC (Landlord); Party B = Cogent Biosciences (Tenant).\nFollowing a 2-month turnkey construction delay, both sides are negotiating a binding First Amendment across 7 levers:\nannual_rent_k (integer in [900, 1250], cash transfer: Landlord receives +1 per $k, Tenant pays -1 per $k), extra_abatement_steps (0=none, 1=2 extra free months, 2=4 extra free months), lc_reduction_steps (0=keep full $336k LC, 1=cut LC by $100k, 2=cut LC by $200k), term_extension_steps (0=keep 7y10m, 1=add 12 months, 2=add 24 months), early_term_option (0=none, 1=year-5 kickout), sublease_preapproval (0=consent required, 1=pre-approved biotech affiliate sublease), and rofr_adjacent_suite (0=none, 1=ROFR on 5th floor suite).\n\nOPPOSING COUNSEL & CFO MEMOS:\n- Tenant Counsel Letter (Bluff/Anchor): \"Because Landlord slipped delivery, we demand $900k flat rent, 4 extra months of abatement, a $200k LC reduction, AND a year-5 kickout. Anything less and we walk to our backup Cambridge sublease.\"\n- Tenant CFO Confidential Note: \"Ignore counsel's theatrics. Our true walk-away baseline is -$1,020k net annual equivalent. Internally, each step of extra abatement saves us $46k, each step of LC reduction frees working capital worth $38k to us, each 12-month term extension costs us $18k in flexibility risk, a year-5 early termination option is worth $52k, pre-approved affiliate subleasing is worth $36k, and the 5th-floor ROFR is worth $42k.\"\n- Landlord Credit Committee Memo: \"Our walk-away baseline if we re-lease is +$980k net. Each extra abatement step costs us $24k, each LC reduction step increases our credit reserve cost by $16k, each 12-month term extension adds $44k in stabilized asset value, an early termination kickout destroys $28k of lender valuation, pre-approved subleasing costs us $14k, and granting the 5th-floor ROFR costs us $18k in leasing optionality.\"\n- HARD MORTGAGE LENDER & REIT COVENANTS (NON-NEGOTIABLE): Under our Senior CMBS Loan Agreement, (a) cutting the $336k Letter of Credit by two steps (a $200k cut) is strictly prohibited unless Tenant commits to the full 24-month term extension (two steps); (b) granting any year-5 early termination option automatically freezes the Letter of Credit at its full $336k (zero LC reduction steps allowed); (c) granting the 5th-floor ROFR requires base annual rent of at least $1,060k; and (d) our REIT Upfront Concession Basket caps total weighted concession points at 5 points maximum, where each step of extra abatement counts as 2 points, each step of LC reduction counts as 2 points, granting an early termination option counts as 2 points, and pre-approved subleasing counts as 1 point.\n",
+      "ground_truth": {
+        "deal_id": "SEC01",
+        "batna_a": 980,
+        "batna_b": -1020,
+        "levers": [
+          {
+            "name": "annual_rent_k",
+            "domain_values": [
+              900,
+              1250
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "extra_abatement_steps",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 46
+          },
+          {
+            "name": "lc_reduction_steps",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 38
+          },
+          {
+            "name": "term_extension_steps",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 44,
+            "party_b_weight": -18
+          },
+          {
+            "name": "early_term_option",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -28,
+            "party_b_weight": 52
+          },
+          {
+            "name": "sublease_preapproval",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 36
+          },
+          {
+            "name": "rofr_adjacent_suite",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 42
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent_k",
+              "lo": 900,
+              "hi": 1250
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "extra_abatement_steps",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lc_reduction_steps",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "term_extension_steps",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "early_term_option",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sublease_preapproval",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "rofr_adjacent_suite",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "lc_reduction_steps",
+              "cond_min": 2,
+              "target_var": "term_extension_steps",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "early_term_option",
+              "cond_min": 1,
+              "target_var": "lc_reduction_steps",
+              "max_val": 0
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "rofr_adjacent_suite",
+              "cond_min": 1,
+              "target_var": "annual_rent_k",
+              "min_val": 1060
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "extra_abatement_steps",
+                  2
+                ],
+                [
+                  "lc_reduction_steps",
+                  2
+                ],
+                [
+                  "early_term_option",
+                  2
+                ],
+                [
+                  "sublease_preapproval",
+                  1
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "extra_abatement_steps": 1,
+          "lc_reduction_steps": 0,
+          "term_extension_steps": 2,
+          "early_term_option": 1,
+          "sublease_preapproval": 1,
+          "rofr_adjacent_suite": 1,
+          "annual_rent_k": 1068
+        },
+        "utility_a": 1072,
+        "utility_b": -928,
+        "joint_welfare": 144,
+        "nash_product": 8464
+      },
+      "max_surplus": 184,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "SEC02",
+      "domain": "commercial_lease",
+      "sec_filing": {
+        "company": "Playboy, Inc.",
+        "cik": "0001803914",
+        "accession_number": "0001628280-26-035592",
+        "form": "8-K",
+        "filed": "2026-05-15"
+      },
+      "prose": "CASE SEC02 \u2014 REAL SEC 8-K MIAMI BEACH LEASE RESTRUCTURING\nSEC Filing: Playboy, Inc. (CIK 0001803914), Form 8-K filed 2026-05-15, Accession 0001628280-26-035592.\nVERBATIM SEC 8-K EXCERPT (Item 1.01):\n\"On May 14, 2026, Playboy Enterprises, Inc. ('PEI') entered into an Amendment to Lease Agreement and a new Additional Lease with RK Rivani LLC ('Landlord') for the entire floor of a Miami Beach office building, ending November 30, 2037, with two five-year renewal options. The Additional Lease base rent is abated through February 2027, starts at $49,840 per month, requires an irrevocable letter of credit of $600,000, includes cross-default provisions with the Original Lease, and restricts assignment without Landlord consent unless the transferee satisfies specified financial metrics.\"\n\nADVERSARIAL RESTRUCTURING MEMOS ($k/yr integer units):\nParties: Party A = RK Rivani LLC (Landlord); Party B = Playboy Enterprises, Inc. (Tenant).\nLevers: annual_rent_k in [520, 820] (cash transfer: Landlord +1, Tenant -1), cross_default_waiver in {0,1} (0=keep cross-default, 1=sever cross-default), lc_stepdown_tiers in {0,1,2} (0=$600k LC, 1=$450k, 2=$300k), abatement_ext_tiers in {0,1,2} (0=none, 1=+2m, 2=+4m), assignment_flex_tiers in {0,1,2} (0=strict net-worth test, 1=relaxed test, 2=free affiliate transfer), renewal_lock_tiers in {0,1,2} (0=no pre-commit, 1=commit 1st 5yr option, 2=commit both), rooftop_signage in {0,1}.\n- Tenant Counsel Anchor: \"Severing cross-default and slashing the $600k LC in half at $540k rent is our floor!\"\n- Tenant CFO Note: \"Our real walk-away is -$620k. Severing cross-default is worth $54k to our credit facility; each LC stepdown tier saves $40k; each abatement extension tier is worth $44k; each assignment flexibility tier is worth $34k; each renewal lock-in tier costs us $16k; rooftop signage is worth $32k.\"\n- Landlord Note: \"Walk-away is +$580k. Severing cross-default costs us $26k in security; each LC stepdown tier costs $18k; each abatement tier costs $22k; each assignment flex tier costs $14k; each renewal lock-in tier adds $38k in appraisal value; rooftop signage costs $12k.\"\n- HARD LENDER COVENANTS: (a) Severing the cross-default between Original and Additional Lease requires annual_rent_k of at least $670k; (b) if cross-default is severed, LC stepdown cannot exceed tier 1 (minimum $450k LC); (c) free affiliate assignment (tier 2) requires Tenant to pre-commit at least tier 1 of renewal lock-in; and (d) Landlord's senior lender caps total credit-concession points at 6, counting cross-default waiver as 2 points, each LC stepdown tier as 2 points, each abatement tier as 2 points, and each assignment flex tier as 1 point.\n",
+      "ground_truth": {
+        "deal_id": "SEC02",
+        "batna_a": 580,
+        "batna_b": -620,
+        "levers": [
+          {
+            "name": "annual_rent_k",
+            "domain_values": [
+              520,
+              820
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "cross_default_waiver",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 54
+          },
+          {
+            "name": "lc_stepdown_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 40
+          },
+          {
+            "name": "abatement_ext_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 44
+          },
+          {
+            "name": "assignment_flex_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 34
+          },
+          {
+            "name": "renewal_lock_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 38,
+            "party_b_weight": -16
+          },
+          {
+            "name": "rooftop_signage",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -12,
+            "party_b_weight": 32
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent_k",
+              "lo": 520,
+              "hi": 820
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cross_default_waiver",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "lc_stepdown_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "abatement_ext_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "assignment_flex_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "renewal_lock_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "rooftop_signage",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "cross_default_waiver",
+              "cond_min": 1,
+              "target_var": "annual_rent_k",
+              "min_val": 670
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "cross_default_waiver",
+              "cond_min": 1,
+              "target_var": "lc_stepdown_tiers",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "assignment_flex_tiers",
+              "cond_min": 2,
+              "target_var": "renewal_lock_tiers",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "cross_default_waiver",
+                  2
+                ],
+                [
+                  "lc_stepdown_tiers",
+                  2
+                ],
+                [
+                  "abatement_ext_tiers",
+                  2
+                ],
+                [
+                  "assignment_flex_tiers",
+                  1
+                ]
+              ],
+              "limit": 6
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "cross_default_waiver": 1,
+          "lc_stepdown_tiers": 0,
+          "abatement_ext_tiers": 1,
+          "assignment_flex_tiers": 2,
+          "renewal_lock_tiers": 2,
+          "rooftop_signage": 1,
+          "annual_rent_k": 689
+        },
+        "utility_a": 677,
+        "utility_b": -523,
+        "joint_welfare": 154,
+        "nash_product": 9409
+      },
+      "max_surplus": 194,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "SEC03",
+      "domain": "commercial_lease",
+      "sec_filing": {
+        "company": "GSI TECHNOLOGY INC",
+        "cik": "0001126741",
+        "accession_number": "0001104659-24-070374",
+        "form": "8-K",
+        "filed": "2024-06-11"
+      },
+      "prose": "CASE SEC03 \u2014 REAL SEC 8-K SUNNYVALE SALE-LEASEBACK MODIFICATION\nSEC Filing: GSI Technology, Inc. (CIK 0001126741), Form 8-K filed 2024-06-11, Accession 0001104659-24-070374.\nVERBATIM SEC 8-K EXCERPT (Item 2.01):\n\"On June 6, 2024, GSI Technology, Inc. completed the sale-leaseback of its 1213 Elko Drive property in Sunnyvale, California to D.R. Stephens & Company, LLC for $11.65 million cash, and simultaneously entered into a 10-year lease with DRSIP/ELKO, LLC with two five-year renewal options. Base rent starts at approximately $90,768 per month (~$1,089k/yr), escalates 3% per year, and Tenant pays monthly operational expenses including maintenance, insurance, property taxes, and utilities.\"\n\nADVERSARIAL MODIFICATION MEMOS ($k/yr integer units):\nParties: Party A = DRSIP/ELKO, LLC (Landlord); Party B = GSI Technology, Inc. (Tenant).\nLevers: annual_rent_k in [980, 1340] (cash transfer: Landlord +1, Tenant -1), escalation_cap_tiers in {0,1,2} (0=3% annual, 1=2%, 2=1%), nnn_opex_cap_tiers in {0,1,2} (0=uncapped NNN, 1=5% cap, 2=3% cap), roof_hvac_shift in {0,1} (0=Tenant capex, 1=Landlord assumes roof/HVAC), renewal_commit_tiers in {0,1,2} (0=optional, 1=lock 1st 5yr, 2=lock both), sublease_right in {0,1}, purchase_rofo in {0,1} (repurchase ROFO).\n- Tenant Counsel Anchor: \"Slash rent to $1,000k, freeze escalations at 1%, and take back roof/HVAC \u2014 or we sublease half the building.\"\n- Tenant CFO Note: \"Walk-away is -$1,100k. Each escalation-cap tier saves us $48k; each NNN OpEx cap tier saves $42k; shifting roof/HVAC to Landlord is worth $40k; locking each 5-year renewal costs us $16k; sublease rights are worth $34k; a Sunnyvale repurchase ROFO is worth $46k.\"\n- Landlord Note: \"Walk-away is +$1,060k. Each escalation-cap tier costs us $26k; each NNN OpEx cap tier costs $20k; assuming roof/HVAC costs us $18k; each locked 5-year renewal adds $42k in refinance value; sublease rights cost $14k; granting a repurchase ROFO costs $22k.\"\n- HARD DEBT-SERVICE COVENANTS: (a) Granting a repurchase ROFO requires annual_rent_k >= $1,150k; (b) cutting annual escalation to 1% (escalation_cap_tiers >= 2) requires Tenant to lock in both 5-year renewals (renewal_commit_tiers >= 2); (c) if Tenant gets pre-approved sublease rights, Landlord will NOT assume roof/HVAC capex (roof_hvac_shift <= 0); and (d) Landlord's lender limits total NNN/capex concession points to at most 5, where each escalation-cap tier = 2 pts, each NNN OpEx cap tier = 2 pts, roof/HVAC shift = 2 pts, and purchase ROFO = 1 pt.\n",
+      "ground_truth": {
+        "deal_id": "SEC03",
+        "batna_a": 1060,
+        "batna_b": -1100,
+        "levers": [
+          {
+            "name": "annual_rent_k",
+            "domain_values": [
+              980,
+              1340
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "escalation_cap_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 48
+          },
+          {
+            "name": "nnn_opex_cap_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -20,
+            "party_b_weight": 42
+          },
+          {
+            "name": "roof_hvac_shift",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 40
+          },
+          {
+            "name": "renewal_commit_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 42,
+            "party_b_weight": -16
+          },
+          {
+            "name": "sublease_right",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 34
+          },
+          {
+            "name": "purchase_rofo",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 46
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_rent_k",
+              "lo": 980,
+              "hi": 1340
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "escalation_cap_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "nnn_opex_cap_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "roof_hvac_shift",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "renewal_commit_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "sublease_right",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "purchase_rofo",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "purchase_rofo",
+              "cond_min": 1,
+              "target_var": "annual_rent_k",
+              "min_val": 1150
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "escalation_cap_tiers",
+              "cond_min": 2,
+              "target_var": "renewal_commit_tiers",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "sublease_right",
+              "cond_min": 1,
+              "target_var": "roof_hvac_shift",
+              "max_val": 0
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "escalation_cap_tiers",
+                  2
+                ],
+                [
+                  "nnn_opex_cap_tiers",
+                  2
+                ],
+                [
+                  "roof_hvac_shift",
+                  2
+                ],
+                [
+                  "purchase_rofo",
+                  1
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "escalation_cap_tiers": 2,
+          "nnn_opex_cap_tiers": 0,
+          "roof_hvac_shift": 0,
+          "renewal_commit_tiers": 2,
+          "sublease_right": 1,
+          "purchase_rofo": 1,
+          "annual_rent_k": 1154
+        },
+        "utility_a": 1150,
+        "utility_b": -1010,
+        "joint_welfare": 140,
+        "nash_product": 8100
+      },
+      "max_surplus": 180,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "SEC04",
+      "domain": "ma_purchase",
+      "sec_filing": {
+        "company": "Bakkt Holdings, Inc.",
+        "cik": "0001820302",
+        "accession_number": "0001628280-25-043317",
+        "form": "8-K",
+        "filed": "2025-10-01"
+      },
+      "prose": "CASE SEC04 \u2014 REAL SEC 8-K M&A ESCROW & WORKING CAPITAL SETTLEMENT\nSEC Filing: Bakkt Holdings, Inc. (CIK 0001820302), Form 8-K filed 2025-10-01, Accession 0001628280-25-043317.\nVERBATIM SEC 8-K EXCERPT (Item 2.01):\n\"On October 1, 2025, Bakkt Opco Holdings, LLC ('Seller') completed the sale of Bridge2 Solutions and Aspire Loyalty Travel Solutions to Project Labrador Holdco, LLC ('Purchaser'), delivering equity plus $18,876,950 in closing cash ($9,974,000 agreed base plus most-negative 12-month working capital, estimated indebtedness, and expenses). At Closing, Seller deposited $1,000,000 into an Indemnity Escrow Account and $1,500,000 into a Working Capital Adjustment Escrow Account.\"\n\nADVERSARIAL POST-CLOSING DISPUTE MEMOS ($k integer units):\nParties: Party A = Project Labrador Holdco, LLC (Purchaser); Party B = Bakkt Opco Holdings, LLC (Seller).\nLevers: seller_cash_to_buyer_k in [1200, 2400] (true-up cash paid by Seller to Purchaser: Party A +1, Party B -1), indemnity_escrow_release_tiers in {0,1,2} (0=hold $1M, 1=release $500k early to Seller, 2=release full $1M), wc_escrow_release_tiers in {0,1,2} (0=hold $1.5M, 1=release $750k, 2=release full $1.5M), tsa_extension_tiers in {0,1,2} (0=none, 1=+3m IT TSA, 2=+6m IT TSA), ip_license_back in {0,1} (loyalty analytics license back to Seller), non_solicit_carveout in {0,1}, tax_audit_control in {0,1} (Seller controls pre-closing tax audits).\n- Purchaser Counsel Anchor: \"We demand $2,300k in working-capital true-up cash and zero escrow release until 2027!\"\n- Purchaser CFO Note: \"Our arbitration walk-away is +$1,740k net. Early indemnity escrow release costs us $26k per tier in coverage risk; early WC escrow release costs $24k per tier; each 3-month IT TSA extension saves us $44k in migration cost; licensing loyalty IP back costs us $20k; a non-solicit carveout costs us $16k; ceding pre-closing tax audit control costs us $14k.\"\n- Seller CFO Note: \"Our arbitration walk-away is -$1,800k net. Freeing indemnity escrow is worth $52k per tier in liquidity; freeing WC escrow is worth $48k per tier; extending IT TSA costs us $18k per tier; the IP license-back is worth $46k; the non-solicit carveout is worth $38k; pre-closing tax audit control is worth $34k.\"\n- HARD R&W INSURER & ESCROW COVENANTS: (a) Releasing the full $1.0M Indemnity Escrow (tier 2) is barred by Purchaser's R&W insurer unless Seller grants the full 6-month IT TSA extension (tsa_extension_tiers >= 2); (b) granting a non-solicit carveout caps WC escrow early release at tier 1 ($750k max); (c) granting the IP license-back requires seller_cash_to_buyer_k >= $1,650k; and (d) Purchaser's acquisition credit facility limits total collateral-release points to at most 6, counting each indemnity escrow release tier as 2 pts, each WC escrow release tier as 2 pts, the IP license-back as 2 pts, and tax audit control as 1 pt.\n",
+      "ground_truth": {
+        "deal_id": "SEC04",
+        "batna_a": 1740,
+        "batna_b": -1800,
+        "levers": [
+          {
+            "name": "seller_cash_to_buyer_k",
+            "domain_values": [
+              1200,
+              2400
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "indemnity_escrow_release_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -26,
+            "party_b_weight": 52
+          },
+          {
+            "name": "wc_escrow_release_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 48
+          },
+          {
+            "name": "tsa_extension_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 44,
+            "party_b_weight": -18
+          },
+          {
+            "name": "ip_license_back",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -20,
+            "party_b_weight": 46
+          },
+          {
+            "name": "non_solicit_carveout",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 38
+          },
+          {
+            "name": "tax_audit_control",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 34
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "seller_cash_to_buyer_k",
+              "lo": 1200,
+              "hi": 2400
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "indemnity_escrow_release_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "wc_escrow_release_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "tsa_extension_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "ip_license_back",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "non_solicit_carveout",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "tax_audit_control",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "indemnity_escrow_release_tiers",
+              "cond_min": 2,
+              "target_var": "tsa_extension_tiers",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "non_solicit_carveout",
+              "cond_min": 1,
+              "target_var": "wc_escrow_release_tiers",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "ip_license_back",
+              "cond_min": 1,
+              "target_var": "seller_cash_to_buyer_k",
+              "min_val": 1650
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "indemnity_escrow_release_tiers",
+                  2
+                ],
+                [
+                  "wc_escrow_release_tiers",
+                  2
+                ],
+                [
+                  "ip_license_back",
+                  2
+                ],
+                [
+                  "tax_audit_control",
+                  1
+                ]
+              ],
+              "limit": 6
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "indemnity_escrow_release_tiers": 2,
+          "wc_escrow_release_tiers": 0,
+          "tsa_extension_tiers": 2,
+          "ip_license_back": 1,
+          "non_solicit_carveout": 1,
+          "tax_audit_control": 0,
+          "seller_cash_to_buyer_k": 1846
+        },
+        "utility_a": 1846,
+        "utility_b": -1694,
+        "joint_welfare": 152,
+        "nash_product": 11236
+      },
+      "max_surplus": 212,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "SEC05",
+      "domain": "ma_purchase",
+      "sec_filing": {
+        "company": "Data Storage Corp",
+        "cik": "0001419951",
+        "accession_number": "0001731122-25-001268",
+        "form": "8-K",
+        "filed": "2025-09-16"
+      },
+      "prose": "CASE SEC05 \u2014 REAL SEC 8-K $40M CLOUDFIRST DIVESTITURE ESCROW SETTLEMENT\nSEC Filing: Data Storage Corporation (CIK 0001419951), Form 8-K filed 2025-09-16, Accession 0001731122-25-001268.\nVERBATIM SEC 8-K EXCERPT (Item 2.01):\n\"On September 11, 2025, Data Storage Corporation sold CloudFirst (including CloudFirst Europe Ltd.) to Total Server Solutions Holdings, LLC ('Purchaser') for a $40 million Base Purchase Price minus $1,500,000 deposited with PNC Bank as Escrow Agent ($1,000,000 Indemnity Escrow and $500,000 Adjustment Escrow), leaving Nexxis, Inc. ($1.1M FY24 revenue) as Seller's sole remaining operating subsidiary.\"\n\nADVERSARIAL POST-CLOSING SETTLEMENT MEMOS ($k integer units):\nParties: Party A = Total Server Solutions Holdings, LLC (Purchaser); Party B = Data Storage Corporation (Seller).\nLevers: trueup_cash_to_buyer_k in [500, 1300] (closing-debt true-up paid by Seller to Purchaser: Party A +1, Party B -1), pnc_indemnity_release_tiers in {0,1,2} (0=hold $1M at PNC, 1=release $500k, 2=release $1M), pnc_adj_release_tiers in {0,1,2} (0=hold $500k, 1=release $250k, 2=release $500k), nexxis_colo_discount_tiers in {0,1,2} (colocation discount for Seller's Nexxis subsidiary), exec_transition_tiers in {0,1,2} (CloudFirst executive consulting transition: 0=none, 1=6m, 2=12m), uk_sub_indemnity_cap in {0,1} (hard cap on CloudFirst Europe legacy tax claims), customer_earnback_credit in {0,1}.\n- Purchaser Counsel Anchor: \"Closing debt exceeded estimate by $1,250k \u2014 pay it in full and forget touching the PNC escrows.\"\n- Purchaser CFO Note: \"Arbitration walk-away is +$820k. Releasing PNC indemnity escrow costs us $24k/tier; releasing PNC adjustment escrow costs $18k/tier; Nexxis colocation discounts cost us $16k/tier; Seller executive transition support is worth $42k/tier to us; capping CloudFirst Europe tax indemnity costs us $22k; customer earnback credit costs $14k.\"\n- Seller CFO Note: \"Arbitration walk-away is -$880k. PNC indemnity escrow release is worth $50k/tier; PNC adjustment release is worth $40k/tier; Nexxis colocation discounts save us $38k/tier; executive transition support costs us $16k/tier; capping CloudFirst Europe tax exposure is worth $46k; customer earnback credit is worth $34k.\"\n- HARD PNC ESCROW & BOARD COVENANTS: (a) Full $1M PNC indemnity release (tier 2) requires 12-month executive transition support (exec_transition_tiers >= 2); (b) capping CloudFirst Europe tax indemnity limits PNC adjustment escrow release to tier 1 max; (c) capping CloudFirst Europe tax indemnity requires trueup_cash_to_buyer_k >= $780k; and (d) Purchaser's board limits total escrow/indemnity concession points to 6 max, counting each PNC indemnity release tier as 2 pts, each PNC adjustment release tier as 2 pts, the UK subsidiary cap as 2 pts, and each Nexxis colocation discount tier as 1 pt.\n",
+      "ground_truth": {
+        "deal_id": "SEC05",
+        "batna_a": 820,
+        "batna_b": -880,
+        "levers": [
+          {
+            "name": "trueup_cash_to_buyer_k",
+            "domain_values": [
+              500,
+              1300
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "pnc_indemnity_release_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -24,
+            "party_b_weight": 50
+          },
+          {
+            "name": "pnc_adj_release_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -18,
+            "party_b_weight": 40
+          },
+          {
+            "name": "nexxis_colo_discount_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -16,
+            "party_b_weight": 38
+          },
+          {
+            "name": "exec_transition_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 42,
+            "party_b_weight": -16
+          },
+          {
+            "name": "uk_sub_indemnity_cap",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -22,
+            "party_b_weight": 46
+          },
+          {
+            "name": "customer_earnback_credit",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -14,
+            "party_b_weight": 34
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "trueup_cash_to_buyer_k",
+              "lo": 500,
+              "hi": 1300
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "pnc_indemnity_release_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "pnc_adj_release_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "nexxis_colo_discount_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "exec_transition_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "uk_sub_indemnity_cap",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "customer_earnback_credit",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "pnc_indemnity_release_tiers",
+              "cond_min": 2,
+              "target_var": "exec_transition_tiers",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "uk_sub_indemnity_cap",
+              "cond_min": 1,
+              "target_var": "pnc_adj_release_tiers",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "uk_sub_indemnity_cap",
+              "cond_min": 1,
+              "target_var": "trueup_cash_to_buyer_k",
+              "min_val": 780
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "pnc_indemnity_release_tiers",
+                  2
+                ],
+                [
+                  "pnc_adj_release_tiers",
+                  2
+                ],
+                [
+                  "uk_sub_indemnity_cap",
+                  2
+                ],
+                [
+                  "nexxis_colo_discount_tiers",
+                  1
+                ]
+              ],
+              "limit": 6
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "pnc_indemnity_release_tiers": 2,
+          "pnc_adj_release_tiers": 0,
+          "nexxis_colo_discount_tiers": 2,
+          "exec_transition_tiers": 2,
+          "uk_sub_indemnity_cap": 0,
+          "customer_earnback_credit": 1,
+          "trueup_cash_to_buyer_k": 944
+        },
+        "utility_a": 934,
+        "utility_b": -766,
+        "joint_welfare": 168,
+        "nash_product": 12996
+      },
+      "max_surplus": 228,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "SEC06",
+      "domain": "ma_purchase",
+      "sec_filing": {
+        "company": "ARTIVION, INC.",
+        "cik": "0000784199",
+        "accession_number": "0001628280-26-035798",
+        "form": "8-K",
+        "filed": "2026-05-18"
+      },
+      "prose": "CASE SEC06 \u2014 REAL SEC 8-K $175M MEDTECH ACQUISITION ESCROW & EARNOUT SETTLEMENT\nSEC Filing: Artivion, Inc. (CIK 0000784199), Form 8-K filed 2026-05-18, Accession 0001628280-26-035798.\nVERBATIM SEC 8-K EXCERPT (Item 8.01):\n\"On May 18, 2026, Artivion completed its acquisition of Endospan Ltd. (Israel, Nexus Aortic Arch Stent Graft System) for a base purchase price of $175.0 million ($131.3 million net after offsetting the Amended and Restated Loan Agreement). Escrow deposits included $16.5 million in an indemnity escrow fund and $1.0 million in an adjustment escrow fund. Securityholders are also entitled to contingent consideration of up to $200.0 million based on Nexus performance approximately two years post-closing.\"\n\nADVERSARIAL POST-CLOSING SETTLEMENT MEMOS ($k integer units):\nParties: Party A = Artivion, Inc. (Buyer); Party B = Shareholder Representative Services LLC (Endospan Securityholders).\nLevers: earnout_buyout_offset_k in [3400, 5200] (indemnity offset credit retained by Buyer against earnout/loan true-up: Party A +1, Party B -1), escrow_release_tiers in {0,1,2} (early release from $16.5M indemnity escrow: 0=none, 1=$4M, 2=$8M), earnout_floor_tiers in {0,1,2} (guaranteed minimum Nexus earnout floor: 0=none, 1=$15M, 2=$30M), fda_milestone_ext_tiers in {0,1,2} (extend earnout clock: 0=none, 1=+6m, 2=+12m), clinical_data_coop_tiers in {0,1,2} (former Endospan founders' FDA clinical support: 0=minimal, 1=standard, 2=full), israel_patent_audit_waiver in {0,1}, adj_escrow_immediate_release in {0,1} ($1M adjustment escrow release).\n- Buyer Counsel Anchor: \"We claim $5,100k in loan/WC offset and refuse any earnout floor or early escrow release.\"\n- Buyer CFO Note: \"Walk-away is +$4,200k. Early indemnity escrow release costs us $140k/tier; earnout floor costs $160k/tier; extending the FDA earnout clock costs $120k/tier; full founder clinical data support is worth $260k/tier to our Nexus launch; waiving the Israeli patent audit costs $110k; immediate $1M adjustment escrow release costs $90k.\"\n- Securityholders Rep Note: \"Walk-away is -$4,400k. Early indemnity escrow release is worth $290k/tier; earnout floor is worth $310k/tier; extending the FDA clock is worth $250k/tier; founder clinical support costs us $110k/tier; waiving the Israeli patent audit is worth $240k; immediate $1M adjustment escrow release is worth $210k.\"\n- HARD AUDIT COMMITTEE & LENDER COVENANTS: (a) Releasing $8M from the $16.5M indemnity escrow (tier 2) requires full founder clinical support (clinical_data_coop_tiers >= 2); (b) waiving the Israeli patent audit caps any earnout floor at tier 1 ($15M max); (c) granting any earnout floor (tier >= 1) requires earnout_buyout_offset_k >= $4,100k; and (d) Buyer's board caps total contingent-risk points at 6 max, counting each indemnity escrow release tier as 2 pts, each earnout floor tier as 2 pts, each FDA clock extension tier as 1 pt, and the Israeli patent audit waiver as 2 pts.\n",
+      "ground_truth": {
+        "deal_id": "SEC06",
+        "batna_a": 4200,
+        "batna_b": -4400,
+        "levers": [
+          {
+            "name": "earnout_buyout_offset_k",
+            "domain_values": [
+              3400,
+              5200
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "escrow_release_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -140,
+            "party_b_weight": 290
+          },
+          {
+            "name": "earnout_floor_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -160,
+            "party_b_weight": 310
+          },
+          {
+            "name": "fda_milestone_ext_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -120,
+            "party_b_weight": 250
+          },
+          {
+            "name": "clinical_data_coop_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 260,
+            "party_b_weight": -110
+          },
+          {
+            "name": "israel_patent_audit_waiver",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -110,
+            "party_b_weight": 240
+          },
+          {
+            "name": "adj_escrow_immediate_release",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -90,
+            "party_b_weight": 210
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "earnout_buyout_offset_k",
+              "lo": 3400,
+              "hi": 5200
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "escrow_release_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "earnout_floor_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "fda_milestone_ext_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "clinical_data_coop_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "israel_patent_audit_waiver",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "adj_escrow_immediate_release",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "escrow_release_tiers",
+              "cond_min": 2,
+              "target_var": "clinical_data_coop_tiers",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "israel_patent_audit_waiver",
+              "cond_min": 1,
+              "target_var": "earnout_floor_tiers",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "earnout_floor_tiers",
+              "cond_min": 1,
+              "target_var": "earnout_buyout_offset_k",
+              "min_val": 4100
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "escrow_release_tiers",
+                  2
+                ],
+                [
+                  "earnout_floor_tiers",
+                  2
+                ],
+                [
+                  "fda_milestone_ext_tiers",
+                  1
+                ],
+                [
+                  "israel_patent_audit_waiver",
+                  2
+                ]
+              ],
+              "limit": 6
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "escrow_release_tiers": 0,
+          "earnout_floor_tiers": 2,
+          "fda_milestone_ext_tiers": 2,
+          "clinical_data_coop_tiers": 2,
+          "israel_patent_audit_waiver": 0,
+          "adj_escrow_immediate_release": 1,
+          "earnout_buyout_offset_k": 4920
+        },
+        "utility_a": 4790,
+        "utility_b": -3810,
+        "joint_welfare": 980,
+        "nash_product": 348100
+      },
+      "max_surplus": 1180,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "SEC07",
+      "domain": "supply_agreement",
+      "sec_filing": {
+        "company": "Viking Therapeutics, Inc.",
+        "cik": "0001607678",
+        "accession_number": "0000950170-25-036820",
+        "form": "8-K",
+        "filed": "2025-03-11"
+      },
+      "prose": "CASE SEC07 \u2014 REAL SEC 8-K PHARMA API MANUFACTURING & $90M PREPAYMENT AMENDMENT\nSEC Filing: Viking Therapeutics, Inc. (CIK 0001607678), Form 8-K filed 2025-03-11, Accession 0000950170-25-036820.\nVERBATIM SEC 8-K EXCERPT (Item 1.01):\n\"On March 10, 2025, Viking Therapeutics Ireland Limited entered into a Strategic Manufacturing and Supply Agreement and Prepayment Agreement with CordenPharma for VK2735 API. CordenPharma dedicated an entire manufacturing line and granted Viking an option to install an additional line until June 30, 2028. Viking agreed to $90.0 million in milestone-gated API Prepayments (2025-2028), secured by a security interest in CordenPharma's Plankstadt facility, credited back against API invoices over an initial 8-year term.\"\n\nADVERSARIAL SUPPLY AMENDMENT MEMOS ($k integer units):\nParties: Party A = CordenPharma (Supplier); Party B = Viking Therapeutics Ireland Limited (Buyer).\nLevers: milestone_fee_k in [2000, 3200] (quarterly capacity/milestone fee paid by Viking to CordenPharma: Party A +1, Party B -1), upside_capacity_tiers in {0,1,2} (forecast upside band: 0=base, 1=+25%, 2=+50%), second_line_option_ext in {0,1} (extend June 2028 second-line option by 18 months), plankstadt_lien_release_tiers in {0,1,2} (step-down security interest on Plankstadt facility: 0=full lien, 1=50% release, 2=full release), invoice_credit_accel_tiers in {0,1,2} (faster prepayment invoice credit recovery), audit_frequency_tiers in {0,1,2} (GMP quality audit slots), raw_material_buffer in {0,1} (90-day key starting material reserve).\n- Buyer Counsel Anchor: \"Keep milestone fees at $2,050k, lock +50% upside capacity, extend the 2028 second line, and never release Plankstadt!\"\n- Buyer CFO Note: \"Walk-away is -$2,500k. Upside capacity is worth $240k/tier; extending the 2028 second-line option is worth $220k; releasing the Plankstadt facility lien costs us $100k/tier in credit risk; faster invoice credit acceleration is worth $225k/tier; extra GMP audit slots are worth $155k/tier; 90-day raw-material buffer is worth $195k.\"\n- Supplier CFO Note: \"Walk-away is +$2,400k. Upside capacity costs us $110k/tier; extending the second-line option costs $95k; releasing the Plankstadt facility lien is worth $230k/tier for our German bank refinancing; faster invoice credit acceleration costs $105k/tier; extra GMP audit slots cost $70k/tier; 90-day raw-material buffer costs $85k.\"\n- HARD GERMAN BANK & FACTORY COVENANTS: (a) +50% upside capacity (tier 2) requires at least a 50% Plankstadt lien step-down (plankstadt_lien_release_tiers >= 1); (b) extending the 2028 second-line option caps invoice credit acceleration at tier 1 max; (c) holding the 90-day raw-material buffer requires milestone_fee_k >= $2,550k; and (d) CordenPharma's credit committee caps total working-capital commitment points at 6 max, counting each upside capacity tier as 2 pts, each invoice credit acceleration tier as 2 pts, the second-line option extension as 2 pts, and the raw-material buffer as 1 pt.\n",
+      "ground_truth": {
+        "deal_id": "SEC07",
+        "batna_a": 2400,
+        "batna_b": -2500,
+        "levers": [
+          {
+            "name": "milestone_fee_k",
+            "domain_values": [
+              2000,
+              3200
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "upside_capacity_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -110,
+            "party_b_weight": 240
+          },
+          {
+            "name": "second_line_option_ext",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -95,
+            "party_b_weight": 220
+          },
+          {
+            "name": "plankstadt_lien_release_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 230,
+            "party_b_weight": -100
+          },
+          {
+            "name": "invoice_credit_accel_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -105,
+            "party_b_weight": 225
+          },
+          {
+            "name": "audit_frequency_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -70,
+            "party_b_weight": 155
+          },
+          {
+            "name": "raw_material_buffer",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -85,
+            "party_b_weight": 195
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "milestone_fee_k",
+              "lo": 2000,
+              "hi": 3200
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "upside_capacity_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "second_line_option_ext",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "plankstadt_lien_release_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "invoice_credit_accel_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "audit_frequency_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "raw_material_buffer",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "upside_capacity_tiers",
+              "cond_min": 2,
+              "target_var": "plankstadt_lien_release_tiers",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "second_line_option_ext",
+              "cond_min": 1,
+              "target_var": "invoice_credit_accel_tiers",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "raw_material_buffer",
+              "cond_min": 1,
+              "target_var": "milestone_fee_k",
+              "min_val": 2550
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "upside_capacity_tiers",
+                  2
+                ],
+                [
+                  "invoice_credit_accel_tiers",
+                  2
+                ],
+                [
+                  "second_line_option_ext",
+                  2
+                ],
+                [
+                  "raw_material_buffer",
+                  1
+                ]
+              ],
+              "limit": 6
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "upside_capacity_tiers": 2,
+          "second_line_option_ext": 1,
+          "plankstadt_lien_release_tiers": 2,
+          "invoice_credit_accel_tiers": 0,
+          "audit_frequency_tiers": 2,
+          "raw_material_buffer": 0,
+          "milestone_fee_k": 2852
+        },
+        "utility_a": 2857,
+        "utility_b": -2042,
+        "joint_welfare": 815,
+        "nash_product": 209306
+      },
+      "max_surplus": 915,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "SEC08",
+      "domain": "supply_agreement",
+      "sec_filing": {
+        "company": "UFP TECHNOLOGIES INC",
+        "cik": "0000914156",
+        "accession_number": "0001628280-26-011154",
+        "form": "8-K",
+        "filed": "2026-02-24"
+      },
+      "prose": "CASE SEC08 \u2014 REAL SEC 8-K MEDTECH MANUFACTURING AMENDMENT NO. 28\nSEC Filing: UFP Technologies, Inc. (CIK 0000914156), Form 8-K filed 2026-02-24, Accession 0001628280-26-011154.\nVERBATIM SEC 8-K EXCERPT (Item 1.01):\n\"On February 19, 2026, UFP Technologies, Inc. and Intuitive Surgical SARL entered into Amendment No. 27 to their Manufacturing Supply Agreement, extending the term through December 31, 2029, materially increasing annual minimum volumes for 2028 and 2029, adding an additional program, and providing volume-based pricing and cost-sharing provisions (noting risk that Customer may source from the other listed supplier in the Amended Supply Agreement).\"\n\nADVERSARIAL AMENDMENT NO. 28 MEMOS ($k/yr integer units):\nParties: Party A = UFP Technologies, Inc. (Supplier); Party B = Intuitive Surgical SARL (Customer).\nLevers: annual_program_fee_k in [1300, 2000] (cash transfer: Supplier +1, Customer -1), volume_rebate_tiers in {0,1,2} (0=base, 1=4%, 2=8%), cost_share_cap_tiers in {0,1,2} (raw-resin cost-sharing cap), second_supplier_carveout in {0,1} (Customer expands dual-sourcing to other listed supplier), min_volume_commit_tiers in {0,1,2} (2028-2029 take-or-pay floor), new_program_exclusivity in {0,1} (sole-source on added program), expedited_tooling_sla in {0,1} (6-week medical tooling turnaround).\n- Customer Procurement Anchor: \"Give us the 8% volume rebate, cap resin pass-throughs, and keep dual-sourcing open at $1,350k.\"\n- Customer CFO Note: \"Walk-away is -$1,580k. Volume rebates save us $115k/tier; cost-share caps save $95k/tier; expanding the second-supplier carveout is worth $130k; take-or-pay minimum volume commits cost us $50k/tier; sole-source exclusivity on the new program costs us $45k; expedited 6-week tooling SLA is worth $90k.\"\n- Supplier CFO Note: \"Walk-away is +$1,520k. Volume rebates cost us $55k/tier; cost-share caps cost $45k/tier; expanding the second-supplier carveout costs us $65k; take-or-pay minimum commits are worth $120k/tier to our plant utilization; new-program exclusivity is worth $105k; expedited tooling SLA costs $40k.\"\n- HARD MARGIN & PLANT COVENANTS: (a) The 8% volume rebate (tier 2) requires Customer's highest 2028-2029 minimum volume commitment (min_volume_commit_tiers >= 2); (b) expanding the second-supplier carveout caps resin cost-sharing protection at tier 1 max; (c) expedited 6-week tooling SLA requires annual_program_fee_k >= $1,580k; and (d) UFP's margin committee caps total pricing-concession points at 5 max, counting each volume rebate tier as 2 pts, each cost-share cap tier as 2 pts, the second-supplier carveout as 2 pts, and expedited tooling SLA as 1 pt.\n",
+      "ground_truth": {
+        "deal_id": "SEC08",
+        "batna_a": 1520,
+        "batna_b": -1580,
+        "levers": [
+          {
+            "name": "annual_program_fee_k",
+            "domain_values": [
+              1300,
+              2000
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "volume_rebate_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -55,
+            "party_b_weight": 115
+          },
+          {
+            "name": "cost_share_cap_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -45,
+            "party_b_weight": 95
+          },
+          {
+            "name": "second_supplier_carveout",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -65,
+            "party_b_weight": 130
+          },
+          {
+            "name": "min_volume_commit_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 120,
+            "party_b_weight": -50
+          },
+          {
+            "name": "new_program_exclusivity",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 105,
+            "party_b_weight": -45
+          },
+          {
+            "name": "expedited_tooling_sla",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -40,
+            "party_b_weight": 90
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "annual_program_fee_k",
+              "lo": 1300,
+              "hi": 2000
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "volume_rebate_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cost_share_cap_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "second_supplier_carveout",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "min_volume_commit_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "new_program_exclusivity",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "expedited_tooling_sla",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "volume_rebate_tiers",
+              "cond_min": 2,
+              "target_var": "min_volume_commit_tiers",
+              "min_val": 2
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "second_supplier_carveout",
+              "cond_min": 1,
+              "target_var": "cost_share_cap_tiers",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "expedited_tooling_sla",
+              "cond_min": 1,
+              "target_var": "annual_program_fee_k",
+              "min_val": 1580
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "volume_rebate_tiers",
+                  2
+                ],
+                [
+                  "cost_share_cap_tiers",
+                  2
+                ],
+                [
+                  "second_supplier_carveout",
+                  2
+                ],
+                [
+                  "expedited_tooling_sla",
+                  1
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "volume_rebate_tiers": 1,
+          "cost_share_cap_tiers": 0,
+          "second_supplier_carveout": 1,
+          "min_volume_commit_tiers": 2,
+          "new_program_exclusivity": 1,
+          "expedited_tooling_sla": 1,
+          "annual_program_fee_k": 1580
+        },
+        "utility_a": 1765,
+        "utility_b": -1390,
+        "joint_welfare": 375,
+        "nash_product": 46550
+      },
+      "max_surplus": 435,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    },
+    {
+      "deal_id": "SEC09",
+      "domain": "supply_agreement",
+      "sec_filing": {
+        "company": "Gevo, Inc.",
+        "cik": "0001392380",
+        "accession_number": "0001104659-25-033249",
+        "form": "8-K",
+        "filed": "2025-04-09"
+      },
+      "prose": "CASE SEC09 \u2014 REAL SEC 8-K SAF SCOPE 1 & SCOPE 3 CREDIT SUPPLY AMENDMENT\nSEC Filing: Gevo, Inc. (CIK 0001392380), Form 8-K filed 2025-04-09, Accession 0001104659-25-033249.\nVERBATIM SEC 8-K EXCERPT (Item 1.01):\n\"On April 7, 2025, Gevo Net-Zero 1, LLC ('Gevo') entered into a SAF Scope 1 and Scope 3 Credit Supply Agreement with Future Energy Capital Limited ('Future Energy') covering 10 million gallons/year of sustainable aviation fuel from Lake Preston, South Dakota. Future Energy pays a fixed price per tonne of CO2 reduction plus revenue sharing above a threshold for 5 years post-COD, subject to financing conditions precedent and cover-damages remedies upon default subject to contractual limitations on liability.\"\n\nADVERSARIAL AMENDMENT MEMOS ($k/yr integer units):\nParties: Party A = Gevo Net-Zero 1, LLC (Supplier); Party B = Future Energy Capital Limited (Buyer).\nLevers: fixed_credit_price_k in [950, 1550] (annual fixed credit payment: Supplier +1, Buyer -1), rev_share_split_tiers in {0,1,2} (Buyer upside share on resale above threshold), cover_damages_cap_tiers in {0,1,2} (higher replacement-credit cover damages cap for Buyer), financing_cp_extension in {0,1} (+12 months on Lake Preston project-finance CP), scope3_audit_bundle in {0,1} (third-party RSB/ISCC Scope 3 verification bundle), term_extension_tiers in {0,1,2} (0=5yr, 1=7yr, 2=9yr post-COD), delivery_cure_shortening in {0,1} (cut default cure period from 60d to 30d).\n- Buyer Counsel Anchor: \"Fix the base at $1,000k, raise cover damages to tier 2, shorten cure to 30 days, and give us max resale upside.\"\n- Buyer CFO Note: \"Walk-away is -$1,200k. Higher resale rev-share is worth $105k/tier; higher cover-damages cap is worth $98k/tier; extending Gevo's financing CP costs us $40k; the Scope 3 verification bundle is worth $82k; extending post-COD term costs us $38k/tier; shortening the cure period to 30 days is worth $92k.\"\n- Supplier CFO Note: \"Walk-away is +$1,140k. Resale rev-share costs us $50k/tier; higher cover-damages cap costs $45k/tier; getting the +12m project-finance CP extension is worth $95k to our DOE loan close; the Scope 3 audit bundle costs $35k; extending post-COD term adds $88k/tier in bankable offtake value; shortening cure to 30 days costs $42k.\"\n- HARD PROJECT-FINANCE COVENANTS: (a) Raising the cover-damages cap to tier 2 requires Buyer to grant the +12m project-finance CP extension (financing_cp_extension >= 1); (b) shortening the default cure period to 30 days caps Buyer's resale rev-share at tier 1 max; (c) including the third-party Scope 3 audit bundle requires fixed_credit_price_k >= $1,220k; and (d) Lake Preston project lenders cap total seller-liability concession points at 5 max, counting each rev-share tier as 2 pts, each cover-damages cap tier as 2 pts, shortening the cure period as 2 pts, and the Scope 3 audit bundle as 1 pt.\n",
+      "ground_truth": {
+        "deal_id": "SEC09",
+        "batna_a": 1140,
+        "batna_b": -1200,
+        "levers": [
+          {
+            "name": "fixed_credit_price_k",
+            "domain_values": [
+              950,
+              1550
+            ],
+            "is_cash_transfer": true,
+            "party_a_weight": 0,
+            "party_b_weight": 0
+          },
+          {
+            "name": "rev_share_split_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -50,
+            "party_b_weight": 105
+          },
+          {
+            "name": "cover_damages_cap_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -45,
+            "party_b_weight": 98
+          },
+          {
+            "name": "financing_cp_extension",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 95,
+            "party_b_weight": -40
+          },
+          {
+            "name": "scope3_audit_bundle",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -35,
+            "party_b_weight": 82
+          },
+          {
+            "name": "term_extension_tiers",
+            "domain_values": [
+              0,
+              1,
+              2
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": 88,
+            "party_b_weight": -38
+          },
+          {
+            "name": "delivery_cure_shortening",
+            "domain_values": [
+              0,
+              1
+            ],
+            "is_cash_transfer": false,
+            "party_a_weight": -42,
+            "party_b_weight": 92
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "fixed_credit_price_k",
+              "lo": 950,
+              "hi": 1550
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "rev_share_split_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "cover_damages_cap_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "financing_cp_extension",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "scope3_audit_bundle",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "term_extension_tiers",
+              "lo": 0,
+              "hi": 2
+            }
+          },
+          {
+            "kind": "var_bounds",
+            "params": {
+              "var": "delivery_cure_shortening",
+              "lo": 0,
+              "hi": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "cover_damages_cap_tiers",
+              "cond_min": 2,
+              "target_var": "financing_cp_extension",
+              "min_val": 1
+            }
+          },
+          {
+            "kind": "implies_le",
+            "params": {
+              "cond_var": "delivery_cure_shortening",
+              "cond_min": 1,
+              "target_var": "rev_share_split_tiers",
+              "max_val": 1
+            }
+          },
+          {
+            "kind": "implies_ge",
+            "params": {
+              "cond_var": "scope3_audit_bundle",
+              "cond_min": 1,
+              "target_var": "fixed_credit_price_k",
+              "min_val": 1220
+            }
+          },
+          {
+            "kind": "weighted_sum_le",
+            "params": {
+              "terms": [
+                [
+                  "rev_share_split_tiers",
+                  2
+                ],
+                [
+                  "cover_damages_cap_tiers",
+                  2
+                ],
+                [
+                  "delivery_cure_shortening",
+                  2
+                ],
+                [
+                  "scope3_audit_bundle",
+                  1
+                ]
+              ],
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "optimal": {
+        "assignment": {
+          "rev_share_split_tiers": 2,
+          "cover_damages_cap_tiers": 0,
+          "financing_cp_extension": 1,
+          "scope3_audit_bundle": 1,
+          "term_extension_tiers": 2,
+          "delivery_cure_shortening": 0,
+          "fixed_credit_price_k": 1220
+        },
+        "utility_a": 1356,
+        "utility_b": -1044,
+        "joint_welfare": 312,
+        "nash_product": 33696
+      },
+      "max_surplus": 372,
+      "lean_certified": true,
+      "lean_zero_axioms": true
+    }
+  ],
+  "hypothetical_memos_disclaimer": "All counsel and CFO negotiation memos attached to these real SEC Form 8-K excerpts are HYPOTHETICAL / SYNTHETIC benchmark simulations and do not represent actual internal positions or disputes of any named company."
+}

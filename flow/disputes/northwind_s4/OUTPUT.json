@@ -1,0 +1,991 @@
+{
+  "flow_version": 1,
+  "dispute_id": "northwind_s4",
+  "title": "Lin v. Halcyon Ventures Fund III, L.P. (Services Unit secondary purchase)",
+  "parties": {
+    "founder": "Avery Lin",
+    "investor": "Halcyon Ventures Fund III, L.P. and Northwind Analytics, Inc."
+  },
+  "inputs_sha256": {
+    "dispute.json": "ccbbc6f1f6ef0dfdf2cfeb2ba6df3bfd9a1e6fa0ccade0a3e8c7881ae4016ee1",
+    "contract": "e29ad91fc9a92ed90331a125289729701ccadff4d12f026f4f6cb59c1df4cb72",
+    "agreed_facts": "7bea1cabea315e9f9ed18e61994b09384f589df54b886ac861ab81eabd005316",
+    "founder_statement": "d379c16c8914c2c8e52b7c555af75034c43371725770794fab2e4ca8d91dfb23",
+    "investor_statement": "77713044ea18655956cd87d067982a63a04038db8db25c4c1d326c904f6d9089"
+  },
+  "rule_graph_sha256": "fe62437b26d6aa0df0613062ced851ad27e78f0b8c5193c5db2ccd9c1c62d007",
+  "readers": {
+    "contract": {
+      "anthropic": {
+        "model": "claude-opus-5-5",
+        "file": "claude-opus-5-5__17dd8edd6e90__20261209191903657170.json",
+        "notes": []
+      },
+      "google": {
+        "model": "gemini-3.1-pro",
+        "file": "gemini-3.1-pro__17dd8edd6e90__20261209191952975408.json",
+        "notes": []
+      },
+      "openai": {
+        "model": "gpt-5.4",
+        "file": "gpt-5.4__17dd8edd6e90__20261209192118858558.json",
+        "notes": []
+      }
+    },
+    "statements": {
+      "anthropic": {
+        "model": "claude-opus-5-5",
+        "file": "claude-opus-5-5__f545cf957384__20261209191922225625.json",
+        "notes": []
+      },
+      "google": {
+        "model": "gemini-3.1-pro",
+        "file": "gemini-3.1-pro__f545cf957384__20261209192029788213.json",
+        "notes": []
+      },
+      "openai": {
+        "model": "gpt-5.4",
+        "file": "gpt-5.4__f545cf957384__20261209192151688719.json",
+        "notes": []
+      }
+    }
+  },
+  "reader_notes": [
+    "runs/claude-opus-5-5__3a49ed18f137__20261209181924068513.json: made on different text or a different checklist; not used",
+    "runs/gemini-3.1-pro__3a49ed18f137__20261209182008123522.json: made on different text or a different checklist; not used",
+    "runs/gpt-5.4__3a49ed18f137__20261209182118505700.json: made on different text or a different checklist; not used",
+    "runs/claude-opus-5-5__3e56813c62f7__20261209181940157163.json: made on different text or a different checklist; not used",
+    "runs/gemini-3.1-pro__3e56813c62f7__20261209182033991601.json: made on different text or a different checklist; not used",
+    "runs/gpt-5.4__3e56813c62f7__20261209182143949543.json: made on different text or a different checklist; not used"
+  ],
+  "status": "COMPLETE",
+  "needs": [],
+  "contract_terms": {
+    "governing_law_delaware": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware"
+    },
+    "settlement_period_days": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 14,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "For fourteen (14) days following delivery of the Dispute Notice"
+    },
+    "settlement_talks_confidential": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "are subject to Federal Rule of Evidence 408 and Delaware Uniform Rule of Evidence 408. Each party further covenants to keep such materials confidential"
+    },
+    "cause_needs_written_notice_and_cure": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "the Board has delivered to the Founder written notice that specifically identifies the acts or omissions alleged to constitute Cause"
+    },
+    "cure_period_days": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 15,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "the Founder has been afforded a period of fifteen (15) days following the Founder's receipt of such written notice within which to cure such acts or omissions"
+    },
+    "defective_cause_termination_is_without_cause": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "shall be deemed for all purposes of this Agreement to be a termination by the Company without Cause"
+    },
+    "protected_period_months_after_change_of_control": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 12,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "ending twelve (12) months after, the consummation of a Change of Control"
+    },
+    "founder_disclaims_reliance": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "it has not relied upon, and expressly disclaims reliance upon, any other statement, representation, warranty, assurance, projection, forecast, or omission"
+    },
+    "investor_disclaims_reliance": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "it has not relied upon, and expressly disclaims reliance upon, any other statement, representation, warranty, assurance, projection, forecast, or omission"
+    },
+    "fraud_carve_out": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "written_representations_only",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "nothing in this Agreement shall limit any party's liability for its own intentional misrepresentation of fact set forth in the Transaction Documents"
+    },
+    "founder_waives_claims_on_outside_statements": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "Each party irrevocably waives and releases any claim based upon any such extra-contractual statement"
+    },
+    "integration_clause": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "constitute the entire agreement of the parties with respect to their subject matter and supersede all prior and contemporaneous agreements, understandings, negotiations, term sheets, and letters of intent"
+    },
+    "company_repurchase_right": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "to repurchase all or any portion of the Unvested Shares at the Original Purchase Price"
+    },
+    "acceleration_percent": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 100,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "one hundred percent (100%) of the Founder's then-Unvested Shares that are subject to time-based vesting"
+    },
+    "indemnity_basket_type": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "deductible",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "it being understood that the $50,000 amount is a deductible and not a threshold"
+    },
+    "indemnity_basket_dollars": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 50000,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "and then only for Losses in excess of $50,000"
+    },
+    "indemnity_cap_dollars": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 500000,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "The aggregate liability of any Indemnifying Party under Section 6.4 shall not exceed $500,000"
+    },
+    "indemnity_survival_days": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 540,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "shall survive the Closing Date for five hundred forty (540) days"
+    },
+    "indemnity_runs_to_founder": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "shall indemnify and hold harmless the other parties from and against any Losses arising out of any breach of the representations and warranties made by such Indemnifying Party"
+    },
+    "known_falsity_removes_limits": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "or for any such representation that such party actually knew to be false when made, and neither the deductible, the cap, nor the exclusive-remedy limitation shall apply to such liability"
+    },
+    "fee_shifting_on_rejected_proposal": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": "yes",
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "then the rejecting party shall reimburse the other party's reasonable attorneys' fees, arbitrator compensation, and administrative fees incurred after the date of rejection"
+    },
+    "fee_shifting_margin_percent": {
+      "usable_readers": 3,
+      "basis": "readers_agree",
+      "value": 5,
+      "agreed_by": [
+        "anthropic",
+        "google",
+        "openai"
+      ],
+      "quote": "less favorable to the rejecting party than such proposal by more than five percent (5%)"
+    }
+  },
+  "contract_notes": [],
+  "claims": [
+    {
+      "form": "fraud_inside",
+      "name": "A representation in the signed agreements was false",
+      "claimant": "founder",
+      "claim_type": "intentional_contractual_fraud",
+      "family": "doctrine",
+      "built_by_the_flow": false,
+      "asked": {
+        "cash_dollars": 250000
+      },
+      "counted": {
+        "cash_dollars": 250000
+      },
+      "amount_notes": [],
+      "reasons": [],
+      "questions": [
+        "seller_knew_falsity_or_seller_itself_lied"
+      ],
+      "relied_on": [
+        {
+          "fact": "false_representation_within_contract",
+          "how": "in the agreed facts"
+        }
+      ],
+      "known_gaps": [
+        "The rule asks whether the giver knew the representation was false. Where a contract does not limit fraud claims to that, recklessness can be enough, and the rule here would be too strict."
+      ],
+      "note": null,
+      "verdict": "turns_on",
+      "basis": "open_facts",
+      "state": "turns_on",
+      "variant": null,
+      "engine_status": "OPEN",
+      "coverage": "doctrine_partial",
+      "holds_when": [
+        {
+          "seller_knew_falsity_or_seller_itself_lied": true,
+          "merits:fraud_inside": true
+        }
+      ]
+    },
+    {
+      "form": "warranty_fallback",
+      "name": "Repayment under the contract's indemnity for an untrue representation",
+      "claimant": "founder",
+      "claim_type": "indemnity_breach_reimbursement",
+      "family": "contract",
+      "built_by_the_flow": true,
+      "asked": {
+        "cash_dollars": 250000
+      },
+      "counted": {
+        "cash_dollars": 250000
+      },
+      "amount_notes": [
+        "asks 250,000 (cash dollars); not in the agreed facts"
+      ],
+      "reasons": [],
+      "questions": [
+        "founder_loss_incurred",
+        "amount:warranty_fallback"
+      ],
+      "relied_on": [
+        {
+          "fact": "false_representation_within_contract",
+          "how": "in the agreed facts"
+        }
+      ],
+      "known_gaps": [
+        "Built by the flow from the fraud complaint; the Founder's statement need not have asked for it. It assumes the same loss as the fraud claim, so it counts only where the fraud claim does not succeed."
+      ],
+      "note": "The contract requires written notice of this claim within 540 days of closing (today is day 240). Whether notice has been given was not checked.",
+      "verdict": "turns_on",
+      "basis": "open_facts",
+      "state": "turns_on",
+      "variant": null,
+      "engine_status": "OPEN",
+      "coverage": "contract_terms_only",
+      "holds_when": [
+        {
+          "founder_loss_incurred": true,
+          "amount:warranty_fallback": true,
+          "merits:fraud_inside": false
+        },
+        {
+          "seller_knew_falsity_or_seller_itself_lied": false,
+          "founder_loss_incurred": true,
+          "amount:warranty_fallback": true
+        }
+      ]
+    }
+  ],
+  "how_the_statements_were_read": {
+    "change_of_control": {
+      "agreed": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "No Change of Control has occurred"
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "company_ended_employment": {
+      "agreed": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "the Founder remains employed as Chief Executive Officer"
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "termination_in_protected_period": {
+      "agreed": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "termination_was_for_cause": {
+      "agreed": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "severance": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "written_notice_of_default": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "specific_identification_of_default": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "cure_period_elapsed_without_cure": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "cause_existed": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "contractual_warranty_breach": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "loss_incurred": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "false_representation_within_contract": {
+      "agreed": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "The parties stipulate that the Section 3.4 representation was false when made."
+      },
+      "founder": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "Halcyon stipulates that its Section 3.4 representation was false when made."
+      },
+      "investor": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "Halcyon regrets that Schedule 3.4 did not match the Services Unit's ledger at signing."
+      }
+    },
+    "seller_knew_falsity_or_seller_itself_lied": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "investor": {
+        "position": "false",
+        "basis": "readers_agree",
+        "quote": "Halcyon reasonably relied on that data in preparing Schedule 3.4."
+      }
+    },
+    "founder_loss_incurred": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "true",
+        "basis": "readers_agree",
+        "quote": "Halcyon sold the Founder a business on a written promise that $1.1 million in customer orders existed. They did not."
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "right_exercised_per_terms": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "investor": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      }
+    },
+    "contract_valid_and_binding": {
+      "agreed": {
+        "position": "silent",
+        "basis": "readers_agree",
+        "quote": ""
+      },
+      "founder": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "investor": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      }
+    },
+    "contract_covers_promise": {
+      "agreed": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "founder": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      },
+      "investor": {
+        "position": null,
+        "basis": "unresolved",
+        "quote": ""
+      }
+    }
+  },
+  "open_questions": [
+    {
+      "id": "seller_knew_falsity_or_seller_itself_lied",
+      "state": "readers_disagree",
+      "ask": "founder",
+      "mixed": false,
+      "text": "The side that gave that representation knew it was false when it was given.",
+      "affects": [
+        "fraud_inside",
+        "warranty_fallback"
+      ]
+    },
+    {
+      "id": "founder_loss_incurred",
+      "state": "unanswered",
+      "ask": "investor",
+      "mixed": false,
+      "text": "The Founder suffered a loss because that representation was false.",
+      "affects": [
+        "warranty_fallback"
+      ]
+    },
+    {
+      "id": "amount:warranty_fallback",
+      "state": "amount_not_agreed",
+      "ask": "investor",
+      "mixed": false,
+      "text": "Is the amount asked for \"Repayment under the contract's indemnity for an untrue representation\" right? Only the side asking has given the figure.",
+      "affects": [
+        "warranty_fallback"
+      ]
+    },
+    {
+      "id": "merits:fraud_inside",
+      "state": "not_decided_here",
+      "ask": "whoever decides the dispute",
+      "mixed": true,
+      "text": "Does the rest of the claim \"A representation in the signed agreements was false\" succeed (for example reliance and the amount)? Nothing encoded defeats it, and the rest is not decided here.",
+      "affects": [
+        "fraud_inside",
+        "warranty_fallback"
+      ]
+    }
+  ],
+  "questions_without_effect": [],
+  "proposal": {
+    "kind": "conditional",
+    "branches": [
+      {
+        "claims": {
+          "fraud_inside": "holds",
+          "warranty_fallback": "not_needed"
+        },
+        "labels": {
+          "fraud_inside": "holds",
+          "warranty_fallback": "not_needed"
+        },
+        "owed": {
+          "cash_to_founder_cents": 25000000,
+          "cash_from_founder_cents": 0,
+          "net_cash_to_founder_cents": 25000000,
+          "retained_vested_shares": 0,
+          "repurchased_vested_shares": 0,
+          "accelerated_unvested_shares": 0
+        },
+        "owed_notes": [],
+        "amount_to_be_decided": [],
+        "package": {
+          "cash_company_to_founder_cents": 25000000,
+          "cash_founder_to_company_cents": 0,
+          "founder_vested_shares_retained": 0,
+          "founder_vested_shares_repurchased": 0,
+          "founder_unvested_shares_accelerated": 0,
+          "founder_unvested_shares_forfeited": 0,
+          "treasury_returned_shares": 0,
+          "warrant_extension_months": 0
+        },
+        "lean": {
+          "run": true,
+          "certified": true,
+          "reason": "Lean certified the settlement",
+          "proof_sha256": "0b5185bc9a2e76cb23e32e3ce2f35631204b253584fb1bebc23017958ba02062",
+          "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe"
+        },
+        "swap": null,
+        "when": {
+          "fraud_inside": "holds",
+          "warranty_fallback": "not_needed"
+        }
+      },
+      {
+        "claims": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "holds"
+        },
+        "labels": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "holds_in_full"
+        },
+        "owed": {
+          "cash_to_founder_cents": 25000000,
+          "cash_from_founder_cents": 0,
+          "net_cash_to_founder_cents": 25000000,
+          "retained_vested_shares": 0,
+          "repurchased_vested_shares": 0,
+          "accelerated_unvested_shares": 0
+        },
+        "owed_notes": [
+          "Repayment under the contract's indemnity for an untrue representation: the contract's threshold and cap are not applied, because on these answers the giver knew the representation was false."
+        ],
+        "amount_to_be_decided": [],
+        "package": {
+          "cash_company_to_founder_cents": 25000000,
+          "cash_founder_to_company_cents": 0,
+          "founder_vested_shares_retained": 0,
+          "founder_vested_shares_repurchased": 0,
+          "founder_unvested_shares_accelerated": 0,
+          "founder_unvested_shares_forfeited": 0,
+          "treasury_returned_shares": 0,
+          "warrant_extension_months": 0
+        },
+        "lean": {
+          "run": true,
+          "certified": true,
+          "reason": "Lean certified the settlement",
+          "proof_sha256": "0b5185bc9a2e76cb23e32e3ce2f35631204b253584fb1bebc23017958ba02062",
+          "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe"
+        },
+        "swap": null,
+        "when": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "holds_in_full"
+        }
+      },
+      {
+        "claims": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "holds"
+        },
+        "labels": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "holds"
+        },
+        "owed": {
+          "cash_to_founder_cents": 20000000,
+          "cash_from_founder_cents": 0,
+          "net_cash_to_founder_cents": 20000000,
+          "retained_vested_shares": 0,
+          "repurchased_vested_shares": 0,
+          "accelerated_unvested_shares": 0
+        },
+        "owed_notes": [
+          "Repayment under the contract's indemnity for an untrue representation: $250,000 comes to $200,000 under the contract's indemnity threshold and cap."
+        ],
+        "amount_to_be_decided": [],
+        "package": {
+          "cash_company_to_founder_cents": 20000000,
+          "cash_founder_to_company_cents": 0,
+          "founder_vested_shares_retained": 0,
+          "founder_vested_shares_repurchased": 0,
+          "founder_unvested_shares_accelerated": 0,
+          "founder_unvested_shares_forfeited": 0,
+          "treasury_returned_shares": 0,
+          "warrant_extension_months": 0
+        },
+        "lean": {
+          "run": true,
+          "certified": true,
+          "reason": "Lean certified the settlement",
+          "proof_sha256": "bfbbfac570e015d657ce2a45ba832da679345da21f217b41b0a62d4999ff3190",
+          "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe"
+        },
+        "swap": null,
+        "when": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "holds"
+        }
+      },
+      {
+        "claims": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "fails"
+        },
+        "labels": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "fails"
+        },
+        "owed": {
+          "cash_to_founder_cents": 0,
+          "cash_from_founder_cents": 0,
+          "net_cash_to_founder_cents": 0,
+          "retained_vested_shares": 0,
+          "repurchased_vested_shares": 0,
+          "accelerated_unvested_shares": 0
+        },
+        "owed_notes": [],
+        "amount_to_be_decided": [],
+        "package": {
+          "cash_company_to_founder_cents": 0,
+          "cash_founder_to_company_cents": 0,
+          "founder_vested_shares_retained": 0,
+          "founder_vested_shares_repurchased": 0,
+          "founder_unvested_shares_accelerated": 0,
+          "founder_unvested_shares_forfeited": 0,
+          "treasury_returned_shares": 0,
+          "warrant_extension_months": 0
+        },
+        "lean": {
+          "run": true,
+          "certified": true,
+          "reason": "Lean certified the settlement",
+          "proof_sha256": "6ade98882d34e4720fa5b3d123e6af1cebb0a5b8c6069091e01f063b0de2eb50",
+          "model_sha256": "03e6a831032f6799da36a23c761655f123a64a0ca273e00b086208a4e161b8fe"
+        },
+        "swap": null,
+        "when": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "fails"
+        }
+      },
+      {
+        "claims": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "amount_open"
+        },
+        "labels": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "amount_open"
+        },
+        "owed": {
+          "cash_to_founder_cents": 0,
+          "cash_from_founder_cents": 0,
+          "net_cash_to_founder_cents": 0,
+          "retained_vested_shares": 0,
+          "repurchased_vested_shares": 0,
+          "accelerated_unvested_shares": 0
+        },
+        "owed_notes": [],
+        "amount_to_be_decided": [
+          {
+            "name": "Repayment under the contract's indemnity for an untrue representation",
+            "claimant": "founder"
+          }
+        ],
+        "when": {
+          "fraud_inside": "fails",
+          "warranty_fallback": "amount_open"
+        }
+      }
+    ],
+    "range": {
+      "net_cash_to_founder_cents": [
+        0,
+        25000000
+      ],
+      "retained_vested_shares": [
+        0,
+        0
+      ],
+      "accelerated_unvested_shares": [
+        0,
+        0
+      ]
+    },
+    "range_is_a_floor_somewhere": true,
+    "fee_shifting_term_in_contract": true,
+    "declared": {
+      "founder": {
+        "share_value_cents": 150,
+        "arbitration_cost_cents": 1000000,
+        "warrant_extension_value_per_month_cents": 0
+      },
+      "investor": {
+        "share_cost_cents": 150,
+        "arbitration_cost_cents": 1000000,
+        "warrant_extension_cost_per_month_cents": 0
+      }
+    },
+    "shares_in_play": false,
+    "not_counted": []
+  },
+  "not_handled": [
+    "A claim that a material adverse effect excuses a payment or a closing (the rule is in the rule graph, but this dispute form has no slot for it).",
+    "Any claim by the Company or the Investors for fraud.",
+    "Documents and other evidence, and who bears the burden of proof. Only what the agreed facts and the two statements say is used.",
+    "Conditions on payment such as a release, interest, tax, corporate approvals, securities laws, time limits for bringing a claim, and employment law outside Delaware.",
+    "Breach of an express promise to negotiate, fiduciary-duty claims, statutory employment claims, and anything not listed as a kind of claim above.",
+    "Claims neither side's statement raises. The flow does not search for them.",
+    "Who on the Investor side pays. Cash owed to the Founder is treated as coming from the dispute escrow and is capped at its balance, whoever owes it.",
+    "The price the Company pays to take back unvested shares that do not vest. Where the Founder's employment has ended, those shares are treated as returning to the Company."
+  ],
+  "decided_by_a_person": [],
+  "question_texts": {
+    "seller_knew_falsity_or_seller_itself_lied": "The side that gave that representation knew it was false when it was given.",
+    "founder_loss_incurred": "The Founder suffered a loss because that representation was false.",
+    "amount:warranty_fallback": "Is the amount asked for \"Repayment under the contract's indemnity for an untrue representation\" right? Only the side asking has given the figure.",
+    "merits:fraud_inside": "Does the rest of the claim \"A representation in the signed agreements was false\" succeed (for example reliance and the amount)? Nothing encoded defeats it, and the rest is not decided here."
+  },
+  "possibly_also_raised": []
+}

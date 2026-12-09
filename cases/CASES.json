@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "entry_id": "abry-2006-h1-anti-reliance",
+      "case_name": "ABRY Partners V, L.P. v. F & W Acquisition LLC",
+      "citation": "891 A.2d 1032 (Del. Ch. 2006)",
+      "court": "Delaware Court of Chancery",
+      "decision_date": "2006-02-14",
+      "source_file": "cases/SOURCES/abry_partners_891_A2d_1032.json",
+      "source_url": "https://static.case.law/a2d/891/cases/1032-01.json",
+      "source_sha256": "0e2840cd29ff5de5618a24ac0be4312e2ee77fb40ea0954ce5c1aaf861fa8983",
+      "verbatim_quote": "parties can protect themselves against unfounded fraud claims through explicit anti-reliance language.",
+      "voice": "holding",
+      "relation_strength": "bars_claim",
+      "doctrinal_topic": "anti_reliance_bars_extra_contractual_fraud",
+      "required_elements": [
+        "explicit_anti_reliance_clause",
+        "claim_rests_on_statement_outside_four_corners"
+      ],
+      "bars_claim_types": [
+        "extra_contractual_fraud"
+      ],
+      "notes": "Majority (Strine, V.C.). The Buyer conceded and the court held it to its non-reliance promise; rescission claim proceeded only on representations inside the Stock Purchase Agreement. A standard integration clause WITHOUT explicit anti-reliance language does not bar extra-contractual fraud (Kronenberg line, discussed in the same opinion)."
+    },
+    {
+      "entry_id": "abry-2006-h2-intentional-contractual-fraud",
+      "case_name": "ABRY Partners V, L.P. v. F & W Acquisition LLC",
+      "citation": "891 A.2d 1032 (Del. Ch. 2006)",
+      "court": "Delaware Court of Chancery",
+      "decision_date": "2006-02-14",
+      "source_file": "cases/SOURCES/abry_partners_891_A2d_1032.json",
+      "source_url": "https://static.case.law/a2d/891/cases/1032-01.json",
+      "source_sha256": "0e2840cd29ff5de5618a24ac0be4312e2ee77fb40ea0954ce5c1aaf861fa8983",
+      "verbatim_quote": "the public policy of this State will not permit the Seller to insulate itself from the possibility that the sale would be rescinded if the Buyer can show either: 1) that the Seller knew that the Company’s contractual representations and warranties were false; or 2) that the Seller itself, lied to the Buyer about a contractual representation and warranty.",
+      "voice": "holding",
+      "relation_strength": "necessary",
+      "doctrinal_topic": "intentional_contractual_fraud_nonwaivable_public_policy",
+      "required_elements": [
+        "false_representation_within_contract",
+        "seller_knew_falsity_or_seller_itself_lied"
+      ],
+      "bars_claim_types": [],
+      "notes": "Delaware public-policy carve-out: exclusive-remedy / liability caps cannot shield a party's own intentional false representations made within the contract. Preserves intentional_contractual_fraud; required elements are necessary (scienter of the seller itself)."
+    },
+    {
+      "entry_id": "abry-2006-d1-self-investigation",
+      "case_name": "ABRY Partners V, L.P. v. F & W Acquisition LLC",
+      "citation": "891 A.2d 1032 (Del. Ch. 2006)",
+      "court": "Delaware Court of Chancery",
+      "decision_date": "2006-02-14",
+      "source_file": "cases/SOURCES/abry_partners_891_A2d_1032.json",
+      "source_url": "https://static.case.law/a2d/891/cases/1032-01.json",
+      "source_sha256": "0e2840cd29ff5de5618a24ac0be4312e2ee77fb40ea0954ce5c1aaf861fa8983",
+      "verbatim_quote": "The level of self-investigation expected from a seller, to me, seems to be a more legitimate subject for bargaining than whether the seller can insulate itself from liability for lies.",
+      "voice": "dicta",
+      "relation_strength": "not_decided",
+      "doctrinal_topic": "bargaining_over_seller_diligence",
+      "required_elements": [],
+      "bars_claim_types": [],
+      "notes": "Policy aside by the Vice Chancellor explaining the rationale; not the operative rule. Must carry zero weight as binding authority."
+    },
+    {
+      "entry_id": "nemec-2010-h1-express-right",
+      "case_name": "Nemec v. Shrader",
+      "citation": "991 A.2d 1120 (Del. 2010)",
+      "court": "Delaware Supreme Court",
+      "decision_date": "2010-04-06",
+      "source_file": "cases/SOURCES/nemec_v_shrader_991_A2d_1120.json",
+      "source_url": "https://static.case.law/a2d/991/cases/1120-01.json",
+      "source_sha256": "596134bd3769ae1a9ad5c8fc34ef73d49043f1515b815d3fcb928cea182fbafa",
+      "verbatim_quote": "The implied covenant will not infer language that contradicts a clear exercise of an express contractual right.",
+      "voice": "holding",
+      "relation_strength": "bars_claim",
+      "doctrinal_topic": "implied_covenant_cannot_override_express_right",
+      "required_elements": [
+        "express_contractual_right_exercised_per_terms"
+      ],
+      "bars_claim_types": [
+        "implied_covenant_override_express_right"
+      ],
+      "notes": "Majority (Steele, C.J., Holland and Ridgely, JJ.). Booz Allen's exercise of its express stock-redemption right before a sale could not be attacked through the implied covenant. Direct analogue to an express founder-share repurchase/call right."
+    },
+    {
+      "entry_id": "nemec-2010-x1-jacobs-dissent",
+      "case_name": "Nemec v. Shrader",
+      "citation": "991 A.2d 1120 (Del. 2010)",
+      "court": "Delaware Supreme Court",
+      "decision_date": "2010-04-06",
+      "source_file": "cases/SOURCES/nemec_v_shrader_991_A2d_1120.json",
+      "source_url": "https://static.case.law/a2d/991/cases/1120-01.json",
+      "source_sha256": "596134bd3769ae1a9ad5c8fc34ef73d49043f1515b815d3fcb928cea182fbafa",
+      "verbatim_quote": "The grant of an unqualified contractual right is not, nor can it be, a green light that authorizes the right holder to exercise its power in an arbitrary or unreasonable way.",
+      "voice": "dissent",
+      "relation_strength": "not_decided",
+      "doctrinal_topic": "implied_covenant_limits_arbitrary_exercise_of_express_right",
+      "required_elements": [],
+      "bars_claim_types": [],
+      "notes": "Dissent (Jacobs, J., joined by Berger, J.). Not the law of the case; a claim citing only this passage must prune to zero weight."
+    },
+    {
+      "entry_id": "siga-2013-h1-integrated-contract-bars-estoppel",
+      "case_name": "SIGA Technologies, Inc. v. PharmAthene, Inc.",
+      "citation": "67 A.3d 330 (Del. 2013)",
+      "court": "Delaware Supreme Court",
+      "decision_date": "2013-05-24",
+      "source_file": "cases/SOURCES/siga_v_pharmathene_67_A3d_330.json",
+      "source_url": "https://static.case.law/a3d/67/cases/0330-01.json",
+      "source_sha256": "222f3acef8e9c712d82e1052e7825d61b0670bc0cd28b41ebe138d8d467f8783",
+      "verbatim_quote": "Promissory estoppel does not apply, however, where a fully integrated, enforceable contract governs the promise at issue.",
+      "voice": "holding",
+      "relation_strength": "bars_claim",
+      "doctrinal_topic": "integrated_contract_bars_promissory_estoppel_on_term_sheet_promise",
+      "required_elements": [
+        "fully_integrated_enforceable_contract",
+        "contract_governs_the_promise_at_issue"
+      ],
+      "bars_claim_types": [
+        "pre_signing_term_sheet_promise"
+      ],
+      "notes": "Majority (Steele, C.J.). Substitute anchor for ev3, Inc. v. Lesh, 114 A.3d 527 (Del. 2014): A.3d vol. 114 is absent from the CAP static archive (HTTP 404) and other hosts returned 403 bot gates, which were not bypassed. Involves an unsigned term sheet footed 'Non Binding Terms'."
+    },
+    {
+      "entry_id": "siga-2013-h2-term-sheet-good-faith",
+      "case_name": "SIGA Technologies, Inc. v. PharmAthene, Inc.",
+      "citation": "67 A.3d 330 (Del. 2013)",
+      "court": "Delaware Supreme Court",
+      "decision_date": "2013-05-24",
+      "source_file": "cases/SOURCES/siga_v_pharmathene_67_A3d_330.json",
+      "source_url": "https://static.case.law/a3d/67/cases/0330-01.json",
+      "source_sha256": "222f3acef8e9c712d82e1052e7825d61b0670bc0cd28b41ebe138d8d467f8783",
+      "verbatim_quote": "We reaffirm that where parties agree to negotiate in good faith in accordance with a term sheet, that obligation to negotiate in good faith is enforceable.",
+      "voice": "holding",
+      "relation_strength": "sufficient_on_case_facts",
+      "doctrinal_topic": "express_agreement_to_negotiate_term_sheet_in_good_faith_enforceable",
+      "required_elements": [
+        "express_binding_agreement_to_negotiate_in_good_faith",
+        "term_sheet_incorporated_by_reference"
+      ],
+      "bars_claim_types": [],
+      "notes": "Counter-weight to siga-2013-h1: a term-sheet promise is enforceable as CONTRACT only where a binding agreement expressly obliges good-faith negotiation; it does not revive non-binding term-sheet economics as a stand-alone claim."
+    },
+    {
+      "entry_id": "hexion-2008-h1-mae-durational",
+      "case_name": "Hexion Specialty Chemicals, Inc. v. Huntsman Corp.",
+      "citation": "965 A.2d 715 (Del. Ch. 2008)",
+      "court": "Delaware Court of Chancery",
+      "decision_date": "2008-09-29",
+      "source_file": "cases/SOURCES/hexion_v_huntsman_965_A2d_715.json",
+      "source_url": "https://static.case.law/a2d/965/cases/0715-01.json",
+      "source_sha256": "beddfa7a72617ff40610f8542d8e3c93aee10d6b87cc13512c92d190622f9b91",
+      "verbatim_quote": "The important consideration therefore is whether there has been an adverse change in the target’s business that is consequential to the company’s long-term earnings power over a commercially reasonable period, which one would expect to be measured in years rather than months. A buyer faces a heavy burden when it attempts to invoke a material adverse effect clause in order to avoid its obligation to close.",
+      "voice": "holding",
+      "relation_strength": "bars_claim",
+      "doctrinal_topic": "material_adverse_effect_high_durational_threshold",
+      "required_elements": [
+        "adverse_change_consequential_to_long_term_earnings",
+        "durationally_significant_measured_in_years",
+        "invoking_party_bears_burden"
+      ],
+      "bars_claim_types": [
+        "material_adverse_effect_excuse"
+      ],
+      "notes": "Majority (Lamb, V.C.). Held no MAE occurred. Bars MAE excuses based on short-term earnings dips. Akorn, Inc. v. Fresenius Kabi AG, 198 A.3d 724 (Del. 2018) appears in CAP only as a one-line table affirmance with no opinion text, so Hexion is used as the MAE anchor."
+    },
+    {
+      "entry_id": "hexion-2008-r1-industry-carveout-reserved",
+      "case_name": "Hexion Specialty Chemicals, Inc. v. Huntsman Corp.",
+      "citation": "965 A.2d 715 (Del. Ch. 2008)",
+      "court": "Delaware Court of Chancery",
+      "decision_date": "2008-09-29",
+      "source_file": "cases/SOURCES/hexion_v_huntsman_965_A2d_715.json",
+      "source_url": "https://static.case.law/a2d/965/cases/0715-01.json",
+      "source_sha256": "beddfa7a72617ff40610f8542d8e3c93aee10d6b87cc13512c92d190622f9b91",
+      "verbatim_quote": "the court need not reach the question of whether Huntsman’s performance has been disproportionately worse than the chemical industry taken as a whole.",
+      "voice": "expressly_reserved",
+      "relation_strength": "not_decided",
+      "doctrinal_topic": "mae_disproportionate_industry_carveout",
+      "required_elements": [],
+      "bars_claim_types": [],
+      "notes": "Expressly reserved: the disproportionate-effect industry carve-out question was not decided."
+    },
+    {
+      "entry_id": "central-2011-r1-notice-condition-reserved",
+      "case_name": "Central Mortgage Co. v. Morgan Stanley Mortgage Capital Holdings LLC",
+      "citation": "27 A.3d 531 (Del. 2011)",
+      "court": "Delaware Supreme Court",
+      "decision_date": "2011-08-18",
+      "source_file": "cases/SOURCES/central_mortgage_v_morgan_stanley_27_A3d_531.json",
+      "source_url": "https://static.case.law/a3d/27/cases/0531-01.json",
+      "source_sha256": "82132b27010a90ecc8ef65f3825a96973d06d86fd7a1c2a359e858e79b7b82d1",
+      "verbatim_quote": "To reiterate, at this stage, we make no judgment on the substantive adequacy of the notice. We also decline to address CMC’s alternative claim that under New York law the notice provision is not a condition precedent to filing suit.",
+      "voice": "expressly_reserved",
+      "relation_strength": "not_decided",
+      "doctrinal_topic": "notice_provision_as_condition_precedent_reserved",
+      "required_elements": [],
+      "bars_claim_types": [],
+      "notes": "Delaware Supreme Court (Steele, C.J.) applying New York law at the pleading stage; it expressly declines to decide whether the notice-and-cure provision is a condition precedent. Must not be cited as a holding either way."
+    },
+    {
+      "entry_id": "kuratle-2013-h1-notice-and-cure",
+      "case_name": "Kuratle Contracting, Inc. v. Linden Green Condominium Association",
+      "citation": "C.A. No. N12C-03-079 MJB (Del. Super. Ct. Nov. 19, 2013)",
+      "court": "Delaware Superior Court",
+      "decision_date": "2013-11-19",
+      "source_file": "cases/SOURCES/kuratle_v_linden_green_N12C-03-079.pdf",
+      "source_url": "https://courts.delaware.gov/opinions/download.aspx?ID=197950",
+      "source_sha256": "4726913dc246b4561e85fe70fda35dacf1e4d9dc115f76ae389a84237223a95d",
+      "verbatim_quote": "Pursuant to Paragraph C-4 of both the 2007 and 2010 Agreements, Linden Green was required to (1) notify Kuratle in writing of any default, (2) specifically identify Kuratle’s conduct that constituted a default, and (3) provide Kuratle with thirty days to cure the identified default.",
+      "voice": "holding",
+      "relation_strength": "necessary",
+      "doctrinal_topic": "written_notice_and_cure_condition_precedent_to_termination",
+      "required_elements": [
+        "written_notice_of_default",
+        "specific_identification_of_default",
+        "cure_period_elapsed_without_cure"
+      ],
+      "bars_claim_types": [
+        "cause_repurchase_forfeiture"
+      ],
+      "notes": "Delaware Superior Court (Brady, J.) granted summary judgment that termination without specific written default notice and the 30-day cure period breached the agreement. Trial-court opinion (persuasive, not binding statewide); property-management contract applied by analogy to for-cause founder termination. Official PDF from courts.delaware.gov; quote verified against the pdftotext sidecar listed in cases/SOURCES/MANIFEST.json (whitespace-normalized match)."
+    }
+  ]
+}

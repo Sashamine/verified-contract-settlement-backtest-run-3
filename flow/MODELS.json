@@ -1,0 +1,32 @@
+{
+  "_how_to_fill": "Copy to flow/MODELS.json. List one model from each of three vendors: two can establish that something is there, but it takes three to establish that something is absent. 'family' is the vendor, one word. 'command' is the exact command, as a list of words, that reads a prompt on standard input and prints the model's answer. The command is stored in every run record, so never put a key in it. Give the models no tools and no web access.",
+  "models": {
+    "gpt-5.4": {
+      "family": "openai",
+      "command": [
+        "python3",
+        "tools/call_model.py",
+        "openrouter",
+        "openai/gpt-5.4"
+      ]
+    },
+    "gemini-3.1-pro": {
+      "family": "google",
+      "command": [
+        "python3",
+        "tools/call_model.py",
+        "openrouter",
+        "google/gemini-3.1-pro-preview"
+      ]
+    },
+    "claude-opus-5-5": {
+      "family": "anthropic",
+      "command": [
+        "python3",
+        "tools/call_model.py",
+        "openrouter",
+        "anthropic/claude-opus-5.5"
+      ]
+    }
+  }
+}

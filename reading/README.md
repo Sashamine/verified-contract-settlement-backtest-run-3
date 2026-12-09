@@ -1,0 +1,178 @@
+# Reading steps, and an experiment on them
+
+Status: an experiment. Nothing here is used by the flow yet, and no lawyer has reviewed it. Two
+independent review agents (one on method, one on Delaware law) attacked each version before it ran.
+
+## Why this exists
+
+Backtest run 2 showed that the rules encoded one case's facts instead of the question courts ask.
+For the implied covenant the question is whether the contract already speaks to the conduct
+complained of. The design in `design/TESTS_AND_PACKS.md` answers that with two reading steps that
+every such test would share. Before building the tests, this experiment checks whether the steps
+work on real text.
+
+- `passages.py`: a text is cut into numbered pieces, mostly sentences (headings and stray footnote
+  numbers are joined to a neighbour). Readers point at passages by number. Two readers point at the
+  same text when their passages share at least half the shorter one. A group of passages needs
+  every pair to do so; a chain of overlaps is not a group.
+- `steps.py`: the two steps and the rules for combining readers.
+  - find: each reader points at what the claim complains of (one short passage, a second only for
+    a separate complaint) and nominates passages of contract wording that might speak to it.
+    Nominating is not voting. An answer that points outside the text is unusable as a whole; a
+    passage that is too long is cut to the limit and counted.
+  - decide: each reader names the one nominated passage that decides the matter (or "none"), then
+    picks one closed answer for every nominated passage: a right on fixed terms; an outcome left to
+    the responding party's decision; a duty to do or not do the very act; a condition the conduct
+    is said to have undermined; not about this. There is no answer for doubt.
+  - combining: a complaint is settled by the contract only when at least two vendors name the same
+    passage as decisive, all three give it the same settling answer, and no vendor read as
+    discretion or a condition any passage that some vendor named as decisive or as defining a word
+    the decisive passage uses. If two vendors read any passage as discretion or a condition, the
+    complaint is `discretion` or `condition`, which never defeats a claim. "No term speaks to it" takes three vendors saying "none". Everything else is
+    `interpretation`: named and left to whoever decides. A claim fails only if every thing it
+    complains of is settled; if some are, it is `narrowed`, which is not a fail.
+- `probe.py`: runs the steps and writes `REPORT.json`.
+
+No reader is asked whether a claim succeeds, whether anyone acted in bad faith, or what a court did.
+
+## Version 1, on backtest run 2's opinions (done; those opinions are now used up)
+
+Run by the operator on December 9, 2026 (`reading/runs_pilot`, `reading/runs_probe_1`). Every one of
+114 answers was usable. On all 16 opinions two vendors pointed at the same complaint (chance: 12%).
+No claim the court let go on was marked as failing, but the steps said "fails" for only 2 of 11
+claims dismissed on a contract ground, so that shows nothing. Vendors gave the same answer about a
+relevant passage 41% of the time against 75% needed.
+
+The cause: an answer "unclear", defined as "careful readers could differ", was used 28, 16 and 3
+times by the three vendors. It measured each model's guess about other readers, and under the rule
+that any doubt anywhere blocks a result, those guesses about side passages blocked 4 of the 11
+dismissals from settling. Version 2 removes that answer and asks each reader for the one decisive
+passage instead.
+
+Version 2 was designed after seeing those results, on those opinions. So version 2 is tested only on
+opinions nobody here has read: backtest run 3.
+
+## What version 2 runs on
+
+Backtest run 3: a fresh repository made from this kit by the operator, taken through the kit's steps
+1 to 4 only (opinions selected by the rule below, case files, screening, labelling, registration).
+No formalizer is run. What the court did with each claim is worked out by the kit's own rules from
+its labellers, who read only the court's analysis; the reading steps see only the background. The
+registration freezes this code, so the experiment is run from that repository's own copy, and its
+records are kept outside it.
+
+**Selection rule, fixed before looking at any outcome.** Written rulings on a motion to dismiss,
+decided from 2026-09-28 to 2026-12-09, by a United States District Court or Court of Appeals,
+deciding an implied-covenant count under Delaware law; not one of backtest run 2's opinions; at
+least 8,000 characters, with distinct background and analysis headings. Every opinion the search
+returns that meets the rule goes in. The start date is the latest vendor training cutoff in
+`backtest/MODELS.json` (2026-06-30) plus the kit's 90-day buffer, so no vendor can have seen these
+rulings. Delaware's own courts for that period were used up by run 2, so federal courts applying
+Delaware law are the only fresh source; their rulings predict Delaware law rather than make it,
+which matters for the law but not for whether the reading works. If the rule yields fewer than 12
+implied-covenant claims with an agreed ruling, the end date moves forward a month at a time, with a
+fresh registration (`register --supersede`) before any reading is made.
+
+Federal courts tend to dismiss implied-covenant counts as duplicative briefly, often without quoting
+the term (the legal reviewer, from memory). So on these rulings "caught" will understate what the
+reading can do, and a dismissal the steps leave open is weak evidence of a miss. A wrong fail against
+a federal survival remains a clear error. Results are reported by court, and run 3's "caught" is
+never pooled with run 2's. Separating dismissals that rest on a quoted or paraphrased term from bare
+duplication would need a labeller field the kit does not have; it is not done here.
+
+Only claims decided after every vendor's cutoff plus the buffer count toward the conclusions (the
+selection rule makes that all of them); any other is reported only. Only implied-covenant claims
+count. Promissory estoppel is not read at all in run 3: version 1 showed the steps do not work for
+it, and it is to be redesigned around whether a binding contract governs the subject of the promise
+rather than a quoted term.
+
+The kit's `register` refuses a model list with no formalizer. One model is marked as formalizer to
+satisfy it; no formalizer run is made, and the kit's own score (which would report those runs
+missing) is not used for anything here.
+
+## What the numbers are for, written before any version-2 run
+
+| Question | Rule | If it goes the wrong way |
+|---|---|---|
+| Do the steps mark as failing a claim the court let go on? | No wrong fail among the surviving claims. It only counts if at least 2 surviving claims reached the second step and the steps said "fails" for at least 3 claims a court dismissed on a contract ground. Otherwise "cannot say". | The "fails" branch cannot rest on readers alone. It would need the responding party to point at the term and the claimant not to contest it. |
+| Do vendors agree which passage decides the matter? | Leaving out items where all three say "none" (reported separately): and items with fewer than three nominated passages (also reported), the share of items where every complaint has a passage two vendors name as decisive must beat the chance figure (each reader picking at random among that item's passages and "none") by 25 points. At least 8 items, else "cannot say". | The readers are not finding the same clause; nominating and deciding must be redesigned before any test rests on them. |
+| Do vendors read the decisive passage the same way? | All three give the same answer on at least 75% of agreed decisive passages. At least 8 such passages, else "cannot say". | The closed answers are not closed enough. This measure is taken only on passages two readers already picked, which are likely the clearest, and with no answer for doubt; it is not comparable with version 1's 41%. |
+| Do vendors point at the same complaint, beyond chance? | Two vendors' main passages point at the same text on a share of items at least 30 points above chance. | Readers cannot find the complaint in an opinion's background. |
+| Is the run usable at all? | Three vendors, and no vendor with more than 10% unusable answers. | The run is void and is reported only. |
+
+Reported with no rule: the version-1 measure (all three agreeing about every passage some vendor
+thought relevant), for comparison; how many dismissals on a contract ground the steps catch and what
+the rest came out as; claims that settled although one vendor read another passage as discretion
+or a condition; which vendors could have seen each opinion in training.
+
+Passing the first rule is not evidence that the "fails" branch is safe: a handful of claims cannot
+bound an error rate. Failing it is evidence that it is not. With perhaps 3 to 6 surviving claims,
+"cannot say" is a likely and acceptable answer to it.
+
+Also reported: how often three readers picked "none" although they read some passage the same
+settling way (the result is then `no_term`, which is open).
+
+## Predictions recorded before the version-1 run
+
+The legal reviewer predicted, for the claims the court let go on:
+
+- de_ch_396280: no wrong fail; votes split between discretion and condition.
+- de_ch_397170: under the first wording, a wrong fail, because duties to negotiate and to take
+  further action would be read as duties about the conduct. The `condition` answer and the narrower
+  `requires_or_forbids` were added for that. Under the final wording: no wrong fail, at worst
+  `narrowed`. Run 2 recorded that the contract bar was not raised in this case; it is kept in
+  because the court still let the claim go on.
+- de_sup_391420: no wrong fail; the payment criterion reads as a condition.
+
+The practice dispute written as a Nemec case has a clause putting the timing of the repurchase "within
+the sole discretion of the Company". The legal reviewer puts about 70% on a Delaware court finding no
+gap there and 30% on a discretion that must be used in good faith. So its expected answer is
+contested, and `discretion` would not be a reading error.
+
+## Running it
+
+On the run-3 repository after registration, from that repository's root, with `--out` outside it:
+
+    python3 -m reading.probe run --pilot --source kit --backtest-root . --out <outside>/runs_v2_pilot
+    python3 -m reading.probe plan --source kit --backtest-root .
+    python3 -m reading.probe run --source kit --backtest-root . --out <outside>/runs_v2_run3
+
+The pilot uses only opinions the kit's blinding checks left out, and reports only whether answers are
+usable. It needs at least two; if the kit left out fewer, run the pilot instead on backtest run 2's
+two left-out opinions (`--source run2 --pilot`, which are used up as evidence anyway). If any vendor
+is above 10% unusable in the pilot, stop.
+
+The experiment refuses to run if the repository is not registered, if any code file differs from
+what was registered, if the code being run is not that repository's own, if `--models-file` is
+given, or if any recorded read is stamped before the registration. Because those stamps are written
+by the machine that makes the reads, the registration is also committed, pushed and its hash posted
+publicly before the first read. A recorded read is never made again, and only the first recorded
+read of each prompt by each model counts. The operator runs the models and never answers a prompt.
+
+`--source run2` still runs on backtest run 2's report, for checking the code. Its results are not
+evidence about version 2.
+
+## Known limits
+
+- An opinion's background is written by a court that knows the outcome, and it may not quote the
+  contract term that mattered. In most of these backgrounds the implied-covenant claim is named in
+  one or two sentences, so readers must infer what it complains of.
+- A wrong number cannot be detected directly. It shows up as disagreement, or as "not about this"
+  when the passage is put back in front of the readers.
+- Cutting into pieces is mechanical. Footnote text from the PDF sits between sentences, and a few
+  pieces hold a whole list of terms.
+- "Everyone points at the top of the text" would count as pointing at the same complaint.
+- Both sides nominating terms, which the design calls for, is not part of this experiment.
+- Not handled by these answers: a right on fixed terms used to defeat a benefit already earned
+  (the legal reviewer cites Pressman, from memory), and a promise made after signing that varies a
+  term, which would read as `governs`.
+- Three vendors must match for anything to settle, so the steps will leave many claims open that a
+  court dismissed. That is the intended direction of error.
+- Version 2 lets a complaint settle although one vendor read as discretion or a condition a passage
+  that nobody named as decisive or as relied on. Such cases are listed in the report.
+- On de_ch_397170 (version 1) all three readers marked duties to negotiate and to take further
+  action as `requires_or_forbids` for conduct the court treated as undermining a landlord's consent.
+  The legal reviewer reads that as the misreading the narrowed wording was meant to stop; the claim
+  was saved by the combining rules, not the reading.
+- The kit's labellers name a ground from a fixed list that mirrors the old rules. Only the
+  disposition and whether the ground is a contract ground are used here.

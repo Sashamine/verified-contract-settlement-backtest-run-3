@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0",
+  "description": "Attestations that a precedent entry's encoded proposition (voice, relation, topic, elements, barred claim types) actually follows from its pinned quote. An entry counts as attested when at least one lawyer, or at least two distinct models, record verdict 'supports' against the entry's current proposition_sha256 and nobody records 'does_not_support'. Editing an entry changes its proposition_sha256 and voids earlier attestations.",
+  "attestations": []
+}

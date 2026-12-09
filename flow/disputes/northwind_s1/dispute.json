@@ -1,0 +1,32 @@
+{
+  "dispute_id": "northwind_s1",
+  "title": "Lin v. Northwind Analytics, Inc. and Halcyon Ventures Fund III, L.P. (change-of-control separation)",
+  "parties": {
+    "founder": "Avery Lin",
+    "investor": "Halcyon Ventures Fund III, L.P. and Northwind Analytics, Inc."
+  },
+  "founder_employment_ended": true,
+  "agreed_numbers": {
+    "total_company_shares_before": 1000000,
+    "other_shareholders_shares": 900000,
+    "founder_vested_shares": 80000,
+    "founder_unvested_shares": 20000,
+    "repurchase_cost_per_share_cents": 10,
+    "company_escrow_cash_cents": 90000000,
+    "series_a_senior_pref_cents": 200000000,
+    "days_since_closing": 240,
+    "max_warrant_extension_months": 12
+  },
+  "declared": {
+    "founder": {
+      "share_value_cents": 60,
+      "arbitration_cost_cents": 1000000,
+      "warrant_extension_value_per_month_cents": 100000
+    },
+    "investor": {
+      "share_cost_cents": 350,
+      "arbitration_cost_cents": 1000000,
+      "warrant_extension_cost_per_month_cents": 5000
+    }
+  }
+}

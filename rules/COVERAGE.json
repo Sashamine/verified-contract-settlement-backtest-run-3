@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "description": "What the rule graph has and has not been taught, per claim type. A claim type with no entry here is reported NOT_ASSESSED: the engine must not read the absence of a barring rule as permission. 'doctrine_partial' means some doctrine is encoded and more is known to be missing. 'contract_terms_only' means the engine checks the contract's own conditions and no case law.",
+  "review_note": "Levels are declared by the builders and have not been reviewed by counsel.",
+  "claim_types": {
+    "extra_contractual_fraud": {
+      "level": "doctrine_partial"
+    },
+    "intentional_contractual_fraud": {
+      "level": "doctrine_partial"
+    },
+    "implied_covenant_override_express_right": {
+      "level": "doctrine_partial"
+    },
+    "pre_signing_term_sheet_promise": {
+      "level": "doctrine_partial",
+      "known_unmodeled": [
+        "breach of an express agreement to negotiate in good faith (a contract claim, not this claim type)"
+      ]
+    },
+    "material_adverse_effect_excuse": {
+      "level": "doctrine_partial"
+    },
+    "cause_repurchase_forfeiture": {
+      "level": "doctrine_partial"
+    },
+    "wrongful_termination_acceleration": {
+      "level": "contract_terms_only"
+    },
+    "indemnity_breach_reimbursement": {
+      "level": "contract_terms_only"
+    }
+  }
+}

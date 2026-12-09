@@ -1,0 +1,8 @@
+{
+  "_how_to_fill": "Copy to flow/MODELS.json. List one model from each of three vendors: two can establish that something is there, but it takes three to establish that something is absent. 'family' is the vendor, one word. 'command' is the exact command, as a list of words, that reads a prompt on standard input and prints the model's answer. The command is stored in every run record, so never put a key in it. Give the models no tools and no web access.",
+  "models": {
+    "example-model-a": {"family": "vendora", "command": ["python3", "tools/call_model.py", "vendora/example-model-a"]},
+    "example-model-b": {"family": "vendorb", "command": ["python3", "tools/call_model.py", "vendorb/example-model-b"]},
+    "example-model-c": {"family": "vendorc", "command": ["python3", "tools/call_model.py", "vendorc/example-model-c"]}
+  }
+}
