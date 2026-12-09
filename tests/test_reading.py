@@ -260,9 +260,9 @@ class Fx:
     stand-in models whose prepared answers live in one file."""
 
     def __init__(self, tmp: str, disposition: str = "survived", ground: str | None = None, flags: list | None = None,
-                 alpha_cutoff: str | None = "2026-01-01") -> None:
+                 alpha_cutoff: str | None = "2026-01-01", gamma_cutoff: str | None = "2026-02-28") -> None:
         self.root = Path(tmp)
-        self.alpha_cutoff = alpha_cutoff
+        self.alpha_cutoff, self.gamma_cutoff = alpha_cutoff, gamma_cutoff
         for d in ("backtest/cases", "backtest/opinions", "out"):
             (self.root / d).mkdir(parents=True)
         (self.root / "backtest/opinions/synthetic-1.txt").write_bytes(OPINION.encode())
@@ -285,7 +285,7 @@ class Fx:
         (self.root / "backtest/MODELS.json").write_text(json.dumps({"cutoff_buffer_days": 90, "models": {
             "alpha-1": {"family": "alpha", "training_cutoff": self.alpha_cutoff},
             "beta-1": {"family": "beta", "training_cutoff": "2026-01-31"},
-            "gamma-1": {"family": "gamma", "training_cutoff": "2026-02-28"}}}), encoding="utf-8")
+            "gamma-1": {"family": "gamma", "training_cutoff": self.gamma_cutoff}}}), encoding="utf-8")
         self.answers = self.root / "answers.json"
         self.models = self.root / "models.json"
         self.use(VENDORS)
@@ -452,7 +452,8 @@ class TestProbe(unittest.TestCase):
 
     def test_not_failing_a_surviving_claim_shows_nothing_unless_the_steps_fail_some_claims(self):
         summary = {"vendors": 3, "unusable_answers": {"a": {"share": 0.0}},
-                   "against_court": {"wrong_fails": 0, "surviving_claims_that_reached_the_second_step": 3, "caught": 2},
+                   "against_court": {"wrong_fails": 0, "surviving_claims_that_reached_the_second_step": 3, "caught": 2,
+                                     "surviving_claims_kept_open_only_by_a_vendor_that_may_have_seen_them": []},
                    "decisive": {"items_where_some_passage_was_named": 9, "share": 0.8, "share_expected_by_chance": 0.5,
                                 "agreed_decisive_passages": 8, "share_read_the_same": 0.8},
                    "complaint_pointing": {"opinions": {"share": 0.7, "share_expected_by_chance": 0.2}}}
@@ -517,19 +518,37 @@ class TestProbe(unittest.TestCase):
             probe.main(["plan", "--source", "kit", "--backtest-root", str(kit.root)])
         self.assertIn("not run", str(stop.exception))
 
-    def test_an_opinion_a_vendor_may_have_seen_is_reported_but_does_not_count(self):
-        fx = Fx(self._tmp.name, alpha_cutoff="2026-08-01")
+    def _seen_by(self, **cutoffs) -> tuple[dict, Fx]:
+        fx = Fx(tempfile.mkdtemp(dir=self._tmp.name), **cutoffs)
         for v in VENDORS:
             for item in probe.practice_items():
                 fx.say(v, "find", {"complaint": [], "terms": []}, ref=item.ref)
             fx.say(v, "find", {"complaint": [SPAN(8, 8)], "terms": [SPAN(7, 7)]})
-            fx.say(v, "decide", {"decisive": {"k1": "c1"}, "answers": {"c1": {"k1": "permits_fixed"}}})
-        _, report, _ = fx.run()
+            fx.say(v, "decide", {"decisive": {"k1": "c1"},
+                                 "answers": {"c1": {"k1": "permits_at_discretion" if v == "alpha" else "permits_fixed"}}})
+        return fx.run()[1], fx
+
+    def test_an_opinion_one_vendor_may_have_seen_counts_and_its_lone_dissent_is_reported(self):
+        report, fx = self._seen_by(alpha_cutoff="2026-08-01")
         summary = report["summary"]
         self.assertEqual(fx.row(report)["vendors_that_may_have_seen_the_opinion"], ["alpha"])
+        self.assertEqual(summary["items_that_count"], 1)
+        self.assertEqual(fx.row(report)["result"], "discretion")
+        lone = summary["lone_dissent_on_agreed_decisive_passages"]
+        self.assertEqual(lone["by_vendor"]["alpha"], {"answer_more_settling": 0, "answer_more_open": 1, "answer_other": 0,
+                                                      "decisive_pick": 0, "opening_answer": 1, "relies_on": 0})
+        self.assertEqual(lone["items_each_vendor_may_have_seen"], {"alpha": 1})
+        # alpha alone kept this surviving claim open; had it answered like the others it would fail
+        court = summary["against_court"]
+        self.assertEqual(court["surviving_claims_kept_open_only_by_a_vendor_that_may_have_seen_them"], [fx.item.item_id])
+        self.assertTrue(probe.conclusions(summary, complete=True)["no_wrong_fails"].startswith("cannot say: a surviving"))
+
+    def test_an_opinion_two_vendors_may_have_seen_is_reported_but_does_not_count(self):
+        report, fx = self._seen_by(alpha_cutoff="2026-08-01", gamma_cutoff=None)
+        summary = report["summary"]
+        self.assertEqual(fx.row(report)["vendors_that_may_have_seen_the_opinion"], ["alpha", "gamma"])
         self.assertEqual((summary["items_that_count"], summary["items_reported_only_because_a_vendor_may_have_seen_the_opinion"]), (0, 1))
-        self.assertEqual(summary["against_court"]["wrong_fails"], 0)
-        self.assertEqual(summary["results"]["reported_only"][0]["result"], "fails_no_gap")
+        self.assertEqual(summary["results"]["reported_only"][0]["result"], "discretion")
 
     def test_decisive_agreement_is_measured_against_chance(self):
         self.assertAlmostEqual(probe.decisive_chance(3), 1 - 24 / 64)        # three passages and "none"

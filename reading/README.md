@@ -61,17 +61,36 @@ its labellers, who read only the court's analysis; the reading steps see only th
 registration freezes this code, so the experiment is run from that repository's own copy, and its
 records are kept outside it.
 
-**Selection rule, fixed before looking at any outcome.** Written rulings on a motion to dismiss,
-decided from 2026-09-28 to 2026-12-09, by a United States District Court or Court of Appeals,
-deciding an implied-covenant count under Delaware law; not one of backtest run 2's opinions; at
-least 8,000 characters, with distinct background and analysis headings. Every opinion the search
-returns that meets the rule goes in. The start date is the latest vendor training cutoff in
-`backtest/MODELS.json` (2026-06-30) plus the kit's 90-day buffer, so no vendor can have seen these
-rulings. Delaware's own courts for that period were used up by run 2, so federal courts applying
-Delaware law are the only fresh source; their rulings predict Delaware law rather than make it,
-which matters for the law but not for whether the reading works. If the rule yields fewer than 12
-implied-covenant claims with an agreed ruling, the end date moves forward a month at a time, with a
-fresh registration (`register --supersede`) before any reading is made.
+**Selection rule, fixed before looking at any outcome (revised before any case was added; see
+below).** Written rulings on a motion to dismiss that decide an implied-covenant count under Delaware
+law, at least 8,000 characters, with distinct background and analysis headings, not one of backtest
+run 2's opinions, from either source:
+
+- federal courts (any United States District Court or Court of Appeals) decided 2025-11-30 to
+  2026-12-09, found by the CourtListener opinion search `"implied covenant" AND "Delaware law"`;
+- Delaware's own courts decided 2025-11-30 to 2025-12-31, from the official Delaware courts opinions
+  site with run 2's funnel (Delaware's 2026 opinions were all considered in run 2).
+
+Posture is a filter, not part of the query: only rulings on a motion to dismiss under Rule 12(b)(6)
+or its Delaware equivalent; not 12(c), summary judgment, or a ruling on leave to amend. A Magistrate
+Judge's report is left out unless the docket shows it was adopted.
+
+Every opinion that meets the rule goes in. 2025-11-30 is the second-latest vendor training cutoff in
+`backtest/MODELS.json` (openai, 2025-08-31) plus the kit's 90-day buffer. So at most one vendor
+(anthropic, cutoff 2026-06-30) may have seen any of these rulings. One vendor remembering a ruling
+cannot settle a claim by itself, because settling needs all three. It can keep one open, which would
+make "no wrong fails" look better than it is. So a surviving claim that would have come out as
+failing had that vendor answered like either of the other two makes the wrong-fail question "cannot
+say". The report also shows, per vendor, how often it alone differed from the other two, by channel
+(its answer on the decisive passage, its decisive pick, a discretion or condition answer, passages
+it listed as relied on). Federal rulings predict Delaware law rather than make it, which matters for the law but
+not for whether the reading works.
+
+Why the rule was revised: the first rule (federal only, 2026-09-28 onward, so that no vendor could
+have seen a ruling) returned no federal opinions at all on CourtListener; the operator reported
+counts only, no case was added, and no outcome was looked at. If the revised rule gives fewer than
+8 implied-covenant claims with an agreed ruling, the run stops and is reported as too small; it is
+not widened further, because any earlier ruling would be one two vendors may have seen.
 
 Federal courts tend to dismiss implied-covenant counts as duplicative briefly, often without quoting
 the term (the legal reviewer, from memory). So on these rulings "caught" will understate what the
@@ -80,8 +99,9 @@ a federal survival remains a clear error. Results are reported by court, and run
 never pooled with run 2's. Separating dismissals that rest on a quoted or paraphrased term from bare
 duplication would need a labeller field the kit does not have; it is not done here.
 
-Only claims decided after every vendor's cutoff plus the buffer count toward the conclusions (the
-selection rule makes that all of them); any other is reported only. Only implied-covenant claims
+Only claims that at most one vendor may have seen (decided after the cutoff plus buffer of all
+vendors but one) count toward the conclusions; the selection rule makes that all of them, and any
+other is reported only. Only implied-covenant claims
 count. Promissory estoppel is not read at all in run 3: version 1 showed the steps do not work for
 it, and it is to be redesigned around whether a binding contract governs the subject of the promise
 rather than a quoted term.

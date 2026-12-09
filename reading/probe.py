@@ -65,6 +65,7 @@ THRESHOLDS = {
     "complaint_pointing_margin_over_chance_needed": 0.30,
     "unusable_share_for_one_vendor_that_voids_the_run": 0.10,
     "pilot_items_needed": 2,
+    "vendors_that_may_have_seen_an_opinion_at_most": 1,
 }
 CHANCE_SHIFT = 30      # the chance baseline moves each vendor's passage up to this many pieces either way
 CHANCE_DRAWS = 2000
@@ -345,13 +346,14 @@ def assess(item: Item, vendors: dict[str, str], records: dict) -> dict[str, Any]
     if found["complaints"] and found["candidates"]:
         prompt2 = decide_prompt(item, found)
         decides, decide_notes, decide_missing = _reads("decide", item, prompt2, vendors, records, found)
-        out["decide"] = {"readers": sorted(decides), "notes": decide_notes}
+        out["decide"] = {"readers": sorted(decides), "notes": decide_notes, "answers": decides}
         out["unusable"]["decide"] = sorted(v for v in decide_notes if v not in decides)
         if decide_missing:
             out["todo"] = [("decide", m, prompt2) for m in decide_missing]
             out["state"] = "waiting_for_decide"
             return out
     out["combined"] = combine_decide(item.kind, found, decides)
+    out["fails_without_a_vendor_that_may_have_seen_it"] = fails_without_remembering_vendor(item, found, decides)
     out["result"] = out["combined"]["claim"]
     cells = [c for p in out["combined"]["per_complaint"].values() for c in p["cells"].values()]
     out["reached_the_second_step"] = bool(found["complaints"]) and (
@@ -382,12 +384,74 @@ def _tally(values: list[str]) -> dict[str, int]:
 
 def counts(row: dict[str, Any]) -> bool:
     """Whether a row counts toward the conclusions: an opinion, a scored kind of claim, and decided
-    after every vendor's training cutoff plus the buffer (so no vendor can remember the ruling)."""
+    after the training cutoff plus the buffer of all vendors but at most one. Every result needs all
+    three vendors to agree, so one vendor remembering a ruling cannot settle or open a claim alone;
+    how that vendor's answers differ from the other two is reported."""
     return (row["source"] == "opinion" and row["kind"] in SCORED_KINDS
-            and not row["vendors_that_may_have_seen_the_opinion"])
+            and len(row["vendors_that_may_have_seen_the_opinion"])
+            <= THRESHOLDS["vendors_that_may_have_seen_an_opinion_at_most"])
 
 
 MIN_CANDIDATES_FOR_AGREEMENT = 3   # with fewer passages to choose from, agreement says little
+
+
+def fails_without_remembering_vendor(item: Item, found: dict[str, Any], decides: dict[str, Any]) -> bool:
+    """Whether the claim would come out as failing if a vendor that may have seen the opinion had
+    answered like one of the other two (either one). Used so that a vendor remembering a survival
+    cannot, by keeping a claim open on its own, make "no wrong fails" look better than it is."""
+    for vendor in item.may_have_seen:
+        if vendor not in decides:
+            continue
+        for stand_in in [v for v in decides if v != vendor]:
+            swapped = dict(decides, **{vendor: decides[stand_in]})
+            if combine_decide(item.kind, found, swapped)["claim"] in FAILS:
+                return True
+    return False
+
+
+def lone_dissents(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """For each vendor, how often it alone differed from the other two, by channel: its answer on an
+    agreed decisive passage (more settling or more open), its decisive pick (another passage or
+    "none" where the other two agreed), a discretion or condition answer nobody else gave, and
+    passages it alone listed as relied on. A vendor that may have seen an opinion and remembers how
+    it came out would show up here."""
+    settling = {"permits_fixed", "requires_or_forbids", "governs"}
+    out: dict[str, dict[str, int]] = {}
+    seen_by: dict[str, int] = {}
+
+    def add(vendor: str, key: str) -> None:
+        entry = out.setdefault(vendor, {"answer_more_settling": 0, "answer_more_open": 0, "answer_other": 0,
+                                        "decisive_pick": 0, "opening_answer": 0, "relies_on": 0})
+        entry[key] += 1
+
+    for r in rows:
+        for vendor in r["vendors_that_may_have_seen_the_opinion"]:
+            seen_by[vendor] = seen_by.get(vendor, 0) + 1
+        if "combined" not in r:
+            continue
+        answers = r.get("decide", {}).get("answers", {})
+        for kid, p in r["combined"]["per_complaint"].items():
+            picks = p["decisive_picks"]
+            for vendor, pick in picks.items():
+                others = [x for v, x in picks.items() if v != vendor]
+                if len(others) == 2 and others[0] == others[1] != pick:
+                    add(vendor, "decisive_pick")
+            for cid, cell in p["cells"].items():
+                votes = cell["votes"]
+                for vendor, answer in votes.items():
+                    others = [a for v, a in votes.items() if v != vendor]
+                    if len(others) != 2 or others[0] != others[1] or answer == others[0]:
+                        continue
+                    if answer in ("permits_at_discretion", "condition"):
+                        add(vendor, "opening_answer")
+                    if cid == p["decisive"]:
+                        add(vendor, "answer_more_settling" if answer in settling and others[0] not in settling
+                            else "answer_more_open" if answer not in settling and others[0] in settling else "answer_other")
+            listed = {v: set(d.get("relies_on", {}).get(kid, [])) for v, d in answers.items()}
+            for vendor, mine in listed.items():
+                if mine - set().union(*(x for v, x in listed.items() if v != vendor)):
+                    add(vendor, "relies_on")
+    return {"by_vendor": out, "items_each_vendor_may_have_seen": seen_by}
 
 
 def decisive_chance(candidates: int) -> float:
@@ -492,6 +556,8 @@ def summarize(rows: list[dict[str, Any]], vendors: dict[str, str]) -> dict[str, 
                                   "vendors_that_may_have_seen_the_opinion": r["vendors_that_may_have_seen_the_opinion"]}
                                  for r in survived],
             "wrong_fails": sum(1 for r in survived if r["against_court"] == "wrong_fail"),
+            "surviving_claims_kept_open_only_by_a_vendor_that_may_have_seen_them": [
+                r["item"] for r in survived if r["against_court"] == "ok" and r.get("fails_without_a_vendor_that_may_have_seen_it")],
             "surviving_claims_narrowed": sum(1 for r in survived if r["result"] == "narrowed"),
             "surviving_claims_that_reached_the_second_step": sum(1 for r in survived if r["reached_the_second_step"]),
             "by_court": {name: {"survived": sum(1 for r in survived if (r["court"].get("court") or "") == name),
@@ -507,6 +573,7 @@ def summarize(rows: list[dict[str, Any]], vendors: dict[str, str]) -> dict[str, 
         },
         "thresholds_written_before_any_run": THRESHOLDS,
     }
+    summary["lone_dissent_on_agreed_decisive_passages"] = lone_dissents(scored)
     summary["conclusions"] = conclusions(summary, len(done) == len(rows))
     return summary
 
@@ -526,6 +593,9 @@ def conclusions(summary: dict[str, Any], complete: bool) -> dict[str, Any]:
     out: dict[str, Any] = {"run": "usable"}
     if court["wrong_fails"] > t["wrong_fails_on_surviving_claims_allowed"]:
         out["no_wrong_fails"] = False
+    elif court["surviving_claims_kept_open_only_by_a_vendor_that_may_have_seen_them"]:
+        out["no_wrong_fails"] = ("cannot say: a surviving claim stayed open only because of a vendor that may have "
+                                 "seen the ruling")
     elif court["surviving_claims_that_reached_the_second_step"] < t["surviving_claims_that_must_reach_the_second_step"]:
         out["no_wrong_fails"] = "cannot say: too few surviving claims reached the second step"
     elif court["caught"] < t["contract_ground_dismissals_that_must_be_caught"]:
