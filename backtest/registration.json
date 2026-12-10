@@ -1727,11 +1727,11 @@
     "mechanism/rule_graph.py": "fb18989f65259e53e0bbb05c83abd8613062f8236ca0bd64358e8ef1fd4274d5",
     "mechanism/waterfall.py": "c29afca5b216435fc5bc1383ace80a20f0f9f300b4997644885ecb0e00b6114f",
     "mechanism/zopa_pareto.py": "ce7dace0be70919cfa08bc7a5e78065eb562461c5f52e5ce6e999c3a874f25fb",
-    "reading/README.md": "6d9196c9a0d4751721b7a4272edc5ea101b727c9bc2255e25b59a5e541d8f066",
+    "reading/README.md": "9f46f102b40a986f1648a1471170b9743097443a1d989608d9d7080ba8b982e0",
     "reading/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "reading/passages.py": "26d2dac0dda898b5bf6e5d1d5be08e686010420402c00091d454510f3993c319",
-    "reading/probe.py": "cfb65550552ff63a987b1c5daaf3e7d0ba9ea96024d15618f4f3a718f4c4293a",
-    "reading/steps.py": "09f158b0ff3fffdfc0bc20d1a9cb0e5cb5b2dee2c286542fdaab024315af2f3a",
+    "reading/probe.py": "301d11bb2fbe5d5df90b3ce06b3bb3f63b6055b62ee621da1374e387c8d15e4a",
+    "reading/steps.py": "30d6eb851fa26cff2271e1678d0fbd9b1543dea43694b853e9019548fe8d9e2c",
     "rules/COVERAGE.json": "88444e5ef31d3deb950c78be5c10ce546d872530559cd9ffd410642b41d40875",
     "rules/LEGAL_RULES.json": "456283dc58119e4aad038573bb6502619b2b6439bf779abcb0d767e789c1e917",
     "scripts/make_flow_disputes.py": "dd641a6ab95a3bda444ee8f5dc45add4cd6fafd9634a7f53eab515e28c9ad866",
@@ -1758,7 +1758,7 @@
     "tests/test_model_run.py": "48d3290a0e46154a4e3d1fc11726a55e61efa4e172af359412afbeb90cb675fe",
     "tests/test_multimodel_bakeoff.py": "9c6806f8cf5796e6a38d94ad44ff2872870f0e825e80a1f8b71fbf25babfb512",
     "tests/test_raw_bakeoff.py": "12783456f03b194a7e2a2447c5c17f8b3d86daffdf6e97d38ef6ceaf00d551b8",
-    "tests/test_reading.py": "339934188f6b0ddfeed6cad78dae40c26c8687e254ad4559829d0ab50c04e79c",
+    "tests/test_reading.py": "2010c08022ffac2abaf6f43c59434cdf184a142e51994ef01894b81239969045",
     "tests/test_rule_graph.py": "13b815af290f1558186da9ff53a06163295dcb2080e89ed92624f61d9f2baea1",
     "tests/test_waterfall_and_sealed.py": "c2cfbfa46a6714b328aa1dc14d8ffd70e2dc2c5f58db16a873b6f5799b46be99",
     "tests/test_zopa_pareto.py": "5f8ca0e17adf2c9af8aedba63294bb7954c0c430dd763fdb067909b509e7b395",
@@ -1874,11 +1874,11 @@
   "formalizers": [
     "gpt-5.4"
   ],
-  "generation": 1,
+  "generation": 2,
   "models_sha256": "d3dd60c86b246a2c31f40db6bc45ad9fcf73117811a11b1d0551eaec2bf4d0c2",
   "protocol_sha256": "dc73022bab3c8cc64cd7ca4699e03f04f99ed2820ae68536a844b9c26b323984",
-  "registered_at_utc": "2026-12-10T01:04:09.430075+00:00",
-  "registration_sha256": "40b6b9ae05db6c819e50de7de52d72a841769400da0ceff9309206eeff0f6e60",
+  "registered_at_utc": "2026-12-10T01:34:44.662053+00:00",
+  "registration_sha256": "a074d8dfefbcaa8a60423ef6fcf47b43c15ba041e238462e7fd57ba625bef644",
   "rule_graph_sha256": "fe62437b26d6aa0df0613062ced851ad27e78f0b8c5193c5db2ccd9c1c62d007",
   "run_files": {
     "claude-opus-5-5__05d1b7771fad__20261210010035895507.json": "95ad8b5ec1928b583d9239fe80a50375b9ef819566e8363ffba952c8feb9f373",
@@ -2040,5 +2040,5 @@
   },
   "run_files_not_usable_records": {},
   "runs_other_than_screening_and_labelling": [],
-  "supersedes_file_sha256": null
+  "supersedes_file_sha256": "dd521a186cc8c94bc6200065764e497922033e7717e930ad729250a5a0938a1f"
 }
