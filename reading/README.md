@@ -137,6 +137,52 @@ are drawn when at least 8 implied-covenant claims have agreed rulings. At run 2'
 claims in about eleven months) that is roughly six months. If run 3a shows the readers do not agree,
 run 4 waits for a fixed version and is registered then.
 
+## Run 3a's result, and version 3
+
+Run 3a (December 9, 2026; `reading/runs_v2_3a`) is "cannot say" on agreement: of 26 opinions kept,
+only 9 became items, because the kit kept a claim only if its labellers agreed on what the court
+did, which an agreement run does not need; and only 5 of those had three or more passages to choose
+from. Described, not concluded: two vendors pointed at the same complaint in 9 of 9; all three named
+the same decisive passage, or all said none, in 8 of 9; all three read it the same way in 5 of 9, and
+every split was "a right on fixed terms" against "a right leaving a choice". On one claim the court
+let go on (a redemption right, where the complaint was the choice of assets paid), two vendors read
+the right as fixed, which would have been a wrong fail; the third vendor's dissent kept it open. On
+one earn-out clause that gave the buyer discretion but forbade bad faith, no answer fitted.
+
+Version 3 replaces the single label with four plain questions per passage (is the term about this
+conduct; does it permit, require or forbid, or set a condition; does it leave a choice about the
+conduct; if so, does it say how the choice must be made) and derives the label from the answers. A
+choice with a standard written into the term ("not in bad faith", "reasonably") is a new label that
+settles as `express_term_governs`: the claim, if any, is for breach of that term. The combining rules
+are otherwise unchanged. Version 3 was designed after looking at three of run 3a's nine opinions.
+
+After review, version 3 asks five questions (the fifth: does a written standard apply to the conduct
+complained of, and not just to another decision under the term). "Choice" has one meaning: deciding
+only whether and when to use a right on terms the term fixes is not a choice, nor is choosing how
+many units to take at a fixed price. A limit on what may be chosen, a safe harbour ("deemed in good
+faith once approved") and "sole discretion" are not standards. Version 2 kept every discretion open;
+version 3 lets a choice with an applicable written standard settle as `express_term_governs`. That
+change can only add fails, never remove them; in run 4 such results are reported separately, and a
+report should describe them as "belongs under the express term", not as the claim losing.
+
+**Run 3b, fixed before it is run.** The run-3 repository, re-registered with version 3
+(`register --supersede`; no new screening or labelling). Items: every implied-covenant claim the kit
+carries forward (two labeller families each found exactly one such count), whether or not the
+labellers agree on the ruling, leaving out the nine cases read in run 3a
+(`--exclude-cases-in reading/runs_v2_3a/REPORT.json`). `--purpose agreement`. The agreement and
+pointing rules in the table below apply unchanged. If it yields fewer than 8 items, it is reported
+as too small. Also reported: per question, how often all three vendors answered it the same way on
+agreed decisive passages; answer cells dropped as unusable, per vendor; and label agreement both
+with and without passages all three called not about this.
+
+Declared before run 3b: nobody here has looked at the facts, labels or readings of its 17 cases;
+it measures agreement only and compares nothing with courts; a claim goes in only if the labellers
+agree there is exactly one implied-covenant count; its output goes to a new folder
+(`reading/runs_v3_3b`), since run 3a's reads predate the new registration; and version 3, as run
+in 3b, is the last change to the steps before run 4's fresh rulings, whatever 3b shows. If 3b shows
+the readers do not agree, that is reported, and run 4 is not started until a further version is
+fixed and declared.
+
 ## What the numbers are for, written before any version-2 run
 
 | Question | Rule | If it goes the wrong way |

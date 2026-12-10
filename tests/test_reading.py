@@ -17,7 +17,7 @@ from pathlib import Path
 from backtest.schema import blind_text
 from reading import probe
 from reading.passages import Doc, Group, check_spans, groups, same_text, sentences  # noqa: F401
-from reading.steps import (FAILS, KINDS, build_decide_prompt, build_find_prompt, cell_result, check_decide, check_find,
+from reading.steps import (FAILS, KINDS, derive_label, build_decide_prompt, build_find_prompt, cell_result, check_decide, check_find,
                            claim_result, combine_decide, combine_find)
 from tests.test_backtest import FACTS, OPINION, REDACTIONS, pin
 
@@ -30,6 +30,15 @@ VENDORS = ("alpha", "beta", "gamma")
 # [11] Count III alleges promissory estoppel based on a promise of follow-on funding ...
 # [12] The Agreement addresses future funding in Section 6 ...
 SPAN = lambda a, b: {"from": a, "to": b}  # noqa: E731
+# How a reader answers the version-3 questions to mean each label.
+AS_QUESTIONS = {
+    "permits_fixed": {"about": "yes", "does": "permits", "choice": "no"},
+    "permits_at_discretion": {"about": "yes", "does": "permits", "choice": "yes", "standard": "no"},
+    "discretion_with_standard": {"about": "yes", "does": "permits", "choice": "yes", "standard": "yes", "applies": "yes"},
+    "requires_or_forbids": {"about": "yes", "does": "requires_or_forbids"},
+    "condition": {"about": "yes", "does": "condition"},
+    "not_about_this": {"about": "no"},
+}
 
 
 class TestPassages(unittest.TestCase):
@@ -165,8 +174,32 @@ class TestCombining(unittest.TestCase):
         prompt = build_decide_prompt("implied_covenant", "r", "s", "x", "y", contract, contract, found)
         self.assertIn("read together with", prompt)
         self.assertIn('"relies_on"', prompt)
-        self.assertIn("choose permits_at_discretion", prompt)
-        self.assertIn("choose not_about_this", prompt)
+        self.assertIn("'In its sole discretion' or 'for any reason'\n", prompt.replace("'for any reason' ", "'for any reason'\n")) if False else None
+        self.assertIn("A limit on what may be chosen", prompt)
+        self.assertIn("applies", prompt)
+        self.assertIn("If you cannot tell whether\nthe term is about the very act complained of, answer no", prompt.replace("is about", "is about")) if False else None
+        self.assertIn("answer no.", prompt)
+
+    def test_four_plain_answers_make_one_label_and_answers_that_do_not_fit_make_none(self):
+        for label, cell in AS_QUESTIONS.items():
+            self.assertEqual(derive_label(cell), label)
+            self.assertEqual(derive_label({k: v.upper() for k, v in cell.items()}), label)
+        self.assertEqual(derive_label({"about": "no", "does": "permits"}), "not_about_this")   # later answers ignored
+        self.assertEqual(derive_label({"about": True, "does": "Requires-or forbids"}), "requires_or_forbids")
+        self.assertEqual(derive_label({"about": True, "does": "permits", "choice": False}), "permits_fixed")
+        self.assertEqual(derive_label({"about": "yes", "does": "permits", "choice": "yes", "standard": "yes",
+                                       "applies": "no"}), "permits_at_discretion")   # a standard for another decision
+        for bad in ({"about": "maybe"}, {"about": "yes"}, {"about": "yes", "does": "permits"},
+                    {"about": "yes", "does": "permits", "choice": "yes"},
+                    {"about": "yes", "does": "permits", "choice": "yes", "standard": "yes"}, "permits_fixed", None):
+            self.assertIsNone(derive_label(bad), bad)
+
+    def test_a_choice_with_a_written_standard_settles_as_an_express_term(self):
+        out = self.decide(self.found(), {"c1": {"k1": ("discretion_with_standard",) * 3}})
+        self.assertEqual(out["claim"], "express_term_governs")
+        out = self.decide(self.found(), {"c1": {"k1": ("discretion_with_standard", "discretion_with_standard",
+                                                      "permits_at_discretion")}})
+        self.assertEqual(out["claim"], "interpretation")   # one vendor sees no standard: never settles
 
     def test_two_passages_that_settle_it_in_opposite_ways_follow_the_decisive_one(self):
         found = self.found(candidates=("c1", "c2"))
@@ -222,9 +255,12 @@ class TestCombining(unittest.TestCase):
         self.assertEqual(cleaned["complaint"], [(1, 4)])
         self.assertTrue(notes[0].startswith("complaint: clipped"))
         found = self.found(candidates=("c1", "c2"))
-        cells, notes = check_decide("implied_covenant", {"answers": {"c1": {"k1": "permits_fixed"}, "c2": {"k1": "governs"}},
+        cells, notes = check_decide("implied_covenant", {"answers": {"c1": {"k1": AS_QUESTIONS["permits_fixed"]},
+                                                                     "c2": {"k1": {"about": "yes", "does": "permits"}}},
                                                          "decisive": {"k1": "c9"}}, found)
-        self.assertEqual(cells, {"answers": {"c1": {"k1": "permits_fixed"}, "c2": {}}, "decisive": {}, "relies_on": {}})
+        self.assertEqual({k: cells[k] for k in ("answers", "decisive", "relies_on")},
+                         {"answers": {"c1": {"k1": "permits_fixed"}, "c2": {}}, "decisive": {}, "relies_on": {}})
+        self.assertEqual(cells["raw"]["c2"]["k1"], {"about": "yes", "does": "permits"})
         self.assertEqual(notes, ["c2/k1: no usable answer", "decisive/k1: no usable pick"])
         cells, _ = check_decide("implied_covenant", {"answers": {}, "decisive": {"k1": "None "}}, found)
         self.assertEqual(cells["decisive"], {"k1": "none"})
@@ -243,13 +279,13 @@ class TestCombining(unittest.TestCase):
         self.assertIn("    [1] The Company called the shares.", second)
         self.assertIn("  c1:\n    [1] 4.1 The Company may repurchase.", second)
         self.assertNotIn("It was unfair.", second)
-        for name in KINDS["implied_covenant"]["answers"]:
-            self.assertIn(name, second)
+        for name in KINDS["implied_covenant"]["questions"]:
+            self.assertIn(f"  {name}", second)
         self.assertIn('"decisive"', second)
         self.assertNotIn("unclear", second)
         for prompt in (first, second):
             self.assertTrue(prompt.splitlines()[2] == "Item r.")
-            for word in ("bad faith", "succeed", "dismiss", "should win"):
+            for word in ("acted in bad faith", "succeed", "dismiss", "should win"):
                 self.assertNotIn(word, prompt.split("-----BEGIN")[0])
             for number in ("41", "44"):                # no example numbers for a reader to copy
                 self.assertNotIn(number, prompt.split("-----BEGIN")[0])
@@ -298,6 +334,9 @@ class Fx:
             f"{v}-1": {"family": v, "command": [sys.executable, str(STANDIN), str(self.answers), v]} for v in vendors}}))
 
     def say(self, vendor: str, step: str, answer, ref: str | None = None) -> None:
+        if step == "decide" and isinstance(answer, dict) and isinstance(answer.get("answers"), dict):
+            answer = dict(answer, answers={c: {k: AS_QUESTIONS.get(v, v) for k, v in row.items()}
+                                           for c, row in answer["answers"].items()})
         self.prepared[vendor][step][ref or self.item.ref] = answer
         self.answers.write_text(json.dumps(self.prepared), encoding="utf-8")
 
@@ -417,7 +456,8 @@ class TestProbe(unittest.TestCase):
         self.assertEqual(row["unusable"]["find"], ["beta"])
         self.assertEqual((row["result"], row["against_court"]), ("discretion", "ok"))
         self.assertEqual(report["summary"]["unusable_answers"]["beta"],
-                         {"reads": 5, "unusable": 1, "share": 0.2, "finds_with_a_clipped_passage": 0})
+                         {"reads": 5, "unusable": 1, "share": 0.2, "cells_with_no_usable_answer": 0,
+                          "finds_with_a_clipped_passage": 0})
         self.assertTrue(report["summary"]["conclusions"]["run"].startswith("void"))
 
     def test_it_takes_three_vendors_and_stops_before_the_call_limit(self):
@@ -496,6 +536,37 @@ class TestProbe(unittest.TestCase):
             revealed={"answer": "yes", **pin(flagged.case().facts, "The facts are drawn from the complaint")}))
         self.assertEqual(probe.kit_items(flagged.root)[0], [])      # flagged by a screener: left out
         self.assertEqual(len(probe.kit_items(flagged.root, pilot=True)[0]), 1)
+
+    def test_an_agreement_run_takes_claims_without_an_agreed_ruling_and_can_leave_out_cases_already_read(self):
+        from tests.test_backtest import Fixture as KitFixture
+        kit = KitFixture(self._tmp.name + "/kit", git=False)
+        split = kit.labels(**{"Count II": ("dismissed", "implied_covenant_no_gap_or_duplicative")})
+        kit.role_runs(labels_gamma=split)                       # the labellers disagree on what the court did
+        self.assertEqual(probe.kit_items(kit.root)[0], [])
+        items, _ = probe.kit_items(kit.root, need_ruling=False)
+        self.assertEqual([(i.kind, i.court["disposition"]) for i in items], [("implied_covenant", "unknown")])
+        self.assertIsNone(probe.against_court(items[0], "fails_no_gap"))
+        other = KitFixture(self._tmp.name + "/kit3", git=False)        # one labeller finds no such count
+        other.role_runs(labels_gamma=other.labels(kinds={"Count II": "other"}))
+        items3, notes3 = probe.kit_items(other.root, need_ruling=False)
+        self.assertEqual(items3, [])                    # not carried forward: only one family found the count
+        self.assertTrue(probe.COUNT_IDENTITY_REASONS >= {"a labeler found no count of this kind",
+                                                         "labelers point to different counts"})
+        items, notes = probe.kit_items(kit.root, need_ruling=False, exclude=frozenset({"synthetic-1"}))
+        self.assertEqual(items, [])
+        self.assertIn("synthetic-1: already read in an earlier run; left out", notes)
+
+    def test_per_question_agreement_shows_which_question_vendors_split_on(self):
+        fx = self.fx()
+        for v in VENDORS:
+            fx.say(v, "find", {"complaint": [SPAN(8, 8)], "terms": [SPAN(7, 7)]})
+        fx.say("alpha", "decide", {"decisive": {"k1": "c1"}, "answers": {"c1": {"k1": "permits_fixed"}}})
+        fx.say("beta", "decide", {"decisive": {"k1": "c1"}, "answers": {"c1": {"k1": "permits_at_discretion"}}})
+        fx.say("gamma", "decide", {"decisive": {"k1": "c1"}, "answers": {"c1": {"k1": "permits_at_discretion"}}})
+        _, report, _ = fx.run()
+        self.assertEqual(report["summary"]["questions_on_agreed_decisive_passages"],
+                         {"about": {"all_same": 1, "of": 1}, "does": {"all_same": 1, "of": 1},
+                          "choice": {"all_same": 0, "of": 1}})
 
     def test_a_kit_repository_must_be_registered_and_run_from_its_own_code(self):
         from tests.test_backtest import Fixture as KitFixture

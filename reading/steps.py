@@ -49,39 +49,51 @@ KINDS: dict[str, dict[str, Any]] = {
             "leaves it to someone's decision, or makes something depend on it."
         ),
         "subject": "the conduct complained of",
-        "answers": {
-            "permits_fixed": (
-                "the passage is a contract term that gives the responding party a right or power to do that very "
-                "thing, and the term itself sets the conditions and terms (for example an event, a window of time, a "
-                "price, a notice period), leaving the responding party nothing to decide except whether and when to "
-                "use the right"
+        # Version 3: four plain questions per passage instead of one label. Version 2's single label
+        # packed "does the term leave a choice?" into "fixed or discretion", and vendors split on it.
+        "questions": {
+            "about": (
+                "yes/no. Is the passage a contract term that speaks to the conduct complained of: permitting it, "
+                "requiring or forbidding it, or making something depend on it? A term on the same subject that is "
+                "silent on this act (for example a duty to negotiate, use efforts or cooperate, where the complaint "
+                "is of undermining someone else's approval or a payment trigger) is no. If you cannot tell whether "
+                "the term is about the very act complained of, answer no."
             ),
-            "permits_at_discretion": (
-                "the passage is a contract term that makes an outcome affecting the claimant depend on the "
-                "responding party's approval, consent, determination, valuation or judgment, or requires the "
-                "responding party to make a determination, and the conduct complained of is that decision, its "
-                "timing, or how it was reached (with or without words such as 'in its sole discretion'). A right "
-                "the responding party may simply use or not use is not this answer unless an outcome depends on "
-                "its determination"
+            "does": (
+                "only if about is yes; one of: permits (the term gives the responding party a right or power to do "
+                "that very thing), requires_or_forbids (the term requires the very act the responding party is said "
+                "not to have done, or forbids the very act it is said to have done), condition (the term makes a "
+                "right or payment depend on an event, a measurement, or an approval by someone other than the "
+                "responding party, and the conduct complained of is preventing, delaying or influencing it)."
             ),
-            "requires_or_forbids": (
-                "the passage is a contract term that requires the very act the responding party is said not to have "
-                "done, or forbids the very act it is said to have done. A term on the same subject that is silent "
-                "on this act (for example a duty to negotiate, use efforts or cooperate, where the complaint is of "
-                "undermining someone else's approval or a payment trigger) is not_about_this"
+            "choice": (
+                "only if does is permits; yes/no. Does the term leave the responding party a choice about the "
+                "conduct complained of: how much to pay or give, which assets or people, on what terms, how "
+                "something is valued, or whether a condition is met? Deciding only whether and when to use a right, "
+                "within the window and on the terms the term fixes, is not a choice for this question; nor is "
+                "choosing how many of the shares or units to take at a price the term fixes. Answer no in those cases."
             ),
-            "condition": (
-                "the passage is a contract term that makes a right or a payment depend on an event, a measurement, "
-                "or an approval by someone other than the responding party, and the conduct complained of is "
-                "preventing, delaying or influencing that event, measurement or approval"
+            "standard": (
+                "only if choice is yes; yes/no. Does the term itself state a rule for how or why that very choice "
+                "must be made (its manner, motive or reasonableness, for example 'not in bad faith', 'reasonably', "
+                "'in good faith', 'consistent with past practice')? A limit on what may be chosen (a class of assets, "
+                "a cap, a price) is not a standard. A rule that treats a choice as made in good faith once some step "
+                "is taken (an approval, an opinion) is not a standard. 'In its sole discretion' or 'for any reason' "
+                "is not a standard. In each of these cases answer no."
             ),
-            "not_about_this": "the passage is not a contract term, or is a term that does not speak to that conduct",
+            "applies": (
+                "only if standard is yes; yes/no. Does that standard apply to the conduct complained of, and not "
+                "just to some other decision under the term?"
+            ),
         },
-        "tie_breaks": [
-            "If a term both sets fixed terms and leaves any part of the outcome to the responding party's approval,",
-            "determination or judgment, choose permits_at_discretion. If you cannot tell whether a term is about the",
-            "very act complained of, choose not_about_this.",
-        ],
+        "answers": {
+            "permits_fixed": "derived: about yes, does permits, choice no",
+            "permits_at_discretion": "derived: about yes, does permits, choice yes, standard no",
+            "discretion_with_standard": "derived: about yes, does permits, choice yes, standard yes, applies yes",
+            "requires_or_forbids": "derived: about yes, does requires_or_forbids",
+            "condition": "derived: about yes, does condition",
+            "not_about_this": "derived: about no",
+        },
     },
     "promissory_estoppel": {
         "claim": "a claim for promissory estoppel (enforcing a promise because the claimant relied on it)",
@@ -106,6 +118,41 @@ KINDS: dict[str, dict[str, Any]] = {
         },
     },
 }
+
+def _plain(value: Any) -> str:
+    """An answer as a lower-case word: true/false become yes/no, spaces and hyphens become underscores."""
+    if value is True:
+        return "yes"
+    if value is False:
+        return "no"
+    return str(value if value is not None else "").strip().lower().replace("-", "_").replace(" ", "_")
+
+
+def derive_label(cell: Any) -> str | None:
+    """The version-3 answers to one passage turned into a label, or None if they do not fit
+    together. Answers to questions that do not apply are ignored."""
+    if not isinstance(cell, dict):
+        return None
+    answer = lambda key: _plain(cell.get(key))  # noqa: E731
+    if answer("about") == "no":
+        return "not_about_this"
+    if answer("about") != "yes":
+        return None
+    does = answer("does")
+    if does in ("requires_or_forbids", "condition"):
+        return does
+    if does != "permits":
+        return None
+    if answer("choice") == "no":
+        return "permits_fixed"
+    if answer("choice") != "yes":
+        return None
+    if answer("standard") == "no":
+        return "permits_at_discretion"
+    if answer("standard") != "yes":
+        return None
+    return {"yes": "discretion_with_standard", "no": "permits_at_discretion"}.get(answer("applies"))
+
 
 _RULES = """Rules:
 - Work only from the text given here. Do not use anything you may know about this dispute from
@@ -196,8 +243,10 @@ def build_decide_prompt(kind: str, ref: str, setting: str, claimant: str, respon
                         complaint: Doc, contract: Doc, found: dict[str, Any]) -> str:
     spec = KINDS[kind]
     complaints, candidates = found["complaints"], found["candidates"]
+    asked = spec.get("questions")
+    cell = {q: "<answer>" for q in asked} if asked else "<answer>"
     example = {"decisive": {kid: {"passage": "<passage id or none>", "relies_on": ["<passage id>", "..."]} for kid in complaints},
-               "answers": {cid: {kid: "<answer>" for kid in complaints} for cid in list(candidates)[:1]}}
+               "answers": {cid: {kid: cell for kid in complaints} for cid in list(candidates)[:1]}}
     lines = [
         "You are answering closed questions about the words of passages. You are not deciding who is right.",
         "",
@@ -219,10 +268,14 @@ def build_decide_prompt(kind: str, ref: str, setting: str, claimant: str, respon
         "condition. If none of the passages speaks to it, say \"none\". Under \"relies_on\", list the other passages",
         "above that define a word, or set a determination, that the decisive passage uses (an empty list if none).",
         "",
-        f"Then, \"answers\": for each passage, and for each of {', '.join(complaints)}, choose exactly one answer. If you",
-        "hesitate between two, choose the one the words support better; there is no answer for doubt.",
-        *[f"  {name:<22} {text}" for name, text in spec["answers"].items()],
-        *spec.get("tie_breaks", []),
+        *([f"Then, \"answers\": for each passage, and for each of {', '.join(complaints)}, answer these questions. If you",
+           "hesitate, choose the answer the words support better; there is no answer for doubt. Leave out a question",
+           "that does not apply.",
+           *[f"  {name:<9} {text}" for name, text in asked.items()]] if asked else
+          [f"Then, \"answers\": for each passage, and for each of {', '.join(complaints)}, choose exactly one answer. If you",
+           "hesitate between two, choose the one the words support better; there is no answer for doubt.",
+           *[f"  {name:<22} {text}" for name, text in spec["answers"].items()],
+           *spec.get("tie_breaks", [])]),
         "",
         "Judge by the words of the term as the text gives them. Whether the responding party kept to the term,",
         "and why it acted, are not your questions. Use the rest of the text only to see what a term's words mean.",
@@ -251,6 +304,8 @@ def check_decide(kind: str, answer: Any, found: dict[str, Any]) -> tuple[dict[st
         cells[cid] = {}
         for kid in found["complaints"]:
             value = row.get(kid) if isinstance(row, dict) else None
+            if KINDS[kind].get("questions"):
+                value = derive_label(value)
             if isinstance(value, str) and value in allowed:
                 cells[cid][kid] = value
             else:
@@ -268,12 +323,17 @@ def check_decide(kind: str, answer: Any, found: dict[str, Any]) -> tuple[dict[st
             continue
         listed = entry.get("relies_on", []) if isinstance(entry, dict) else []
         relies[kid] = [c for c in listed if isinstance(c, str) and c in found["candidates"]] if isinstance(listed, list) else []
-    return {"answers": cells, "decisive": decisive, "relies_on": relies}, notes
+    out = {"answers": cells, "decisive": decisive, "relies_on": relies}
+    if KINDS[kind].get("questions"):
+        out["raw"] = {cid: {kid: (answer["answers"].get(cid) or {}).get(kid) for kid in found["complaints"]}
+                      for cid in found["candidates"] if isinstance(answer["answers"].get(cid), dict)}
+    return out, notes
 
 
 # ---- combining rules ----
 
-SETTLING = {"permits_fixed": "authorised", "requires_or_forbids": "express_duty", "governs": "governs"}
+SETTLING = {"permits_fixed": "authorised", "requires_or_forbids": "express_duty", "governs": "governs",
+            "discretion_with_standard": "express_standard"}
 OPENING = ("permits_at_discretion", "condition")
 OPEN_RESULT = {"permits_at_discretion": "discretion", "condition": "condition"}
 

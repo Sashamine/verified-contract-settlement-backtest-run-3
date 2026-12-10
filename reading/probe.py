@@ -34,7 +34,7 @@ from backtest.schema import load_case
 from flow.intake import load_models, parse_answer
 from harness.model_run import run_model, verify_record
 from reading.passages import Doc, same_text
-from reading.steps import (FAILS, KINDS, NONE, VOTES_TO_CONCLUDE, build_decide_prompt, build_find_prompt, check_decide,
+from reading.steps import (FAILS, KINDS, NONE, SETTLING, _plain, derive_label, VOTES_TO_CONCLUDE, build_decide_prompt, build_find_prompt, check_decide,
                            check_find, combine_decide, combine_find)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -168,7 +168,17 @@ def registration_check(root: Path) -> tuple[str | None, list[str]]:
     return when, problems
 
 
-def kit_items(root: Path, pilot: bool = False) -> tuple[list[Item], list[str]]:
+# Reasons the kit gives when its labellers do not agree there is exactly one count of a kind. An
+# agreement run does without an agreed ruling, but not without agreement on which claim it is.
+COUNT_IDENTITY_REASONS = frozenset({
+    "a labeler found more than one count of this kind", "a labeler found no count of this kind",
+    "labelers point to different counts",
+    "fewer than two other families labelled a count of this kind with a quote from the text",
+})
+
+
+def kit_items(root: Path, pilot: bool = False, need_ruling: bool = True,
+              exclude: frozenset[str] = frozenset()) -> tuple[list[Item], list[str]]:
     """Items from a fresh backtest repository that has been through the kit's steps 1 to 4 (case
     files, screening, labelling, registration) and no further. What the court did is worked out by
     the kit's own rules from its labeller runs: at least two vendor families give the same ruling
@@ -185,18 +195,28 @@ def kit_items(root: Path, pilot: bool = False) -> tuple[list[Item], list[str]]:
     notes += [f"runs/{name}: {why}" for name, why in sorted(damaged.items())]
     items: list[Item] = []
     for case_id, case in sorted(cases.items()):
+        if case_id in exclude:
+            notes.append(f"{case_id}: already read in an earlier run; left out")
+            continue
         derived = derive_case(case, runs, models)
         for claim in derived["claims"]:
             kind = claim["category"]
             if kind not in SCORED_KINDS:     # estoppel is not read in a kit run until it is redesigned
                 continue
             label = label_consensus(claim["labels_by_family"], exclude_family=None)
-            if not label["confirmed"]:
+            if need_ruling and not label["confirmed"]:
                 notes.append(f"{case_id}/{kind}: no agreed ruling ({label['why_not']}); left out")
                 continue
-            if label["disposition"] not in ("dismissed", "survived"):
+            if need_ruling and label["disposition"] not in ("dismissed", "survived"):
                 notes.append(f"{case_id}/{kind}: disposition {label['disposition']}; left out")
                 continue
+            if not label["confirmed"] and label["why_not"] in COUNT_IDENTITY_REASONS:
+                notes.append(f"{case_id}/{kind}: labellers do not agree there is exactly one such count ({label['why_not']}); left out")
+                continue
+            if not label["confirmed"]:
+                # An agreement run needs only that two labeller families found exactly one count of this
+                # kind (the kit's own rule for carrying a claim forward); what the court did is unknown.
+                label = dict(label, disposition="unknown", ground=None, survivor_note=None)
             flagged = bool(derived["blinding_flags"])
             if flagged and not pilot:
                 notes.append(f"{case_id}/{kind}: the kit flagged the background as possibly revealing the ruling; left out")
@@ -371,6 +391,8 @@ def against_court(item: Item, result: str) -> str | None:
     if item.court is None:
         return None
     fails = result in FAILS
+    if item.court["disposition"] not in ("survived", "dismissed"):
+        return None
     if item.court["disposition"] == "survived":
         return "wrong_fail" if fails else "ok"
     if item.court["ground"] in NO_GAP_GROUNDS | GOVERNS_GROUNDS:
@@ -409,13 +431,37 @@ def fails_without_remembering_vendor(item: Item, found: dict[str, Any], decides:
     return False
 
 
+def question_agreement(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """For version-3 answers: on each agreed decisive passage, how often all three vendors gave the
+    same answer to each question that applied to all three. Reported only; says which question
+    the vendors split on."""
+    tally: dict[str, list[int]] = {}
+    for r in rows:
+        raw = {v: d.get("raw", {}) for v, d in r.get("decide", {}).get("answers", {}).items()}
+        for kid, p in r.get("combined", {}).get("per_complaint", {}).items():
+            cid = p["decisive"]
+            if cid is None:
+                continue
+            cells = [raw.get(v, {}).get(cid, {}).get(kid) for v in raw]
+            cells = [c for c in cells if isinstance(c, dict)]
+            if len(cells) < VOTES_TO_CONCLUDE:
+                continue
+            for q in ("about", "does", "choice", "standard", "applies"):
+                said = [_plain(c.get(q)) for c in cells]
+                if all(said):
+                    entry = tally.setdefault(q, [0, 0])
+                    entry[0] += len(set(said)) == 1
+                    entry[1] += 1
+    return {q: {"all_same": same, "of": of} for q, (same, of) in sorted(tally.items())}
+
+
 def lone_dissents(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """For each vendor, how often it alone differed from the other two, by channel: its answer on an
     agreed decisive passage (more settling or more open), its decisive pick (another passage or
     "none" where the other two agreed), a discretion or condition answer nobody else gave, and
     passages it alone listed as relied on. A vendor that may have seen an opinion and remembers how
     it came out would show up here."""
-    settling = {"permits_fixed", "requires_or_forbids", "governs"}
+    settling = set(SETTLING)
     out: dict[str, dict[str, int]] = {}
     seen_by: dict[str, int] = {}
 
@@ -528,7 +574,10 @@ def summarize(rows: list[dict[str, Any]], vendors: dict[str, str], purpose: str 
                 answered = v in r[step]["notes"] or v in r[step]["readers"]
                 reads[v] += answered
                 bad[v] += v in r["unusable"][step]
+    dropped = {v: sum(sum(1 for n in r.get("decide", {}).get("notes", {}).get(v, []) if n.endswith("no usable answer"))
+                      for r in rows) for v in vendors}
     unusable = {v: {"reads": reads[v], "unusable": bad[v], "share": round(bad[v] / reads[v], 3) if reads[v] else None,
+                    "cells_with_no_usable_answer": dropped[v],
                     "finds_with_a_clipped_passage": sum(1 for r in rows if v in r["clipped"])}
                 for v in vendors}
     summary: dict[str, Any] = {
@@ -549,6 +598,11 @@ def summarize(rows: list[dict[str, Any]], vendors: dict[str, str], purpose: str 
                      "agreed_decisive_passages": len(with_agreed),
                      "of_those_read_the_same_by_all_three": read_same,
                      "share_read_the_same": round(read_same / len(with_agreed), 3) if with_agreed else None},
+        "answers_on_every_passage_including_all_not_about_reported_only": {
+            "cells_with_three_answers": cell_votes["cells_with_three_answers"],
+            "all_same": sum(1 for r in scored for p in r.get("combined", {}).get("per_complaint", {}).values()
+                            for c in p["cells"].values()
+                            if len(c["votes"]) >= VOTES_TO_CONCLUDE and len(set(c["votes"].values())) == 1)},
         "answers_on_every_relevant_passage_reported_only": {
             **cell_votes, "items_with_a_relevant_passage": len(per_item),
             "mean_share_all_same_per_item": round(sum(per_item) / len(per_item), 3) if per_item else None},
@@ -582,6 +636,7 @@ def summarize(rows: list[dict[str, Any]], vendors: dict[str, str], purpose: str 
         "thresholds_written_before_any_run": THRESHOLDS,
     }
     summary["lone_dissent_on_agreed_decisive_passages"] = lone_dissents(scored)
+    summary["questions_on_agreed_decisive_passages"] = question_agreement(scored)
     summary["purpose"] = purpose
     summary["conclusions"] = conclusions(summary, len(done) == len(rows))
     return summary
@@ -651,6 +706,8 @@ def main(argv: list[str] | None = None) -> int:
                              "backtest repository, whose own model list is used")
     parser.add_argument("--purpose", choices=("full", "agreement"), default="full",
                         help="agreement: on opinions the vendors may have seen; only reader agreement is concluded")
+    parser.add_argument("--exclude-cases-in", dest="exclude_cases_read_in", action="append",
+                        help="a REPORT.json of an earlier run; its cases are left out (repeatable)")
     parser.add_argument("--pilot", action="store_true",
                         help="use only the opinions left out of the experiment, to see whether answers are usable")
     parser.add_argument("--backtest-root", required=True, help="a checkout of the run-2 backtest repository")
@@ -666,7 +723,11 @@ def main(argv: list[str] | None = None) -> int:
         registered_at, problems = registration_check(root)
         if problems:
             raise SystemExit("not run: " + "; ".join(problems))
-        items, notes = kit_items(root, pilot=args.pilot)
+        exclude = frozenset()
+        for path in args.exclude_cases_read_in or []:
+            read = json.loads(Path(path).read_text(encoding="utf-8"))
+            exclude |= {row["item"].split("/")[1] for row in read.get("rows", [])}
+        items, notes = kit_items(root, pilot=args.pilot, need_ruling=args.purpose != "agreement", exclude=exclude)
         if args.pilot and len(items) < THRESHOLDS["pilot_items_needed"]:
             raise SystemExit(f"the pilot needs at least {THRESHOLDS['pilot_items_needed']} left-out opinions and this "
                              f"repository has {len(items)}; use the fallback in reading/README.md")
