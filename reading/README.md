@@ -183,6 +183,40 @@ in 3b, is the last change to the steps before run 4's fresh rulings, whatever 3b
 the readers do not agree, that is reported, and run 4 is not started until a further version is
 fixed and declared.
 
+## Run 3b's result, and the repeat-read check
+
+Run 3b (`reading/runs_v3_3b`) is "cannot say" (7 qualifying items of 8 needed), and points the wrong
+way: two vendors named the same decisive passage in 2 of 7 items, below the 40% chance figure. The
+complaint was found in 7 of 8 (chance 18%), every answer was usable, and clear express rights and
+duties were read the same way by all three. The split moved to the first question: whether a term
+speaks to the conduct at all, typically one vendor naming a passage where two say none.
+
+That question is the legal question itself, which courts also divide on, so the split may be a
+reading defect or a real difference of judgment. Version 3 is not changed. Instead each vendor reads
+the same prompts again (`reading/consistency.py`), on run 3b's 8 items and on run 3a's 9 cases
+(read once more with version 3 first, `--only-cases-in reading/runs_v2_3a/REPORT.json`; three of
+those 9 were looked at while designing version 3, so their cross-vendor agreement is descriptive
+only). Two repeats per vendor and prompt; the decide step is re-asked with the earlier decide prompt.
+
+Rule, written before any repeat. The verdict is on run 3b's and run 3a's cases pooled (one report,
+`reading/runs_v3_repeat_REPORT.json`). It is applied separately to passage labels (on passages some
+read thought relevant) and to decisive picks, using pairwise agreement with at least 20 pairs per
+vendor, else "cannot say". A vendor whose repeats are at least 80% byte-identical to its earlier
+read is left out of the rule, because its provider's defaults make repeats uninformative.
+
+- **noise** if a vendor's agreement with itself, averaged over vendors, is below 70%, or its
+  chance-corrected agreement (Cohen's kappa) averages below 0.40. Then the split is a reading
+  defect, and the next step is to combine several reads per vendor (each vendor's majority over
+  repeated reads) before combining vendors, not to change the questions.
+- **systematic differences** if self-agreement is at least 85%, kappa at least 0.60, and agreement
+  between vendors at least 25 points lower. That means vendors read the prompts in repeatably
+  different ways. It does not by itself show the legal question is contested: one vendor with a
+  steady bias would look the same, so the report names the vendor least in line with the others.
+- **mixed** otherwise, reported as it is.
+
+Also reported: self-agreement among repeats only (leaving out the earlier read, which came from an
+earlier session), each vendor's answer distribution, and each vendor's agreement with the others.
+
 ## What the numbers are for, written before any version-2 run
 
 | Question | Rule | If it goes the wrong way |

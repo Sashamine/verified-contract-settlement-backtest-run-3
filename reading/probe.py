@@ -708,6 +708,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="agreement: on opinions the vendors may have seen; only reader agreement is concluded")
     parser.add_argument("--exclude-cases-in", dest="exclude_cases_read_in", action="append",
                         help="a REPORT.json of an earlier run; its cases are left out (repeatable)")
+    parser.add_argument("--only-cases-in", dest="only_cases_in", action="append",
+                        help="a REPORT.json of an earlier run; only its cases are used (repeatable)")
     parser.add_argument("--pilot", action="store_true",
                         help="use only the opinions left out of the experiment, to see whether answers are usable")
     parser.add_argument("--backtest-root", required=True, help="a checkout of the run-2 backtest repository")
@@ -728,6 +730,12 @@ def main(argv: list[str] | None = None) -> int:
             read = json.loads(Path(path).read_text(encoding="utf-8"))
             exclude |= {row["item"].split("/")[1] for row in read.get("rows", [])}
         items, notes = kit_items(root, pilot=args.pilot, need_ruling=args.purpose != "agreement", exclude=exclude)
+        only = set()
+        for path in args.only_cases_in or []:
+            read = json.loads(Path(path).read_text(encoding="utf-8"))
+            only |= {row["item"].split("/")[1] for row in read.get("rows", [])}
+        if only:
+            items = [i for i in items if i.item_id.split("/")[1] in only]
         if args.pilot and len(items) < THRESHOLDS["pilot_items_needed"]:
             raise SystemExit(f"the pilot needs at least {THRESHOLDS['pilot_items_needed']} left-out opinions and this "
                              f"repository has {len(items)}; use the fallback in reading/README.md")

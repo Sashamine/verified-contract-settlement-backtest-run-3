@@ -23,6 +23,7 @@ from tests.test_backtest import FACTS, OPINION, REDACTIONS, pin
 
 ROOT = Path(__file__).resolve().parent.parent
 STANDIN = ROOT / "tests" / "fixtures" / "reading" / "standin_model.py"
+CYCLING = ROOT / "tests" / "fixtures" / "reading" / "cycling_model.py"
 VENDORS = ("alpha", "beta", "gamma")
 # The synthetic opinion's background, as numbered for readers:
 #  [7] Section 4.1 expressly gives [BUYER] the right to repurchase unvested shares at cost on termination.
@@ -646,6 +647,90 @@ class TestProbe(unittest.TestCase):
             code = probe.main(["plan", "--backtest-root", str(fx.root)])
         self.assertEqual(code, 0)
         self.assertIn("4 items", out.getvalue())
+
+
+class TestConsistency(unittest.TestCase):
+    """Repeated reads: does each vendor agree with itself?"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+
+    def make(self, beta_answers):
+        from unittest import mock
+        from reading import consistency
+        fx = Fx(self._tmp.name + "/repo")
+        self.repeat = self._tmp.name + "/repeat"            # outside the (stand-in) registered repository
+        # every vendor cycles through its prepared answers; alpha and gamma always answer the same
+        fx.models.write_text(json.dumps({"models": {
+            f"{v}-1": {"family": v, "command": [sys.executable, str(CYCLING), str(fx.answers), v]} for v in VENDORS}}))
+        for v in VENDORS:
+            fx.say(v, "find", {"complaint": [SPAN(8, 8)], "terms": [SPAN(7, 7)]})
+            fx.say(v, "decide", {"decisive": {"k1": "c1"}, "answers": {"c1": {"k1": "permits_fixed"}}})
+        fx.prepared["beta"]["decide"][fx.item.ref] = [
+            {"decisive": {"k1": "c1"}, "answers": {"c1": {"k1": AS_QUESTIONS[label]}}} for label in beta_answers]
+        fx.answers.write_text(json.dumps(fx.prepared), encoding="utf-8")
+        models = {f"{v}-1": {"family": v, "command": [sys.executable, str(CYCLING), str(fx.answers), v]} for v in VENDORS}
+        patches = [mock.patch.object(probe, "registration_check", return_value=("2026-01-01", [])),
+                   mock.patch.object(probe, "kit_items", return_value=([fx.item], [])),
+                   mock.patch.object(probe, "_load_any_models", return_value=(models, []))]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+        earlier = fx.root / "earlier"
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):          # the earlier run: one read per vendor
+            probe.main(["run", "--backtest-root", str(fx.root), "--models-file", str(fx.models), "--out", str(earlier)])
+        return fx, consistency, earlier
+
+    def test_a_vendor_that_changes_its_answer_shows_up_as_disagreeing_with_itself(self):
+        fx, consistency, earlier = self.make(["permits_fixed", "permits_at_discretion", "permits_at_discretion"])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = consistency.main(["run", "--backtest-root", str(fx.root), "--pair", f"{earlier}:{self.repeat}",
+                                     "--report", self.repeat + "/REPORT.json", "--times", "2"])
+        self.assertEqual(code, 0)
+        report = json.loads((Path(self.repeat) / "REPORT.json").read_text())
+        label = report["agreement"]["self"]
+        self.assertEqual({k: label["alpha"]["label"][k] for k in ("same", "of", "share")}, {"same": 3, "of": 3, "share": 1.0})
+        self.assertEqual({k: label["beta"]["label"][k] for k in ("same", "of", "share")}, {"same": 1, "of": 3, "share": 0.333})
+        repeats_only = report["agreement"]["self_among_repeats_only"]["beta"]["label"]
+        self.assertEqual((repeats_only["same"], repeats_only["of"]), (1, 1))                 # the two repeats agree
+        identical = report["agreement"]["repeats_identical_to_the_earlier_read"]
+        self.assertEqual(identical["alpha"]["share"], 1.0)                                  # stand-ins repeat exactly
+        self.assertEqual(identical["beta"]["share"], 0.5)                                   # find same, decide differs
+        self.assertEqual(report["agreement"]["answer_distribution"]["beta"]["label"],
+                         {"permits_fixed": 1, "permits_at_discretion": 2})
+        self.assertIn("alpha", report["verdict"]["vendors_whose_repeats_are_mostly_identical_text"])
+        self.assertEqual(label["beta"]["complaint"]["share"], 1.0)
+        self.assertEqual(len(list((Path(self.repeat) / "runs").glob("*.json"))), 12)   # 2 repeats x 2 steps x 3 vendors
+        self.assertTrue(report["verdict"]["label"].startswith("cannot say"))              # too few pairs for the rule
+        with contextlib.redirect_stdout(out):                                            # nothing is asked twice
+            consistency.main(["run", "--backtest-root", str(fx.root), "--pair", f"{earlier}:{self.repeat}",
+                              "--report", self.repeat + "/REPORT.json", "--times", "2"])
+        self.assertEqual(len(list((Path(self.repeat) / "runs").glob("*.json"))), 12)
+
+    def test_the_rule_separates_noise_from_stable_differences(self):
+        from reading import consistency
+        def measured(self_share, cross_share, pairs=30, k=0.8, identical=0.0):
+            entry = {"same": int(self_share * pairs), "of": pairs, "share": self_share, "kappa": k}
+            return {"self": {v: {"label": entry, "decisive": entry} for v in VENDORS},
+                    "cross": {"label": {"share": cross_share}, "decisive": {"share": cross_share}},
+                    "each_vendor_with_the_others": {"alpha": {"label": {"share": 0.3}}, "beta": {"label": {"share": 0.6}},
+                                                    "gamma": {"label": {"share": 0.6}}},
+                    "repeats_identical_to_the_earlier_read": {v: {"identical": 0, "of": 10, "share": identical}
+                                                              for v in VENDORS}}
+        self.assertTrue(consistency.verdict(measured(0.6, 0.5))["label"].startswith("noise"))
+        self.assertTrue(consistency.verdict(measured(0.9, 0.5, k=0.3))["label"].startswith("noise"))   # chance-level
+        out = consistency.verdict(measured(0.9, 0.5))
+        self.assertTrue(out["label"].startswith("systematic differences"))
+        self.assertEqual(out["label_vendor_least_in_line_with_the_others"], "alpha")
+        self.assertEqual(consistency.verdict(measured(0.9, 0.8))["label"], "mixed")
+        self.assertEqual(consistency.verdict(measured(0.75, 0.5))["label"], "mixed")
+        self.assertTrue(consistency.verdict(measured(0.9, 0.5, pairs=10))["label"].startswith("cannot say"))
+        self.assertTrue(consistency.verdict(measured(0.9, 0.5, identical=0.9))["label"].startswith("cannot say"))
+        self.assertEqual(consistency.kappa([("a", "a"), ("b", "b")]), 1.0)
+        self.assertEqual(consistency.kappa([("a", "b"), ("b", "a")]), -1.0)
 
 
 if __name__ == "__main__":
