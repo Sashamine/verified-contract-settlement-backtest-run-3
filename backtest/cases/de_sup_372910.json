@@ -1,0 +1,41 @@
+{
+  "case_id": "de_sup_372910",
+  "caption": "Solutions v. Appoquinimink",
+  "citation": "N23C-11-042 PAW",
+  "court": "Delaware Superior Court",
+  "governing_law": "Delaware",
+  "decision_date": "2024-12-13",
+  "posture": "motion_to_dismiss",
+  "source_url": "https://courts.delaware.gov/opinions/download.aspx?id=372910",
+  "selection_note": "Official Delaware State Courts Opinions (courts.delaware.gov/opinions/index.aspx), Court of Chancery and Superior Court Civil, decision dates 2024-01-01 through 2025-11-29 (downloaded 2026-12-09). Funnel: 1,394 total Civil opinions in window (2025 Chancery: 304; 2025 Superior: 360; 2024 Chancery: 322; 2024 Superior: 408; 0 download errors) -> 48 non-Magistrate written Rule 12(b)(6) motion-to-dismiss opinions (>=8,000 chars) mentioning the implied covenant -> 33 with distinct Background and Analysis section headings -> 26 kept after mechanical filtering (in: Delaware law where the complaint pleads the implied covenant as a count; out: 4 with no pleaded implied-covenant count, 2 counterclaim/third-party-only motions, 1 non-Delaware governing law; one ruling per dispute; 13 Chancery, 13 Superior; 16 from 2024, 10 from 2025). 728 Delaware Supreme Court 2024-2026 Civil opinions checked on 2026-12-09.",
+  "opinion_file": "backtest/opinions/de_sup_372910.txt",
+  "opinion_sha256": "a2985572e6e55d67cd7f32c44e91bf8b62e802aae4b6d6742cfb7e903ffd5dcb",
+  "redactions": [
+    {
+      "find": "DISTRICT",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "District",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "Current",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "CURRENT",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "School",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "SCHOOL",
+      "replace": "[ENTITY 2]"
+    }
+  ],
+  "facts_start_marker": "II.\n\nFACTUAL AND PROCEDURAL BACKGROUND1",
+  "analysis_start_marker": "III.\n\nANALYSIS"
+}

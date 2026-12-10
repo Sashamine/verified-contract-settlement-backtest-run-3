@@ -1,0 +1,49 @@
+{
+  "case_id": "de_ch_369200",
+  "caption": "Bandera v. Boardwalk",
+  "citation": "C.A. No. 2018-0372-JTL",
+  "court": "Delaware Court of Chancery",
+  "governing_law": "Delaware",
+  "decision_date": "2024-09-09",
+  "posture": "motion_to_dismiss",
+  "source_url": "https://courts.delaware.gov/opinions/download.aspx?id=369200",
+  "selection_note": "Official Delaware State Courts Opinions (courts.delaware.gov/opinions/index.aspx), Court of Chancery and Superior Court Civil, decision dates 2024-01-01 through 2025-11-29 (downloaded 2026-12-09). Funnel: 1,394 total Civil opinions in window (2025 Chancery: 304; 2025 Superior: 360; 2024 Chancery: 322; 2024 Superior: 408; 0 download errors) -> 48 non-Magistrate written Rule 12(b)(6) motion-to-dismiss opinions (>=8,000 chars) mentioning the implied covenant -> 33 with distinct Background and Analysis section headings -> 26 kept after mechanical filtering (in: Delaware law where the complaint pleads the implied covenant as a count; out: 4 with no pleaded implied-covenant count, 2 counterclaim/third-party-only motions, 1 non-Delaware governing law; one ruling per dispute; 13 Chancery, 13 Superior; 16 from 2024, 10 from 2025). 728 Delaware Supreme Court 2024-2026 Civil opinions checked on 2026-12-09.",
+  "opinion_file": "backtest/opinions/de_ch_369200.txt",
+  "opinion_sha256": "f3f82518d0ed9658f7fc1283914990b9b1bd781d1eaf602c09e735d5aca2bc07",
+  "redactions": [
+    {
+      "find": "Boardwalk",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "BOARDWALK",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "Pipeline",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "PIPELINE",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "Bandera",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "BANDERA",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "MASTER",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "Master",
+      "replace": "[ENTITY 1]"
+    }
+  ],
+  "facts_start_marker": "I.\n\nFACTUAL BACKGROUND",
+  "analysis_start_marker": "II.\n\nLEGAL ANALYSIS"
+}

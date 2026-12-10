@@ -1,0 +1,57 @@
+{
+  "case_id": "de_sup_366300",
+  "caption": "Premium v. Innovative Financial",
+  "citation": "N24C-01-006 PRW CCLD",
+  "court": "Delaware Superior Court",
+  "governing_law": "Delaware",
+  "decision_date": "2024-07-09",
+  "posture": "motion_to_dismiss",
+  "source_url": "https://courts.delaware.gov/opinions/download.aspx?id=366300",
+  "selection_note": "Official Delaware State Courts Opinions (courts.delaware.gov/opinions/index.aspx), Court of Chancery and Superior Court Civil, decision dates 2024-01-01 through 2025-11-29 (downloaded 2026-12-09). Funnel: 1,394 total Civil opinions in window (2025 Chancery: 304; 2025 Superior: 360; 2024 Chancery: 322; 2024 Superior: 408; 0 download errors) -> 48 non-Magistrate written Rule 12(b)(6) motion-to-dismiss opinions (>=8,000 chars) mentioning the implied covenant -> 33 with distinct Background and Analysis section headings -> 26 kept after mechanical filtering (in: Delaware law where the complaint pleads the implied covenant as a count; out: 4 with no pleaded implied-covenant count, 2 counterclaim/third-party-only motions, 1 non-Delaware governing law; one ruling per dispute; 13 Chancery, 13 Superior; 16 from 2024, 10 from 2025). 728 Delaware Supreme Court 2024-2026 Civil opinions checked on 2026-12-09.",
+  "opinion_file": "backtest/opinions/de_sup_366300.txt",
+  "opinion_sha256": "f4372b10912ba3a86a3250b948e9bfb7693116b475c642e61e08ff7019aaa529",
+  "redactions": [
+    {
+      "find": "Innovative",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "INNOVATIVE",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "FINANCIAL",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "Financial",
+      "replace": "[ENTITY 2]"
+    },
+    {
+      "find": "Insurance",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "INSURANCE",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "Premium",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "PREMIUM",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "Choice",
+      "replace": "[ENTITY 1]"
+    },
+    {
+      "find": "CHOICE",
+      "replace": "[ENTITY 1]"
+    }
+  ],
+  "facts_start_marker": "I. BACKGROUND",
+  "analysis_start_marker": "IV. DISCUSSION"
+}

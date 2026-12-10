@@ -1,0 +1,726 @@
+IN THE SUPERIOR COURT OF THE STATE OF DELAWARE
+JULIAN’S FOODS, LLC,
+Plaintiff and
+Counterclaim Defendant,
+v.
+JULIAN BAKERY, INC., n/k/a
+Eki, INC. and HEATH SQUIER,
+Defendants and
+Counterclaim Plaintiffs.
+
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+
+C.A. No. N24C-06-178 SKR
+(CCLD)
+
+Submitted: March 12, 2025
+Decided: June 17, 2025
+Upon Plaintiff/Counterclaim Defendant’s Partial Motion to Dismiss
+GRANTED in part, DENIED in part.
+Upon Plaintiff/Counterclaim Defendant’s Motion to Strike Defendants’ Jury
+Demand
+GRANTED.
+MEMORANDUM OPINION AND ORDER
+Denver Edwards, Esq., BRADFORD EDWARDS LLP, New York, New York. Elizabeth
+Wilburn Joyce, Esq., Michael A. Weidinger, Esq., Megan Ix Brison, Esq.,
+PINCKNEY, WEIDINGER, URBAN & JOYCE LLC, Wilmington, Delaware. Attorneys
+for Plaintiff and Counterclaim Defendant Julian’s Foods, LLC.
+Manon Burns, Esq., AMIN WASSERMAN GURNANI, Chicago, Illinois. Benjamin A.
+Smyth, Esq., Chelsea A. Botsch Esq., MCCARTER & ENGLISH, LLP, Wilmington,
+Delaware. Attorneys for Defendants and Counterclaim Plaintiffs Evi, Inc. and Heath
+Squier.
+Rennie, J.
+
+I. INTRODUCTION
+This action arises out of a consulting agreement and an asset purchase
+agreement the parties executed in connection with Plaintiff’s purchase of
+Defendants’ food business.
+
+After the purchase, Plaintiff discovered that the
+
+nutritional content of certain food products manufactured by the business was
+deficient. Consequently, Plaintiff filed suit for breaches of contract and fraud. In
+turn, Defendants filed a counterclaim asserting breach of contract, declaratory
+judgment, breach of implied covenant, intentional infliction of emotional distress,
+unfair competition, and unjust enrichment.
+Plaintiff moved to dismiss all of Defendants’ claims except for breach of
+contract. For the reasons stated below, Plaintiff’s partial motion to dismiss is
+GRANTED as to the breach of implied covenant, intentional infliction of emotional
+distress, and unfair competition claims, and DENIED as to the declaratory judgment
+and unjust enrichment claims.
+
+II. FACTUAL AND PROCEDURAL BACKGROUND1
+A. THE PARTIES
+Defendant/Counterclaim Plaintiff Heath Squier (“Squier”) is an individual
+who resides in Carlsbad, California. 2
+Defendant/Counterclaim Plaintiff Evie, Inc. (“EVKii”) is a California
+corporation headquartered in Carlsbad, California. 3 EVKii is wholly owned by
+Squier (together with Squier, “Defendants”). 4
+Plaintiff/Counterclaim Defendant Julian’s Foods, LLC (“Plaintiff”) is a
+California limited liability company headquartered in Oceanside, California. 5
+B. The SALE OF JULIAN BAKERY AND RELATED AGREEMENTS
+Julian Bakery, Inc. (“Julian Bakery”) is a baked goods company formerly
+owned and operated by Squier. 6
+
+In 2022, Squier decided to sell the company
+
+because his mother’s health worsened, and the COVID-19 pandemic caused
+disruptions to the market.7 Plaintiff presented itself as a suitable buyer. 8
+
+1
+
+The following facts are derived from Defendants’ Counterclaim and the documents incorporated
+therein. See Defs.’ Answer & Affirmative Defenses to Compl. & Countercls. (D.I. No. 9)
+[hereinafter “Countercl.”]. These allegations are presumed to be true for purposes of the Partial
+Motion to Dismiss.
+2
+Countercl. ¶ 5.
+3
+Id. ¶ 6.
+4
+Id. EVKii was known as Julian Bakery, Inc. prior to the parties’ asset purchase agreement. See
+id.
+5
+Id. ¶ 7.
+6
+Id. ¶ 11–14.
+7
+Id. ¶ 14–15.
+8
+Id. ¶ 16.
+
+2
+
+On or about July 8, 2022, Plaintiff acquired substantially all of the assets and
+goodwill of Julian Bakery pursuant to an asset purchase agreement (the “APA”). 9 In
+connection with the sale, the parties also executed a consulting agreement (the
+“Consulting Agreement”), under which Squier was to perform consulting services
+for Plaintiff for a term of four years.10 In return, Plaintiff was to pay Squier $250,000
+in consulting fees per year, paid on a monthly basis prorated over the term of the
+Consulting Agreement.11 In addition, Plaintiff agreed to allow Squire’s family to
+participate in Plaintiff’s health and dental insurance plans, or, in the alternative,
+reimburse the costs of health and dental insurance for Squier.12
+The Consulting Agreement contains a choice-of-law provision, under which
+the parties agreed that “[t]his Agreement shall be deemed to be made in the State of
+New York, and the validity, interpretation, construction, and performance of this
+Agreement in all respects shall be governed by the laws of the State of New York
+without regard to its principles of conflicts of law.”13
+C. THE RESTRICTIVE COVENANTS
+The Consulting Agreement imposes a series of restrictions on Squier. Section
+6(a)(i) imposes a non-competition obligation:
+
+9
+
+Id. ¶ 18; see also Countercl. Ex. C.
+Countercl. ¶ 21, Ex. A [hereinafter “Consulting Agreement”] § 1(a).
+11
+Consulting Agreement § 3(a).
+12
+Id. § 1(c).
+13
+Id. § 14.
+10
+
+3
+
+[Squier shall not] undertake, participate or carry on or be engaged or
+have any financial or other interest in, or in any other manner advise or
+assist any other Person in connection with the operation of, a
+Competing Business located in the United States [.]14
+Section 6(a)(ii) imposes the following non-recruitment obligation:
+[Squier shall not] solicit or attempt to solicit or hire any of the
+employees of [Plaintiff] who are becoming employed by [Plaintiff] in
+connection with the Contemplated Transactions to resign or leave the
+employ of [Plaintiff] or otherwise hire, employ, engage or contract any
+such employee to perform services other than for the benefit of
+[Plaintiff.]15
+Section 6(a)(iii) imposes a non-solicitation obligation:
+[Squier shall not] solicit, entice, encourage or influence, or attempt to
+solicit, entice, encourage or influence, any customer of [Plaintiff]
+(including any Person who has been a customer of [Julian Bakery] at
+any time) to alter, reduce or terminate its business relationship with the
+[Plaintiff] or its Affiliates for the direct or indirect benefit of any
+Competing Business[.]
+Finally, Section 6(a)(iv) imposes a non-disparagement obligation:
+[Squier shall not] make any derogatory, disparaging or critical negative
+statements, orally, written or otherwise, against [Plaintiff] or any of
+[Plaintiff’s] managers, directors, officers and employees in any
+communication with any Person or entity, including any actual or
+potential customer, client, investor, vendor, or business partner of
+[Plaintiff], or any third-party media outlet. Nothing herein shall prevent
+Squier from testifying truthfully in connection with any litigation,
+arbitration or administrative proceeding when compelled by subpoena,
+regulation or court order to do so.16
+
+14
+
+Id. § 6(a)(i).
+Id. § 6(a)(ii).
+16
+Id. § 6(a)(iv).
+15
+
+4
+
+These provisions (collectively, the “Restrictive Covenants”) are effective for
+a period of five years following the termination of the Consulting Agreement.17 The
+parties further agree that “it is the desire and intent of the parties hereto that the
+Restrictive Covenants be enforced to the fullest extent permissible under the laws,
+orders and public policies in each jurisdiction in which enforcement is sought[.]”18
+And in case any of the Restrictive Covenants is adjudged invalid or unenforceable
+under applicable law, Squier agrees that the provisions in question “may be reformed
+by a court, and enforced to the maximum extent permitted under law.”19
+D. ALLEGATIONS OF PROTEIN SHORTFALLS
+In December 2023, Plaintiff received a legal demand letter (the “Legal
+Demand”) that threatened legal action based on purported protein shortfalls in
+certain products sold by Plaintiff.20 The Legal Demand asserted that, according to
+third-party testing results, “the protein content in [certain products covered in the
+APA] is overstated, with the shortfalls ranging from approximately 7% to 27%.”21
+In January 2024, Plaintiff informed Squier of the Legal Demand.22 Squier responded
+that a discrepancy in nutritional content may be due to “[a]ny change to ingredient
+
+17
+
+Id. § 6(a).
+Id. § 6(c).
+19
+Id. § 8.
+20
+Countercl. ¶ 27.
+21
+Id. ¶¶ 27–28, Ex. B (Legal Demand Letter titled “Notice of False and Misleading Consumer
+Practices”).
+22
+Countercl. ¶ 30.
+18
+
+5
+
+suppliers, product formulations, manufacturing equipment, and/or recipes.”23
+Squier further posited that any protein shortfalls were likely limited due to small
+batch variations or variability in test methods, and could be rectified by simply
+adding protein content. 24
+Plaintiff chose not to follow Squier’s recommendation to add protein
+content. 25 Instead, on April 30, 2024, Plaintiff informed Squier that it had removed
+the relevant products from inventory, stopped manufacturing those products, and
+ceased the use of certain recipes and formulas.26 It also demanded reimbursement
+from Squier in the amount of $4.8 million— the estimated loss of profits it will incur
+due to its inability to produce and sell the relevant products.27 In response, Squier
+denied any liability as to the purported protein shortfalls, and demanded test results
+that showed the shortfall and damage calculations to support the $4.8 million
+figure.28 Plaintiff did not respond to Squier. 29 Since April 2024, Plaintiff has not
+made any payments under the Consulting Agreement. 30 The parties now bring their
+claims to the Court.
+
+23
+
+Id.
+Id. ¶ 31.
+25
+Id. ¶ 32.
+26
+Id. ¶ 33.
+27
+Id.
+28
+Id. ¶¶ 34–35.
+29
+Id. ¶ 36.
+30
+Id.
+24
+
+6
+
+E. PROCEDURAL HISTORY
+On June 20, 2024, Plaintiff filed the Complaint.31 On August 12, 2024,
+Defendants filed a six-count Counterclaim (the “Counterclaim”),32 asserting: breach
+of contract (Count I); 33 declaratory relief (Count II); 34 breach of the implied covenant
+of good faith and fair dealing (Count III); 35 intentional infliction of emotional
+distress (Count IV);36 unfair competition (Count V); 37 and unjust enrichment (Count
+VI). 38
+On September 20, 2024, Plaintiff filed its motion to dismiss Count II to Count
+VI of the Counterclaim. 39 The parties submitted briefings on the motion. 40 The
+Court heard oral argument on March 12, 2025 and reserved decision. 41
+III. STANDARD OF REVIEW
+When reviewing a motion to dismiss under Superior Court Civil Rule (“Rule”)
+12(b)(6), the Court must determine “whether a plaintiff may recover under any
+reasonably conceivable set of circumstances susceptible of proof under the
+31
+
+Compl. (D.I. No. 1).
+Countercl. (D.I. No. 9).
+33
+Id. ¶¶ 37–43.
+34
+Id. ¶¶ 44–50.
+35
+Id. ¶¶ 51–58.
+36
+Id. ¶¶ 59–64.
+37
+Id. ¶¶ 65–73.
+38
+Id. ¶¶ 74–77.
+39
+Pl.’s Mot. Dismiss Countercls. (D.I. No. 14).
+40
+Pl.’s Opening Br. Supp. Mot. Dismiss Countercls. (D.I. No. 14) [hereinafter “Pl.’ Mot.”]; Defs.’
+Opp’n Pl.’s Mot. Dismiss Countercls. (D.I. No. 19) [hereinafter “Defs.’ Opp’n”]; Pl.’s Reply Br.
+in Further Supp. Mot. Dismiss (D.I. No. 23) [hereinafter “Pl.’s Reply”].
+41
+D.I. No. 34.
+32
+
+7
+
+complaint.”42 Under that standard, the Court accepts all of non-movant’s wellpleaded allegations as true and draws all reasonable inferences in favor of the nonmovant.43
+
+Delaware’s pleading standard affords a liberal construction to a
+
+claimant.44 However, the Court does not accept “conclusory allegations that lack
+specific supporting factual allegations.” 45
+IV. PARTIES’ CONTENTIONS
+A. DEFENDANTS’ CONTENTIONS
+In Count I (breach of contract), which is not at issue here, Defendants allege
+that Plaintiff ceased making payments under the Consulting Agreement.46
+In Count II (declaratory judgment), Defendants ask the Court to make two
+declarations: the Restrictive Covenants are void and unenforceable because they are
+unreasonable in scope;47 and Plaintiff abandoned the Consulting Agreement when it
+stopped making payments pursuant to that Agreement.48
+For their Count III (breach of implied covenant) claim, Defendants contend
+that Plaintiff disregarded Squier’s advice, removed the products from store shelves,
+
+42
+
+RGIS Int’l Transition Holdco, LLC v. Retail Servs. WIS Corp., 2024 WL 568515, at *4 (Del.
+Super. Feb 13, 2024) (quoting Vinton v. Grayson, 189 A.3d 695, 700 (Del. Super. 2018)).
+43
+Humanigen, Inc. v. Savant Neglected Diseases, LLC, 238 A.3d 194, 199 (Del. Super. 2020).
+44
+Travelers Cas. and Sur. Co. of Am. v. Blackbaud, Inc., 2024 WL 1298762, at *6 (Del. Super.
+Mar. 27, 2024).
+45
+Id.
+46
+Countercl. ¶¶ 40–43.
+47
+Countercl. ¶¶ 45–49; Defs.’ Opp’n at 8.
+48
+Countercl. ¶ 50.
+
+8
+
+and discontinued entire product lines, all of which are bad faith actions aimed to
+concoct a pretext to cease payments under the Consulting Agreement. 49
+In Count IV (intentional infliction of emotional distress), Defendants assert
+that Plaintiff terminated payments under the Consulting Agreement despite knowing
+that Squier relies on those payments to provide for his family. 50
+In Count V (unfair competition), Defendants contend that the non-compete
+clause contained in the Consulting Agreement violates Section 16600 of the
+California Business and Profession Code.51
+
+Therefore, Defendants seek an
+
+injunction “prohibiting [Plaintiff] from including any unlawful restrictive covenants
+in their agreements with individuals who are or were employed by [Plaintiff] in
+California[.]”52
+In Count VI, Defendants allege that Plaintiff was unjustly enriched because it
+received benefits from Defendants’ consulting services but refused to pay them in
+accordance with the Consulting Agreement.53 Defendants maintain that they may
+plead this claim despite the existence of a valid contract—the Consulting
+Agreement—because that contract may be found invalid. 54
+
+49
+
+See Countercl. ¶¶ 51–58; Defs.’ Opp’n at 16–17.
+Countercl. ¶¶ 59–64.
+51
+Id. ¶¶ 65–69.
+52
+Id. ¶ 70
+53
+Id. ¶ 75.
+54
+Defs.’ Opp’n at 22–23.
+50
+
+9
+
+B. PLAINTIFF’S CONTENTIONS
+Plaintiff moves to dismiss Counts II to VI of the Counterclaim. As to Count
+II (declaratory judgment), Plaintiff contends that the Restrictive Covenants are
+enforceable because a more permissive standard applies when reviewing restrictive
+covenants executed in connection with a sale of a business. 55 Plaintiff further
+maintains that Defendants fail to plead facts supporting a claim of abandonment.56
+As to Count III (breach of implied covenant), Plaintiff maintains that the claim
+fails because it is duplicative of Defendants’ breach of contract claim contained in
+Count I. 57 As to Count IV (intentional infliction of emotional distress), Plaintiff
+argues that Defendants fail to plead the requisite elements of extreme and outrageous
+conduct and severe emotional distress. 58
+
+For Defendants’ Count V (unfair
+
+competition) claim, Plaintiff points out that this Court lacks jurisdiction to issue
+injunctive relief. 59 As to Count VI (unjust enrichment), Plaintiff asserts this claim
+should fail because the Consulting Agreement governs compensation for Squier’s
+consulting services.60
+
+55
+
+Pl.’s Mot. at 12–13.
+Id. at 17–18.
+57
+Id. at 20–23; Pl.’s Reply at 8–9.
+58
+Pl.’s Mot. at 25–30; Pl.’s Reply at 8–9.
+59
+Pl.’s Mot. at 30–31.
+60
+Id. at 32–34.
+56
+
+10
+
+V. DISCUSSION
+A. DECLARATORY JUDGMENT
+Defendants seek a declaratory judgment that (1) the Restrictive Covenants are
+void and unenforceable and (2) that Plaintiff has abandoned the Consulting
+Agreement. 61
+(a) The Restrictive Covenants
+Under New York law, “restrictive covenants in contracts for the sale of a
+business, which involve the transfer of goodwill, are enforceable because a buyer of
+a business should be permitted to restrict its seller’s freedom of trade so as to prevent
+the latter from recapturing and utilizing, by competition, the good will of the very
+business which it transferred for value.”62 However, those restrictive covenants are
+not without limits. Specifically, the restraint imposed by a restrictive covenant must
+be reasonable, that is, “not more extensive, in terms of time and space, than is
+reasonably necessary to the buyer for the protection of his legitimate interest in the
+enjoyment of the asset bought.”63
+When determining whether the scope of a restrictive covenant is reasonable,
+the Court must consider “the particular facts and circumstances giving context to the
+
+61
+
+Countercl. ¶¶ 49–50.
+Twitchell Tech. Prods., LLC v. Mechoshade Sys., LLC, 208 N.Y.S.3d 657, 665–66 (App. Div.
+2024) (citation modified) (quoting Purchasing Assocs., Inc. v. Weitz, 13 N.Y.2d 267, 271 (1963)).
+63
+Purchasing Assocs., 13 N.Y.2d 267 at 271–72 (emphasis added).
+62
+
+11
+
+agreement, the type of business involved, [and] the circumstances underlying the
+sale.” 64 Other relevant factors include “the size and location of the market areas to
+be served by the parties and the length of time needed to provide [the buyer] with a
+reasonable period in which to secure his ownership in the good will of the agency.”65
+Defendants contend that the Restrictive Covenants are unreasonable and
+impose a greater restraint than what is necessary to protect Plaintiff’s legitimate
+interests.66 Defendants point out that the Restrictive Covenants are unrestricted
+geographically and remain effective for a period of five years after the Consulting
+Agreement is terminated.67
+Determining the reasonableness of the Restrictive Covenants requires
+examining the particular facts and circumstances relating to the sale, and the
+characteristics of the business. 68 The fact-specific nature of this analysis is evident
+in case law, where New York courts have found a one-year covenant with a
+worldwide scope unreasonable under some circumstances,69 yet deemed a five-year
+
+64
+
+Hakakian v. Think Bronze, LLC, 2010 WL 5559030 (N.Y. Sup. Ct. Dec. 22. 2010).
+Kraft Agency, Inc. v. Delmonico, 494 N.Y.S.2d 77, 77 (App. Div. 1985).
+66
+Defs.’ Opp’n at 8.
+67
+Id.
+68
+See BDO Seidman v. Hirshberg, 93 N.Y.2d 382, 390 (1999); Hakakian, 2010 WL 5559030.
+69
+See Silipos, Inc. v. Bickel, 2006 WL 2265055, at *6 (S.D.N.Y. Aug. 8, 2006) (declaring a noncompetition covenant unenforceable); see also Silipos, Inc. v. Bickel, 2006 WL 2265055, at *6
+(S.D.N.Y. Aug. 8, 2006) (“New York courts rarely find worldwide restrictions reasonable in any
+context”).
+65
+
+12
+
+covenant with an unlimited geographic scope reasonable in other instances.70
+Therefore, the Court cannot assess reasonableness solely based on the Restrictive
+Covenants’ length and geographic scope without a fuller factual record. At present,
+Defendants have sufficiently pleaded their declaratory judgment claim as to the
+Restrictive Covenants. 71
+(b) Alleged Abandonment of the Consulting Agreement
+In the same Count, Defendants seek a declaration that Plaintiff has abandoned
+the Consulting Agreement. 72 The Court does not believe this claim is supported by
+the allegations contained in the Counterclaim. 73 But it need not make such a finding
+here, because piecemeal dismissal of parts of a single count is disfavored under Rule
+
+70
+
+See Brintec Corp. v. Akzo, N.V., 514 N.Y.S.2d 18, 18 (App. Div. 1987) (granting injunction
+enforcing a non-competition covenant); see also Devos, Ltd. v. Record, 2015 WL 9593616, at *13
+(E.D.N.Y. Dec. 24, 2015) (collecting cases upholding covenants of expansive or unlimited
+geographic scope).
+71
+It is unclear from the pleadings whether the parties’ disagreement regarding the Restrictive
+Covenant has ripened into an actual controversy to support a declaratory judgment claim. See XL
+Specialty Ins. Co. v. WMI Liquidating Tr., 93 A.3d 1208, 1218 (Del. 2014) (“Generally, dispute
+will be deemed ripe if litigation sooner or later appears to be unavoidable and where the material
+facts are static.” (internal citation omitted)). However, because neither party raised this issue, the
+Court will allow the claim to proceed for further development of the factual record.
+72
+Countercl. ¶ 50.
+73
+New York courts treat a contract as abandoned “when one party acts inconsistent with the
+existence of the contract and the other party acquiesces in that behavior.” EMF Gen. Contracting
+Corp v. Bisbee, 774 N.Y.S.2d 39, 43 (App. Div. 2004). Even if Plaintiff’s alleged refusal to pay
+is inconsistent with its obligations under the Consulting Agreement, Defendants allege no facts to
+show that they have acquiesced to that conduct. Quite the contrary, Defendants have brought this
+action to enforce the Consulting Agreement.
+
+13
+
+12(b)(6).74 Accordingly, Plaintiff’s partial motion to dismiss is DENIED as to
+Count II.
+B. BREACH OF IMPLIED COVENANT OF GOOD FAITH AND FAIR DEALING
+Under New York law, the implied covenant of good faith and fair dealing is
+implicit in every contract.75 It “embraces a pledge that neither party will have the
+effect of destroying or injuring the rights of the other party to receive the fruit of the
+contract.”76 To sufficiently allege a breach of an implied covenant, “the plaintiff
+must allege facts which to tend to show that the defendant sought to prevent
+performance of the contract or to withhold its benefit from the plaintiff.” 77
+On the other hand, a cause of action alleging breach of the implied covenant
+is impermissible if it is duplicative of a cause of action alleging breach of contract.78
+Hence, an implied covenant claim can survive a motion to dismiss “only if it is based
+on allegations different than those underlying the accompanying breach of contract
+claim and if the relief sought is not intrinsically tied to the damages allegedly
+resulting from the breach of contract.”79 Defendants’ claim fails under this standard.
+
+74
+
+See, e.g., ET Aggregator, LLC v. PFJE AssetCo Holdings LLC, 2023 WL 8535181, at *7 (Del.
+Super. Dec. 8, 2023) (“Civil Rule 12(b)(6) does not permit piecemeal dismissals of parts of a
+claim.”).
+75
+Dalton v. Educ. Testing Serv., 87 N.Y.2d 384, 389 (1995).
+76
+Id.
+77
+Aventine Inv. Mgt., Inc. v. Canadian Imperial Bank of Commerce, 697 N.Y.S.2d 128, 130 (App.
+Div. 1999).
+78
+See Harris v. Provident Life and Accident Ins. Co., 310 F.3d 73, 80 (2d Cir. 2002).
+79
+Rojas v. Don King Prods., Inc., 2012 WL 760336, at *3 (S.D.N.Y. Mar. 6, 2012) (emphasis
+added).
+
+14
+
+Defendants’ implied covenant claim is essentially premised on the same fact
+and purported damage that support its breach of contract claim—that Plaintiff
+refused to pay the amounts allegedly due under the Consulting Agreement.80 In an
+attempt to distinguish the claims, Defendants argue that “[f]or the breach of the
+implied covenant of good faith and fair dealing, the wrong is Plaintiff’s bad faith
+conduct in response to the alleged protein shortfall issues,” such as “prematurely
+removing product from store shelves, discontinuing entire product lines, precluding
+Squier from participating in the defense of the purported claims, and refusing to
+consult with Squier on assessing and/or resolving the issue.”81 But Defendants do
+not allege that any distinct damages resulted from that conduct. On the contrary,
+Defendants’ counsel admitted at oral argument that the alleged bad faith conduct is
+actionable because its purpose was to “create a pretext to avoid paying Mr. Squier
+under the Consulting Agreement,” and that “the ultimate damages may be the same”
+for both claims. Therefore, the damage pleaded for the breach of implied covenant
+is “intrinsically tied” to the damage resulting from the breach of contract.82
+
+80
+
+Countercl. ¶ 54; Defs.’ Opp’n at 17 (reiterating a breach of implied covenant because “Plaintiff
+was well aware that Squier was entirely reliant upon revenue from the asset purchase (via the
+Consulting Agreement) and vulnerable to a bad faith refusal by Plaintiff to pay him what was owed
+under the Consulting Agreement”).
+81
+Defs.’ Opp’n at 17.
+82
+See Rojas, 2012 WL 760336, at *3; Canstar v. J.A. Jones Const. Co., 622 N.Y.S.2d 730, 730
+(App. Div. 1995).
+
+15
+
+Accordingly, Defendants’ partial motion to dismiss as to Count III is
+GRANTED.
+C. INTENTIONAL INFLICTION OF EMOTIONAL DISTRESS
+Defendants’ attempt to set forth a claim for intentional infliction of emotional
+distress (“IIED”) fails. An IIED action requires a party to plead “(i) extreme and
+outrageous conduct; (ii) intent to cause, or disregard of a substantial probability of
+causing, severe emotional distress; (iii) a causal connection between the conduct and
+injury; and (iv) severe emotional distress.”83
+
+The element of “extreme and
+
+outrageous conduct” serves an important gatekeeping function. 84 In order to state a
+claim, the pleading must allege conduct that is “so outrageous in character, and so
+extreme in degree, as to go beyond all possible bounds of decency, and to be
+regarded as atrocious, and utterly intolerable in a civilized community.85 This
+standard is “strict, rigorous, and difficult to satisfy.”86
+Defendants allege that Plaintiff’s refusal to compensate Squier under the
+Consulting Agreement caused emotional and financial hardship for Squier and his
+
+83
+
+Howell v. New York Post Co., 81 N.Y.2d 115, 121 (1993).
+Brown v. Riverside Church in City of New York, 216 N.Y.S.3d 144, 149 (App. Div. 2024) (“The
+element of extreme and outrageous serves two purposes: filter out petty and trivial complaints that
+do not belong in court, and assure that a plaintiff’s claim of severe emotional distress is genuine.”);
+see also Drimer v. Zionist Org. of Am., 150 N.Y.S.3d 48, 50 (App. Div. 2021) (“Whether or not
+the requisite outrageousness of the conduct has been satisfied by the allegation is, in the first
+instance, an issue of law for judicial determination.” (citation modified)).
+85
+Howell, 81 N.Y.2d at 122.
+86
+Scollar v. City of N.Y., 74 N.Y.S.3d 173, 178 (App. Div. 2018).
+84
+
+16
+
+family, especially because Squier relied on those funds “to provide for his and his
+family’s financial and medical needs. 87 This allegation does not rise to the level of
+outrageousness necessary to support a valid IIED claim. Indeed, New York courts
+have repeatedly declined to recognize an IIED claim where, as here, it is predicated
+on a purported intentional breach of contract, even if it allegedly caused hardship.88
+Furthermore, Defendants have failed to plead specific facts that they have
+suffered severe emotional distress. Defendants merely state, in a conclusory fashion,
+that they “suffered severe and extreme emotional distress as an actual and proximate
+cause of Plaintiff’s outrageous conduct.” 89 That is insufficient. 90 Accordingly,
+Defendants have failed to sufficiently allege a claim for IIED, and Plaintiff’s partial
+motion to dismiss is GRANTED as to Count IV.
+
+87
+
+Countercl. ¶ 21.
+See MaGee v. Paul Revere Life Ins. Co., 954 F. Supp. 582, 587 (E.D.N.Y. 1997) (refusing to
+find the defendant’s denial of disability insurance benefits that interfered with the plaintiff’s
+medical treatment extreme and outrageous); Seifts v. Consumer Health Sols. LLC, 61 F. Supp. 3d
+306, 324 (S.D.N.Y. 2014) (finding an intentional breach of a health insurance contract not extreme
+and outrageous); Nwagboli v. Teamwork Transp. Corp., 2009 WL 4797777, at *5 (S.D.N.Y. Dec.
+7, 2009) (declining to find a breach of contract extreme and outrageous when it allegedly caused
+the plaintiffs to be “emotionally distressed, fear, and apprehensive due to loss of property and loss
+of business opportunities”); Rocco v. Town of Smithtown, 645 N.Y.S.2d 187, 187 (App. Div. 1996)
+(holding that the breach of a construction contract does not constitute an extreme and outrageous
+conduct).
+89
+Countercl. ¶ 63.
+90
+See Grice v. McMurdy, 498 F. Supp. 3d 400, 414 (W.D.N.Y. 2020) (holding that the severity
+element is not sufficiently pleaded when the complaint does not allege “any information pertaining
+to the nature of Plaintiff’s alleged severe emotional distress”).
+88
+
+17
+
+D. UNFAIR COMPETITION
+Defendants also assert a claim for unfair competition. This claim seeks an
+injunction prohibiting Plaintiff from including unlawful restrictive covenants in the
+Consulting Agreement.91 Such relief is outside this Court’s jurisdiction, because
+injunctive relief is an equitable remedy under the exclusive jurisdiction of the Court
+of Chancery. 92 Accordingly, the claim is dismissed without prejudice so that
+Defendants can properly pursue their claim in another forum. 93
+E. UNJUST ENRICHMENT
+Defendants also plead unjust enrichment in the alternative. 94
+
+Unjust
+
+enrichment is a quasi-contract claim,95 and quasi-contract remedies are generally
+unavailable “where there exists a valid and enforceable agreement governing the
+particular subject matter.” 96 In other words, “[a]n unjust enrichment claim is not
+available where it simply duplicates, or replaces, a conventional contract . . .
+claim.”97 However, this does not mean that a breach of contract claim and a claim
+
+91
+
+Countercl. ¶ 70.
+Nat’l Indus. Group (holding) v. Carlyle Inv. Mgmt., 67 A.3d 373, 382 (Del. 2013); see also
+Reylek v. Albence, 2023 WL 142522, at *3 (Del. Super. Jan. 10, 2023) (“Delaware, nearly uniquely
+among the other states, preserves the distinction between law and equity.” (internal quotation
+omitted)).
+93
+See RBC Cap. Mkts, LLC v. Educ. Loan Trust IV, 87 A.3d 632, 644 (Del. 2014) (“Ordinarily, a
+dismissal for lack of subject matter jurisdiction . . . will not operate as a final decree that bars later
+claims.”).
+94
+Countercl. ¶ 75–77.
+95
+Georgia Malone & Co. v. Rieder, 19 N.Y.3d 511, 516 (2012).
+96
+Kramer v. Greene, 36 N.Y.S.3d 448, 451 (App. Div. 2016).
+97
+Corsello v. Verizon New York, Inc., 18 N.Y.3d 777, 790 (2012).
+92
+
+18
+
+of unjust enrichment cannot be pleaded simultaneously. Both claims may survive
+when there is “bona fide dispute as to the existence of a contract or the application
+of a contract in the dispute in issue[.]” 98
+Here, Plaintiff contends that the unjust enrichment claim—which is based on
+Plaintiff’s refusal to pay Squier for his consulting services—should fail because the
+Consulting Agreement explicitly covers payment for Squier’s services. 99
+
+In
+
+response, Defendants suggest that if the Restrictive Covenants are adjudged void
+and unenforceable as they request in Count II, that could alter the Consulting
+Agreement to such a degree as to call its validity into question. 100
+The Court is not convinced that finding the Restrictive Covenants
+unenforceable would in turn invalidate the Consulting Agreement, “[b]ut a court is
+not required to wrestle at the pleading stage how one claim might interact with
+another.”101
+
+The Court will refrain from any premature pondering as to the
+
+interaction between Defendants’ claims and permit the claim to proceed for now.
+Accordingly, Plaintiff’s motion to dismiss is DENIED as to Count VI of the
+Counterclaim.
+VI. CONCLUSION
+
+98
+
+Kramer, 36 N.Y.S.3d at 452.
+Pl.’s Mot. at 33–34.
+100
+Countercl. ¶¶ 44–49; Defs.’ Opp’n at 22–23.
+101
+Garfield on behalf of ODP Corp. v. Allen, 277 A.3d 296, 361 (Del. Ch. 2022).
+99
+
+19
+
+For the foregoing reasons, Plaintiff’s partial motion to dismiss is hereby
+GRANTED as to Counts III, IV, and V, and DENIED as to Counts II and VI. In
+addition, Plaintiff’s unopposed 102 motion to strike Defendants’ jury demand103 is
+hereby GRANTED.
+IT IS SO ORDERED.
+
+_________________________
+Sheldon K. Rennie, Judge
+
+102
+
+Defs.’ Opp’n at 2 n.1 (“Defendants are not opposing Plaintiff’s Motion to Strike Defendants’
+Jury Demand.”).
+103
+Pls.’ Mot. Strike Defs.’ Jury Demand (D.I. No. 15).
+
+20
+
+
