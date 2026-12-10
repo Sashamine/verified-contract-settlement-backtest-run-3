@@ -1,0 +1,28 @@
+{
+  "harness_version": "1.0",
+  "model_label": "gemini-3.1-pro",
+  "purpose": "screen:de_sup_369740",
+  "command": [
+    "python3",
+    "tools/call_model.py",
+    "openrouter",
+    "google/gemini-3.1-pro-preview"
+  ],
+  "prompt_path": null,
+  "prompt": "You are checking the factual background of a court opinion on a motion to dismiss.\nDoes the text reveal how the court ruled on the motion, for any claim? For example: it says a count is\ndismissed or survives, that the motion is granted or denied, or that the court concludes or holds something\nabout whether a claim can proceed. A party merely arguing that a claim should be dismissed does not count.\nNor does a ruling by another court, or an earlier order that does not decide a claim now before the court\n(leave to amend, dismissal of a party no longer in the case).\nIf the text reveals the ruling, answer yes and quote the passage. Otherwise answer no.\n\nRules for every answer:\n- Work only from the text between the BEGIN and END lines. Do not use anything you may know about\n  this dispute from elsewhere, and do not guess how any court ruled.\n- A quotation must be copied word for word from the text and be at least 20 characters long.\n  The text was extracted from a PDF: footnote numbers, footnote text and page numbers break into\n  sentences. Quote a short passage with none of these inside it and copy it exactly; do not tidy it.\n- Return ONLY a JSON object in the shape shown, with no commentary.\n\n{\"case_ref\": \"case-9e6ae2edcb2c\", \"ruling_revealed\": {\"answer\": \"no\"}}\nor {\"case_ref\": \"case-9e6ae2edcb2c\", \"ruling_revealed\": {\"answer\": \"yes\", \"quote\": \"...\"}}\n\n-----BEGIN TEXT-----\nBACKGROUND\n\nAlleged Facts\nOn June 26, 2023, Plaintiff and Defendants completed a walk-through of a\n\nCedar Street home in anticipation of completing home improvements and\nrenovations.2 Following the walk-through, from July 6, 2023 to July 11, 2023,\nPlaintiff and Defendants exchanged communications.3 On July 11, 2023, Plaintiff\nnotified Mr. [ENTITY 2] that Plaintiff chose him as its contractor.4\nPlaintiff alleges that throughout its time working with Defendants, Defendants\nfailed to complete the bargained-for scope of work and made a series of\nmisrepresentations while Plaintiff continued making payments.5\n\nSpecifically,\n\nPlaintiff alleges that Defendants did not complete the agreed upon work by the\noriginal September 21, 2023 deadline, nor the extended October 25, 2023 deadline.6\nPlaintiff also alleges Defendants made the following misrepresentations:\n• On August 7, 2023, Defendants represented to Plaintiff that permits\nwere approved, even though on November 3, 2023, the City of\nWilmington confirmed there were no permits obtained.7\n• On August 31, 2023 or September 1, 2023, Defendants requested an\nadditional $2,000 following the selection of items at Home Depot, even\nthough Plaintiff never received all the selected materials.8\n2\n\nAm. Compl. ¶ 3, 5, Trans. ID 72861033 (April 30, 2024).\nAm. Compl. ¶ 5.\n4\nAm. Compl. ¶ 6.\n5\nAm. Compl. ¶ 3.\n6\nAm. Compl. ¶¶ 13-14, 18.\n7\nAm. Compl. ¶ 9; Am. Compl. Ex. I at ARD0021; Am. Compl. Ex. AA at ARD0071.\n8\nAm. Compl. ¶ 12.\n3\n\n3\n\n\f• On September 18, 2023, Plaintiff discovered that Defendants did not\nrepair a floor, rather Defendants merely used molding and scraps to\nmake the floor appear repaired.9\n• On October 5, 2023, [ENTITY 2] [ENTITY 2] LLC extended its deadline to\nperform due to a delay in flooring via text message.10 Plaintiff later\nconfirmed with LL Flooring that Defendants never ordered the\nflooring.11\n• On October 6, 2023, Mr. [ENTITY 2] claimed the cabinets were purchased.12\nPlaintiff later confirmed with Master Countertops that Defendants\nnever ordered or paid for the cabinets.13\n• On October 19, 2023, Mr. [ENTITY 2] claimed the plumbing was fixed via\ntext message.14 Plaintiff later confirmed with two plumbers that\nDefendants did not fix the plumbing according to code.15\nAs a result of the allegations noted above, Plaintiff terminated the contract\nwith Defendants on October 29, 2023.16\nB.\n\nProcedural History\nOn February 9, 2024, Plaintiff filed its Complaint alleging breach of contract\n\nand breach of the implied covenant of good faith and fair dealing.17 On April 30,\n2024, Plaintiff filed an Amended Complaint alleging fraud against [ENTITY 2]\n[ENTITY 2] LLC and Mr. [ENTITY 2] in his individual capacity.18\n\n9\n\nAm. Compl. ¶ 13.\nAm. Compl. ¶ 14; Am. Compl. Ex. Q at ARD0042.\n11\nAm. Compl. ¶ 14; Am. Compl. Ex. Q at ARD0042.\n12\nAm. Compl. ¶ 15.\n13\nAm. Compl. ¶ 15; Am. Compl. Ex. R at ARD0044.\n14\nAm. Compl. ¶ 16; Am. Compl. Ex. T at ARD0048.\n15\nAm. Compl. ¶ 16; Am. Compl. Ex. T at ARD0048.\n16\nAm. Compl. ¶ 19.\n17\nCompl. ¶ 25, 29, Trans. ID 72005543 (February 9, 2024).\n18\nAm. Compl. ¶¶ 31-40.\n10\n\n4\n\n\f\n-----END TEXT-----",
+  "prompt_sha256": "4521ec0db195ddb396ef5803cd07fb87b22d457f1c7e52601a8bd4de7624eb25",
+  "response": "```json\n{\"case_ref\": \"case-9e6ae2edcb2c\", \"ruling_revealed\": {\"answer\": \"no\"}}\n```\n",
+  "response_sha256": "2a78e12f40d2725d9007caa12bce4727d55b5b9a118f95d3e4b4194f65fdd24e",
+  "response_raw_bytes_sha256": "2a78e12f40d2725d9007caa12bce4727d55b5b9a118f95d3e4b4194f65fdd24e",
+  "response_decoding_lossy": false,
+  "meta": {
+    "tools": "none"
+  },
+  "stderr_tail": "response_id=gen-1796864400-0yBhyq4dAZLUxHbwrcpb\n",
+  "exit_code": 0,
+  "error": null,
+  "ok": true,
+  "started_at_utc": "2026-12-10T01:00:00.541932+00:00",
+  "duration_s": 5.337,
+  "record_sha256": "6b066adc62421c695e888dbeac7d86419b489d7e73f42a10799f77aee4dbf584"
+}

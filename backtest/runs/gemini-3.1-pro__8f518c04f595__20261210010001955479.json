@@ -1,0 +1,28 @@
+{
+  "harness_version": "1.0",
+  "model_label": "gemini-3.1-pro",
+  "purpose": "screen:de_sup_372910",
+  "command": [
+    "python3",
+    "tools/call_model.py",
+    "openrouter",
+    "google/gemini-3.1-pro-preview"
+  ],
+  "prompt_path": null,
+  "prompt": "You are checking the factual background of a court opinion on a motion to dismiss.\nDoes the text reveal how the court ruled on the motion, for any claim? For example: it says a count is\ndismissed or survives, that the motion is granted or denied, or that the court concludes or holds something\nabout whether a claim can proceed. A party merely arguing that a claim should be dismissed does not count.\nNor does a ruling by another court, or an earlier order that does not decide a claim now before the court\n(leave to amend, dismissal of a party no longer in the case).\nIf the text reveals the ruling, answer yes and quote the passage. Otherwise answer no.\n\nRules for every answer:\n- Work only from the text between the BEGIN and END lines. Do not use anything you may know about\n  this dispute from elsewhere, and do not guess how any court ruled.\n- A quotation must be copied word for word from the text and be at least 20 characters long.\n  The text was extracted from a PDF: footnote numbers, footnote text and page numbers break into\n  sentences. Quote a short passage with none of these inside it and copy it exactly; do not tidy it.\n- Return ONLY a JSON object in the shape shown, with no commentary.\n\n{\"case_ref\": \"case-93fdc17ba1b6\", \"ruling_revealed\": {\"answer\": \"no\"}}\nor {\"case_ref\": \"case-93fdc17ba1b6\", \"ruling_revealed\": {\"answer\": \"yes\", \"quote\": \"...\"}}\n\n-----BEGIN TEXT-----\nII.\n\nFACTUAL AND PROCEDURAL BACKGROUND1\nCSI is an electrical subcontractor that was the successful bidder for the\n\nelectrical work to construct a new elementary school, Crystal Run Elementary\n[ENTITY 2] (“the Project”), for the [ENTITY 2].2 The Electrical Contract (“the Contract”)\nwas prepared using AIA Document A132-2019.3\n\nThe Contract sum was\n\n$2,086,400.00.4 The Contract provides that the Project’s Construction Manager\n(“CM”) will create, publish, and update or revise the formal Project Construction\n\n1\n\nThe following facts are drawn from the Complaint and documents incorporated by\nreference. Windsor I, LLC v. CW Capital Asset Mgmt. LLC, 238 A.3d 863, 873 (Del.\n2020). Citations in the form of “Ex. __” refer to documents attached to the\nComplaint.\n2\n\nCompl. ¶ 1.\n\n3\n\nCompl. ¶ 13.\n\n4\n\nCompl. ¶ 13.\n2\n\n\fSchedule throughout the Project’s construction.5 The Contract also provides for an\ninitial review and decision process overseen by the Project’s architect for certain\nclaims or disputes.6\nBy no fault of CSI, the Project was delayed from the beginning.7 To remedy\nthese delays, the [ENTITY 2] compressed CSI’s work schedule and engaged other\nelectrical subcontractors to complete CSI’s scope of work.8 This engagement led to\nCSI’s constructive discharge.9 Additionally, throughout the Project, the [ENTITY 2]\nfailed to issue contractually required schedules and instead, issued informal\nschedules on an ad hoc basis.10 Lastly, CSI contends that the [ENTITY 2] failed to pay\nCSI for work performed, wrongfully projected its failures onto CSI, and wrongfully\nback-charged CSI for costs attributable to the [ENTITY 2].11 Despite the [ENTITY 2]’s\nconduct, CSI performed its obligations under the Contract.12\nOn November 7, 2023, CSI filed its Complaint seeking damages for breach of\ncontract (“Count I”) and breach of covenant of good faith and fair dealing (“Count\n\n5\n\nCompl. ¶ 15.\n\n6\n\nEx. B at Article 15 (“Claims and Disputes”).\n\n7\n\nCompl. ¶ 6.\n\n8\n\nCompl. ¶ 8.\n\n9\n\nCompl. ¶ 8.\n\n10\n\nCompl. ¶ 9.\n\n11\n\nCompl. ¶ 10.\n\n12\n\nCompl. ¶ 10.\n3\n\n\fII”), relating to the [ENTITY 2]’s alleged failure to pay CSI for completed electrical\nwork, allow CSI additional time to complete its work, and increase CSI’s fixed price\ncontract for the hiring of additional workers.13 In response, the [ENTITY 2] moves under\nSuperior Court Civil Rule 12(b)(6) for failing to state a claim upon which relief can\nbe granted.14\n\n-----END TEXT-----",
+  "prompt_sha256": "8f518c04f5959f0ee21ada3a1212a796ad723c41f7c9c46168f3196711b966c3",
+  "response": "```json\n{\"case_ref\": \"case-93fdc17ba1b6\", \"ruling_revealed\": {\"answer\": \"no\"}}\n```\n",
+  "response_sha256": "bae13461153b892ee67ac0223076b43b3fe526f306af9ea697056b20bae26ef6",
+  "response_raw_bytes_sha256": "bae13461153b892ee67ac0223076b43b3fe526f306af9ea697056b20bae26ef6",
+  "response_decoding_lossy": false,
+  "meta": {
+    "tools": "none"
+  },
+  "stderr_tail": "response_id=gen-1796864402-WCyQRC8K4BtcoCTNadSb\n",
+  "exit_code": 0,
+  "error": null,
+  "ok": true,
+  "started_at_utc": "2026-12-10T01:00:01.955479+00:00",
+  "duration_s": 4.075,
+  "record_sha256": "f37a92b6d8c423103dec547c9f556a847ec0fcaa6ebb48f585bf5d63dfcb4439"
+}
