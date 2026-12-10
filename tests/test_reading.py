@@ -550,6 +550,19 @@ class TestProbe(unittest.TestCase):
         self.assertEqual((summary["items_that_count"], summary["items_reported_only_because_a_vendor_may_have_seen_the_opinion"]), (0, 1))
         self.assertEqual(summary["results"]["reported_only"][0]["result"], "discretion")
 
+    def test_an_agreement_run_counts_opinions_vendors_may_have_seen_and_asks_nothing_about_courts(self):
+        fx = Fx(tempfile.mkdtemp(dir=self._tmp.name), alpha_cutoff="2026-08-01", gamma_cutoff=None)
+        for v in VENDORS:
+            for item in probe.practice_items():
+                fx.say(v, "find", {"complaint": [], "terms": []}, ref=item.ref)
+            fx.say(v, "find", {"complaint": [SPAN(8, 8)], "terms": [SPAN(7, 7)]})
+            fx.say(v, "decide", {"decisive": {"k1": "c1"}, "answers": {"c1": {"k1": "permits_fixed"}}})
+        _, report, _ = fx.run("run", "--purpose", "agreement")
+        summary = report["summary"]
+        self.assertEqual((summary["purpose"], summary["items_that_count"]), ("agreement", 1))
+        self.assertTrue(summary["conclusions"]["no_wrong_fails"].startswith("not asked"))
+        self.assertEqual(summary["decisive"]["of_those_read_the_same_by_all_three"], 1)
+
     def test_decisive_agreement_is_measured_against_chance(self):
         self.assertAlmostEqual(probe.decisive_chance(3), 1 - 24 / 64)        # three passages and "none"
         self.assertLess(probe.decisive_chance(2), 1.0)

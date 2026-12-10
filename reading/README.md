@@ -110,6 +110,33 @@ The kit's `register` refuses a model list with no formalizer. One model is marke
 satisfy it; no formalizer run is made, and the kit's own score (which would report those runs
 missing) is not used for anything here.
 
+## Run 3 found nothing to test on, so the question is split in two
+
+The revised rule found 4 federal and 68 Delaware opinions in its window and kept none that decide an
+implied-covenant count (operator, December 9, 2026; counts only, no outcome seen). There are no
+rulings yet that two of the three vendors cannot have seen and that version 1 was not tuned on. So
+the two things the experiment asks are separated, each with a source that can answer it honestly:
+
+**Run 3a, do the readers agree (now).** Whether vendors point at the same complaint, name the same
+decisive passage and read it the same way does not depend on what the court did, so it can be
+measured on opinions the vendors may have seen. Selection rule, fixed before any case is added:
+Delaware Court of Chancery and Superior Court opinions decided 2024-01-01 to 2025-11-29, from the
+official Delaware courts opinions site with run 2's funnel, keeping those that decide an
+implied-covenant count under Delaware law on a Rule 12(b)(6) motion. None has been read here. It runs
+in the run-3 repository (no case had been added) with `--purpose agreement`: the agreement and
+pointing rules below apply to every item; nothing is concluded about what courts did, and those
+numbers are reported only. Memory could make vendors agree more than they otherwise would; that is
+declared, and is why this run concludes nothing about courts. If it yields fewer than 8 items, it is
+reported as too small.
+
+**Run 4, does it get claims right (prospective).** Version 2 is frozen as it stands after run 3a.
+Every ruling in scope (Delaware's own courts, and federal courts applying Delaware law) decided after
+run 4 is registered is added as it is published, by the same funnel, and the full experiment is run
+on it. No vendor can have seen any of them, and nobody here can have tuned on them. Its conclusions
+are drawn when at least 8 implied-covenant claims have agreed rulings. At run 2's rate (14 such
+claims in about eleven months) that is roughly six months. If run 3a shows the readers do not agree,
+run 4 waits for a fixed version and is registered then.
+
 ## What the numbers are for, written before any version-2 run
 
 | Question | Rule | If it goes the wrong way |

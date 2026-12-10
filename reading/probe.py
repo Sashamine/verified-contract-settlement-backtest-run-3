@@ -382,7 +382,7 @@ def _tally(values: list[str]) -> dict[str, int]:
     return {name: values.count(name) for name in sorted(set(values))}
 
 
-def counts(row: dict[str, Any]) -> bool:
+def counts_for_courts(row: dict[str, Any]) -> bool:
     """Whether a row counts toward the conclusions: an opinion, a scored kind of claim, and decided
     after the training cutoff plus the buffer of all vendors but at most one. Every result needs all
     three vendors to agree, so one vendor remembering a ruling cannot settle or open a claim alone;
@@ -461,7 +461,15 @@ def decisive_chance(candidates: int) -> float:
     return 1 - k * (k - 1) * (k - 2) / k ** 3
 
 
-def summarize(rows: list[dict[str, Any]], vendors: dict[str, str]) -> dict[str, Any]:
+def summarize(rows: list[dict[str, Any]], vendors: dict[str, str], purpose: str = "full") -> dict[str, Any]:
+    """`purpose` "agreement": a run on opinions the vendors may have seen, which can only say whether
+    the readers agree. Every implied-covenant opinion counts for the agreement and pointing rules,
+    and nothing is concluded about what courts did; those numbers are reported only."""
+    def counts(row: dict[str, Any]) -> bool:
+        if purpose == "agreement":
+            return row["source"] == "opinion" and row["kind"] in SCORED_KINDS
+        return counts_for_courts(row)
+
     done = [r for r in rows if r["state"] == "done"]
 
     def pointing(source: str) -> dict[str, Any]:
@@ -574,6 +582,7 @@ def summarize(rows: list[dict[str, Any]], vendors: dict[str, str]) -> dict[str, 
         "thresholds_written_before_any_run": THRESHOLDS,
     }
     summary["lone_dissent_on_agreed_decisive_passages"] = lone_dissents(scored)
+    summary["purpose"] = purpose
     summary["conclusions"] = conclusions(summary, len(done) == len(rows))
     return summary
 
@@ -591,7 +600,9 @@ def conclusions(summary: dict[str, Any], complete: bool) -> dict[str, Any]:
         return {"run": f"void: one vendor's answers were unusable {worst:.0%} of the time"}
     court, decisive, pointing = summary["against_court"], summary["decisive"], summary["complaint_pointing"]["opinions"]
     out: dict[str, Any] = {"run": "usable"}
-    if court["wrong_fails"] > t["wrong_fails_on_surviving_claims_allowed"]:
+    if summary.get("purpose") == "agreement":
+        out["no_wrong_fails"] = "not asked: an agreement run, on opinions the vendors may have seen"
+    elif court["wrong_fails"] > t["wrong_fails_on_surviving_claims_allowed"]:
         out["no_wrong_fails"] = False
     elif court["surviving_claims_kept_open_only_by_a_vendor_that_may_have_seen_them"]:
         out["no_wrong_fails"] = ("cannot say: a surviving claim stayed open only because of a vendor that may have "
@@ -638,6 +649,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source", choices=("run2", "kit"), default="run2",
                         help="run2: backtest run 2's report (already used up as evidence); kit: a fresh, registered "
                              "backtest repository, whose own model list is used")
+    parser.add_argument("--purpose", choices=("full", "agreement"), default="full",
+                        help="agreement: on opinions the vendors may have seen; only reader agreement is concluded")
     parser.add_argument("--pilot", action="store_true",
                         help="use only the opinions left out of the experiment, to see whether answers are usable")
     parser.add_argument("--backtest-root", required=True, help="a checkout of the run-2 backtest repository")
@@ -714,7 +727,7 @@ def main(argv: list[str] | None = None) -> int:
     rows = [assess(item, vendors, records) for item in items]
     for row in rows:
         row["todo"] = [[step, model] for step, model, _ in row["todo"]]
-    summary = summarize(rows, vendors)
+    summary = summarize(rows, vendors, purpose=args.purpose)
     if args.pilot:      # a pilot answers one question only: are the models' answers usable?
         summary = {"pilot": True, "items": summary["items"], "items_done": summary["items_done"],
                    "unusable_answers": summary["unusable_answers"]}
