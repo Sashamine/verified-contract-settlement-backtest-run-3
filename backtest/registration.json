@@ -1727,10 +1727,11 @@
     "mechanism/rule_graph.py": "fb18989f65259e53e0bbb05c83abd8613062f8236ca0bd64358e8ef1fd4274d5",
     "mechanism/waterfall.py": "c29afca5b216435fc5bc1383ace80a20f0f9f300b4997644885ecb0e00b6114f",
     "mechanism/zopa_pareto.py": "ce7dace0be70919cfa08bc7a5e78065eb562461c5f52e5ce6e999c3a874f25fb",
-    "reading/README.md": "9f46f102b40a986f1648a1471170b9743097443a1d989608d9d7080ba8b982e0",
+    "reading/README.md": "e41f3e871920b6dca5685d901d3afae3adb36084f385ecea3ab1114cca40503e",
     "reading/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reading/consistency.py": "40e83d45adf839762941453748fc4a5228dc7b534072ea7844b21da4aa46a656",
     "reading/passages.py": "26d2dac0dda898b5bf6e5d1d5be08e686010420402c00091d454510f3993c319",
-    "reading/probe.py": "301d11bb2fbe5d5df90b3ce06b3bb3f63b6055b62ee621da1374e387c8d15e4a",
+    "reading/probe.py": "6edf539f8b80b9dfc90c2a5d8cde06ab9a9bd960bff3564101dac2b498477286",
     "reading/steps.py": "30d6eb851fa26cff2271e1678d0fbd9b1543dea43694b853e9019548fe8d9e2c",
     "rules/COVERAGE.json": "88444e5ef31d3deb950c78be5c10ce546d872530559cd9ffd410642b41d40875",
     "rules/LEGAL_RULES.json": "456283dc58119e4aad038573bb6502619b2b6439bf779abcb0d767e789c1e917",
@@ -1742,6 +1743,7 @@
     "tests/fixtures/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/fixtures/flow/standin_model.py": "65bf322bbccb8e8a980c4ceb032c25fca46e249ef41210517038ddc7f5c6ea73",
     "tests/fixtures/legacy_claim_pruner.py": "9599305e407a02bde1246c2984ff32cf78780e090a1387abed5425a6c3a8d6f0",
+    "tests/fixtures/reading/cycling_model.py": "ddbbd63c94985bb117b50ec92e00b197c6b2508283a5239bc027865d17c48f78",
     "tests/fixtures/reading/standin_model.py": "71982a0014ee3ed93f8da21591e073ae0503114698429d57bfecd9e9e2a92c1b",
     "tests/test_backtest.py": "3b26c909bd5fdc6d33dbe6e7dcebb9766390d9fd9320fabdded93ca09bdf773b",
     "tests/test_bakeoff.py": "880a859c0765081c49b9aadcd3220b4843397bdb243c2f0f0d44a50a3907f97c",
@@ -1758,7 +1760,7 @@
     "tests/test_model_run.py": "48d3290a0e46154a4e3d1fc11726a55e61efa4e172af359412afbeb90cb675fe",
     "tests/test_multimodel_bakeoff.py": "9c6806f8cf5796e6a38d94ad44ff2872870f0e825e80a1f8b71fbf25babfb512",
     "tests/test_raw_bakeoff.py": "12783456f03b194a7e2a2447c5c17f8b3d86daffdf6e97d38ef6ceaf00d551b8",
-    "tests/test_reading.py": "2010c08022ffac2abaf6f43c59434cdf184a142e51994ef01894b81239969045",
+    "tests/test_reading.py": "84f714585c9a642de2c0226e7b8ad4721f7fb03ea0f56c99c5280bf25f7d8d78",
     "tests/test_rule_graph.py": "13b815af290f1558186da9ff53a06163295dcb2080e89ed92624f61d9f2baea1",
     "tests/test_waterfall_and_sealed.py": "c2cfbfa46a6714b328aa1dc14d8ffd70e2dc2c5f58db16a873b6f5799b46be99",
     "tests/test_zopa_pareto.py": "5f8ca0e17adf2c9af8aedba63294bb7954c0c430dd763fdb067909b509e7b395",
@@ -1874,11 +1876,11 @@
   "formalizers": [
     "gpt-5.4"
   ],
-  "generation": 2,
+  "generation": 3,
   "models_sha256": "d3dd60c86b246a2c31f40db6bc45ad9fcf73117811a11b1d0551eaec2bf4d0c2",
   "protocol_sha256": "dc73022bab3c8cc64cd7ca4699e03f04f99ed2820ae68536a844b9c26b323984",
-  "registered_at_utc": "2026-12-10T01:34:44.662053+00:00",
-  "registration_sha256": "a074d8dfefbcaa8a60423ef6fcf47b43c15ba041e238462e7fd57ba625bef644",
+  "registered_at_utc": "2026-12-10T01:56:34.485772+00:00",
+  "registration_sha256": "089d894873bceb73031816248c319db4d03040c0ae8591dfd84c16d9c71a84a8",
   "rule_graph_sha256": "fe62437b26d6aa0df0613062ced851ad27e78f0b8c5193c5db2ccd9c1c62d007",
   "run_files": {
     "claude-opus-5-5__05d1b7771fad__20261210010035895507.json": "95ad8b5ec1928b583d9239fe80a50375b9ef819566e8363ffba952c8feb9f373",
@@ -2040,5 +2042,5 @@
   },
   "run_files_not_usable_records": {},
   "runs_other_than_screening_and_labelling": [],
-  "supersedes_file_sha256": "dd521a186cc8c94bc6200065764e497922033e7717e930ad729250a5a0938a1f"
+  "supersedes_file_sha256": "c0df769e5acf182638a6d573ba048a16e1ada6b3ee2633ae93142b7ca8f3053a"
 }
